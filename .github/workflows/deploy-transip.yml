@@ -1,0 +1,32 @@
+name: Website naar TransIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-transip
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Uploaden naar TransIP
+        env:
+          SSH_KEY: ${{ secrets.TRANSIP_SSH_KEY }}
+          HOST_KEY: raoulf.ssh.transip.me ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFC0ihaLsa7QLRtSbshtu97JVR7+mrjEQaqVSIbRcaYv
+          TARGET: raouldihalcom@raoulf.ssh.transip.me
+        run: |
+          mkdir -p "$HOME/.ssh"
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > "$HOME/.ssh/deploy_key"
+          chmod 600 "$HOME/.ssh/deploy_key"
+          echo "$HOST_KEY" > "$HOME/.ssh/known_hosts"
+          export RSYNC_RSH="ssh -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes"
+          # Eerst de foto's, dan de pagina's. Er wordt niets verwijderd.
+          rsync -rz --checksum --itemize-changes assets/ "$TARGET:www/assets/"
+          rsync -rz --checksum --itemize-changes --exclude='.*' --exclude='/assets/' ./ "$TARGET:www/"
