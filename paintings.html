@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paintings — Raoul Dihal</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: white;
+            color: #222;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 32px;
+        }
+
+        header a {
+            color: inherit;
+        }
+
+        h1 {
+            margin: 24px 0 0;
+            font-size: 32px;
+            font-weight: normal;
+        }
+
+.gallery {
+    box-sizing: border-box;
+    min-height: 70vh;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center;
+    justify-items: center;
+    gap: 16px;
+    padding: 24px 24px 70px;
+    border-bottom: 1px solid #777;
+}
+
+#previous-painting,
+#next-painting {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #222;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.painting-open {
+    max-width: 100%;
+    min-width: 0;
+    justify-self: center;
+}
+
+body::after {
+    content: "";
+    display: block;
+    height: 15vh;
+    background: linear-gradient(
+        to bottom,
+        #d7d0c7,
+        #eee8df
+    );
+}
+
+.gallery img {
+    display: block;
+    max-width: min(100%, 800px);
+    max-height: 45vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    box-shadow: 0 8px 16px #0002;
+}
+
+.painting-open {
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+#painting-lightbox {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 20px;
+    border: none;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+#painting-lightbox[open] {
+    display: block;
+}
+
+#painting-lightbox img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    cursor: zoom-in;
+}
+
+#close-lightbox {
+    position: absolute;
+    z-index: 2;
+    top: 8px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #222;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+html:has(#painting-lightbox[open]) {
+    overflow: hidden;
+}
+
+.painting-open img {
+    margin: 0 auto;
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <a href="./index.html">← Back to main page</a>
+        <h1>Paintings</h1>
+    </header>
+
+
+    <main class="gallery">
+<button id="previous-painting" type="button"
+        aria-label="Previous painting">
+    ←
+</button>
+
+<button
+    class="painting-open"
+    type="button"
+    aria-label="Enlarge painting"
+>
+    <img
+        src="./assets/paintings/painting-01.jpeg?v=20261008-2"
+        alt="Painting by Raoul Dihal"
+    >
+</button>
+<button id="next-painting" type="button"
+        aria-label="Next painting">
+    →
+</button>
+    </main>
+
+<dialog id="painting-lightbox">
+    <button
+        id="close-lightbox"
+        type="button"
+        aria-label="Close enlarged painting"
+    >
+        ×
+    </button>
+
+    <img
+        src="./assets/paintings/painting-01.jpeg?v=20261008-2"
+        alt="Painting by Raoul Dihal"
+    >
+</dialog>
+
+
+<script>
+    const lightbox = document.getElementById("painting-lightbox");
+    const openPainting = document.querySelector(".painting-open");
+    const closePainting = document.getElementById("close-lightbox");
+    const enlargedImage = lightbox.querySelector("img");
+
+    const galleryImage = openPainting.querySelector("img");
+
+const paintings = [
+    "./assets/paintings/painting-01.jpeg?v=20261008-2",
+    "./assets/paintings/painting-02.png?v=20261008-2",
+    "./assets/paintings/painting-03.jpg?v=20261008-3",
+    "./assets/paintings/painting-04.png?v=20261008-2",
+    "./assets/paintings/painting-05.jpg?v=20261008-2",
+    "./assets/paintings/painting-06.jpg?v=20261008-2"
+];
+
+let currentPainting = 0;
+
+function showPainting(index) {
+    currentPainting =
+        (index + paintings.length) % paintings.length;
+
+    const source = paintings[currentPainting];
+    const description =
+        `Painting ${currentPainting + 1} by Raoul Dihal`;
+
+    galleryImage.src = source;
+    galleryImage.alt = description;
+
+    enlargedImage.src = source;
+    enlargedImage.alt = description;
+}
+
+document.getElementById("previous-painting")
+    .addEventListener("click", () => {
+        showPainting(currentPainting - 1);
+    });
+
+document.getElementById("next-painting")
+    .addEventListener("click", () => {
+        showPainting(currentPainting + 1);
+    });
+
+    const stage = document.createElement("div");
+    stage.style.position = "absolute";
+    stage.style.inset = "0";
+    stage.style.overflow = "hidden";
+    enlargedImage.style.position = "absolute";
+    enlargedImage.style.left = "0";
+    enlargedImage.style.top = "0";
+    enlargedImage.style.userSelect = "none";
+    enlargedImage.draggable = false;
+    lightbox.appendChild(stage);
+    stage.appendChild(enlargedImage);
+
+    let zoom = 1;
+    let panAnchor = null;
+    let fittedWidth = 0;
+    let fittedHeight = 0;
+    let offsetX = 0;
+    let offsetY = 0;
+    const margin = 20;
+
+    function limits(size, viewport) {
+        if (size <= viewport - margin * 2) {
+            const center = (viewport - size) / 2;
+            return [center, center];
+        }
+        return [viewport - size - margin, margin];
+    }
+
+    function clamp(value, minimum, maximum) {
+        return Math.max(minimum, Math.min(maximum, value));
+    }
+
+    function resizeImage() {
+        const imageWidth = fittedWidth * zoom;
+        const imageHeight = fittedHeight * zoom;
+        const [minX, maxX] = limits(imageWidth, lightbox.clientWidth);
+        const [minY, maxY] = limits(imageHeight, lightbox.clientHeight);
+        offsetX = clamp(offsetX, minX, maxX);
+        offsetY = clamp(offsetY, minY, maxY);
+
+        enlargedImage.style.width = imageWidth + "px";
+        enlargedImage.style.height = imageHeight + "px";
+        enlargedImage.style.maxWidth = "none";
+        enlargedImage.style.maxHeight = "none";
+        enlargedImage.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+    }
+
+    function fitImage() {
+        const scale = Math.min(
+            (lightbox.clientWidth - 40) / enlargedImage.naturalWidth,
+            (lightbox.clientHeight - 40) / enlargedImage.naturalHeight
+        );
+
+        fittedWidth = enlargedImage.naturalWidth * scale;
+        fittedHeight = enlargedImage.naturalHeight * scale;
+        zoom = 1;
+        panAnchor = null;
+        resizeImage();
+
+        lightbox.scrollLeft = 0;
+        lightbox.scrollTop = 0;
+    }
+
+    openPainting.addEventListener("click", async () => {
+        await enlargedImage.decode();
+        lightbox.showModal();
+        lightbox.style.display = "block";
+        fitImage();
+    });
+
+    closePainting.addEventListener("click", () => {
+        lightbox.close();
+        lightbox.style.removeProperty("display");
+    });
+
+    enlargedImage.addEventListener("dblclick", () => {
+        lightbox.close();
+        lightbox.style.removeProperty("display");
+    });
+
+    lightbox.addEventListener("close", () => {
+        lightbox.style.removeProperty("display");
+    });
+
+    lightbox.addEventListener("wheel", (event) => {
+        if (event.target === closePainting) return;
+
+        event.preventDefault();
+
+        const oldZoom = zoom;
+        const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? lightbox.clientHeight : 1);
+        zoom = clamp(zoom * Math.exp(-delta * 0.0005), 1, 64);
+
+        if (zoom === oldZoom) return;
+
+        const bounds = lightbox.getBoundingClientRect();
+        const x = event.clientX - bounds.left;
+        const y = event.clientY - bounds.top;
+        const ratio = zoom / oldZoom;
+        offsetX = x - (x - offsetX) * ratio;
+        offsetY = y - (y - offsetY) * ratio;
+        resizeImage();
+        panAnchor = { x, y, left: offsetX, top: offsetY };
+    }, { passive: false });
+
+    function position(mouse, anchor, start, minimum, maximum, low, high) {
+        if (mouse < anchor) {
+            const fraction = clamp((anchor - mouse) / Math.max(1, anchor - minimum), 0, 1);
+            return start + (high - start) * fraction;
+        }
+        const fraction = clamp((mouse - anchor) / Math.max(1, maximum - anchor), 0, 1);
+        return start + (low - start) * fraction;
+    }
+
+    lightbox.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse" || !panAnchor || event.target === closePainting) return;
+        const bounds = lightbox.getBoundingClientRect();
+        const width = lightbox.clientWidth;
+        const height = lightbox.clientHeight;
+        const [minX, maxX] = limits(fittedWidth * zoom, width);
+        const [minY, maxY] = limits(fittedHeight * zoom, height);
+        offsetX = position(event.clientX - bounds.left, panAnchor.x, panAnchor.left, margin, width - margin, minX, maxX);
+        offsetY = position(event.clientY - bounds.top, panAnchor.y, panAnchor.top, margin, height - margin, minY, maxY);
+        resizeImage();
+    });
+
+    lightbox.addEventListener("close", () => {
+        panAnchor = null;
+    });
+
+    window.addEventListener("resize", () => {
+        if (lightbox.open) fitImage();
+    });
+</script>
+
+</body>
+</html>

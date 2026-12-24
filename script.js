@@ -1,8 +1,45 @@
+function closeMobileMenu() {
+    const menu = document.querySelector("#hamburger-nav .menu-links");
+    const icon = document.querySelector("#hamburger-nav .hamburger-icon");
+    if (!menu || !icon) return;
+    menu.classList.remove("open");
+    icon.classList.remove("open");
+    icon.setAttribute("aria-expanded", "false");
+    icon.setAttribute("aria-label", "Open navigation");
+}
+
 function togglemenu() {
- const menu= document.querySelector(".menu-links");
- const icon= document.querySelector(".hamburger-icon");
- menu.classList.toggle("open");
- icon.classList.toggle("open");
+    const menu = document.querySelector("#hamburger-nav .menu-links");
+    const icon = document.querySelector("#hamburger-nav .hamburger-icon");
+    if (!menu || !icon) return;
+    const open = menu.classList.toggle("open");
+    icon.classList.toggle("open", open);
+    icon.setAttribute("aria-expanded", String(open));const dialupSound = new Audio("./assets/audio/dialup.m4a?v=20261017-1");
+    icon.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+}
+
+const mobileNavigation = document.querySelector("#hamburger-nav");
+if (mobileNavigation) {
+    mobileNavigation.addEventListener("click", function (event) {
+        const toggle = event.target.closest(".mobile-submenu-toggle");
+        if (toggle) {
+            const submenu = document.getElementById(toggle.getAttribute("aria-controls"));
+            const open = toggle.getAttribute("aria-expanded") !== "true";
+            toggle.setAttribute("aria-expanded", String(open));
+            submenu.hidden = !open;
+        } else if (event.target.closest(".menu-links a")) {
+            closeMobileMenu();
+        }
+    });
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && mobileNavigation.querySelector(".menu-links.open")) {
+            closeMobileMenu();
+            mobileNavigation.querySelector(".hamburger-icon").focus();
+        }
+    });
+    document.addEventListener("click", function (event) {
+        if (!mobileNavigation.contains(event.target)) closeMobileMenu();
+    });
 }
 
 let mouseStopTimer;
@@ -53,6 +90,10 @@ window.addEventListener("blur", resetMouseState);
 // This client-side gate is a presentation screen, not private authentication.
 const reviewerGate = document.getElementById("reviewer-gate");
 if (reviewerGate) {
+    const dialupSound = new Audio("./assets/audio/dialup.m4a?v=20261017-1");
+    dialupSound.preload = "none";
+    dialupSound.volume = 0.4;
+
     let reviewerAccepted = false;
     try { reviewerAccepted = sessionStorage.getItem("portfolio-reviewer") === "accepted"; } catch {}
     if (reviewerAccepted) {
@@ -65,12 +106,15 @@ if (reviewerGate) {
     document.getElementById("reviewer-form").addEventListener("submit", (event) => {
         event.preventDefault();
         const input = document.getElementById("reviewer-code");
-        if (input.value !== "Raoulisfun2026!") {
+        if (input.value !== "Raoulisfun") {
             document.getElementById("reviewer-error").textContent = "That code isn’t correct. Please try again.";
             input.setAttribute("aria-invalid", "true");
             input.focus();
             return;
         }
+        dialupSound.play().catch(() => {
+            // Access to the website still works if audio cannot play.
+        });
         try { sessionStorage.setItem("portfolio-reviewer", "accepted"); } catch {}
         input.value = "";
         reviewerGate.close();

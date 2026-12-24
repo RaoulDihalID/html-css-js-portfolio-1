@@ -1,0 +1,6 @@
+# Check for updated files before reusing cached copies.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html?|css|js|mjs|png|jpe?g|webp|svg|gif|pdf)$">
+        Header set Cache-Control "no-cache, max-age=0, must-revalidate"
+    </FilesMatch>
+</IfModule>

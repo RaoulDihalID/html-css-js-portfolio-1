@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Raoul Dihal website</title>
-    <link rel="stylesheet" href="style.css?v=3">
-    <link rel="stylesheet" href="mediaqueries.css?v=2">
+    <link rel="stylesheet" href="style.css?v=20261008-1">
+    <link rel="stylesheet" href="mediaqueries.css?v=20261008-1">
 </head>
 <body id="top" class="reviewer-locked">
     <nav id="desktop-nav">
@@ -49,12 +49,18 @@
         <li>
             <a href="./mate.html">Mate — Sample Tray Holder</a>
         </li>
+        <li>
+            <a href="./bosch%20dem%20-%20plunge%20cutter.html">Dust Eject Master - Plunge Cutter</a>
+        </li>
+        <li>
+            <a href="./felyx.html">Felyx Moped - Sustainable Redesign</a>
+        </li>
     </ul>
 </li>
 <li class="nav-dropdown">
     <a href="#personal-projects">Personal Projects</a>
     <ul class="nav-submenu">
-        <li><a href="#paintings">Paintings</a></li>
+        <li><a href="paintings.html?v=3">Paintings</a></li>
         <li><a href="#digital-art">Digital Art</a></li>
        <li><a href="website.html">Website</a></li>
     </ul>
@@ -73,31 +79,61 @@
     <span class="nav-logo-text">Raoul Dihal</span>
 </a>
         <div class="hamburger-menu">
-            <div class="hamburger-icon" onclick="togglemenu()">
+            <button type="button" class="hamburger-icon" onclick="togglemenu()" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
-            <div class="menu-links">
-            <li><a href="#about-me" onclick="togglemenu()">About me</a></li>
-            <li>
-  <a href="personal-motivation.html" aria-label="Personal motivation">
-    🥚
-  </a>
+            </button>
+            <ul class="menu-links" id="mobile-menu">
+        <li class="mobile-dropdown">
+    <div class="mobile-menu-row"><a href="#about-me">About me</a><button type="button" class="mobile-submenu-toggle" aria-expanded="false" aria-controls="mobile-submenu-1" aria-label="Show About me submenu"><span aria-hidden="true">⌄</span></button></div><ul class="mobile-submenu" id="mobile-submenu-1" hidden>
+        <li>
+            <a href="personal-motivation.html"
+   aria-label="Personal motivation"
+   title="Discover my personal motivation">
+    <span aria-hidden="true">🥚</span> Personal Motivation
+</a>
+        </li>
+
+<li><a href="personal-design-quote.html">Personal Design Quote</a></li>
+
+    </ul>
 </li>
-            <li><a href="#workflow" onclick="togglemenu()">Workflow</a></li>
-            <li><a href="#experience" onclick="togglemenu()">Core Capabilities</a></li>
-            <li><a href="#portfolio" onclick="togglemenu()">Portfolio</a></li>
-            <li><a href="#projects" onclick="togglemenu()">Projects</a></li>
-            <li><a href="#art" onclick="togglemenu()">Art</a></li>
-            <li><a href="#contact" onclick="togglemenu()">Contact</a></li>
-            </div>
+<li class="mobile-dropdown">
+    <div class="mobile-menu-row"><a href="#workflow">Workflow</a><button type="button" class="mobile-submenu-toggle" aria-expanded="false" aria-controls="mobile-submenu-2" aria-label="Show Workflow submenu"><span aria-hidden="true">⌄</span></button></div><ul class="mobile-submenu" id="mobile-submenu-2" hidden>
+        <li><a href="#experience">Core Capabilities</a></li>
+        <li><a href="#software-heading">Software</a></li>
+        <li><a href="#courses-heading">Courses</a></li> 
+    </ul>
+</li>
+            <li class="mobile-dropdown">
+    <div class="mobile-menu-row"><a href="#projects">Projects</a><button type="button" class="mobile-submenu-toggle" aria-expanded="false" aria-controls="mobile-submenu-3" aria-label="Show Projects submenu"><span aria-hidden="true">⌄</span></button></div><ul class="mobile-submenu" id="mobile-submenu-3" hidden>
+        <li>
+            <a href="./mate.html">Mate — Sample Tray Holder</a>
+        </li>
+        <li>
+            <a href="./bosch%20dem%20-%20plunge%20cutter.html">Dust Eject Master - Plunge Cutter</a>
+        </li>
+        <li>
+            <a href="./felyx.html">Felyx Moped - Sustainable Redesign</a>
+        </li>
+    </ul>
+</li>
+<li class="mobile-dropdown">
+    <div class="mobile-menu-row"><a href="#personal-projects">Personal Projects</a><button type="button" class="mobile-submenu-toggle" aria-expanded="false" aria-controls="mobile-submenu-4" aria-label="Show Personal Projects submenu"><span aria-hidden="true">⌄</span></button></div><ul class="mobile-submenu" id="mobile-submenu-4" hidden>
+        <li><a href="paintings.html?v=3">Paintings</a></li>
+        <li><a href="#digital-art">Digital Art</a></li>
+       <li><a href="website.html">Website</a></li>
+    </ul>
+</li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
         </div>
 
     </nav>
     <section id="profile">
         <div class="section__pic-container">
-            <img src="./assets/profile pic.png" alt="Profile picture of Raoul Dihal">
+            <img src="./assets/profile-pic-web.webp" alt="Profile picture of Raoul Dihal">
         </div>
 
         <div class="section__text">
@@ -145,7 +181,7 @@
         <div class="section-container">
             <div class="section__pic-container">
                 <img 
-                src="./assets/about-pic.png" 
+                src="./assets/about-pic-web.webp" 
                 alt="Profile picture of Raoul Dihal"
                 class="about-pic"
                 />
@@ -403,7 +439,7 @@ supported by compelling renders.</p>
         <div class="experience-details-container">
             <div class="details-container color-container">
             <div class="article-container">
-                <img src="./assets/project 1 Metal Engineering - Mate Sample Tray Holder.png" 
+                <img src="./assets/project-1-mate-web.webp" 
                 alt="Project 1"
                 class="project-img"
                 />
@@ -421,7 +457,7 @@ supported by compelling renders.</p>
             </div>
             <div class="details-container color-container">
             <div class="article-container">
-                <img src="./assets/Project 2 PDE Bosch 12v-28.png" 
+                <img src="./assets/project-2-bosch-web.webp" 
                 alt="Project 2"
                 class="project-img"
                 />
@@ -430,7 +466,7 @@ supported by compelling renders.</p>
 <div class="btn-container">
     <button
         class="btn btn-color-2 project-btn"
-        onclick="location.href='https://www.bosch-professional.com/nl/nl'"
+        onclick="location.href='./bosch%20dem%20-%20plunge%20cutter.html'"
     >
         Dust Eject Master —<br>
         Plunge Cutter
@@ -441,7 +477,7 @@ supported by compelling renders.</p>
           <div class="details-container color-container">
             <div class="article-container">
               <img
-                src="./assets/Project 3 - Sustainable Design - Felyx System Redesign.png"
+                src="./assets/project-3-felyx-web.webp"
                 alt="Project 3"
                 class="project-img"
               />
@@ -450,7 +486,7 @@ supported by compelling renders.</p>
 <div class="btn-container">
     <button
         class="btn btn-color-2 project-btn"
-        onclick="location.href='https://www.felyx.com/'"
+        onclick="location.href='./felyx.html'"
     >
         Felyx Moped —<br>
         Sustainable Redesign
@@ -477,7 +513,7 @@ supported by compelling renders.</p>
             alt="Email icon"
             class="icon contact-icon email-icon"
           />
-          <p><a href="mailto:info@RaoulDihal.com">info@RaoulDihal.com</a></p>
+          <p><a href="mailto:info@raouldihal.com">info@raouldihal.com</a></p>
         </div>
         <div class="contact-info-container">
     <a
@@ -509,7 +545,7 @@ supported by compelling renders.</p>
       <nav>
         <div class="nav-links-container">
           <ul class="nav-links">
-            <li><a href="#about">About</a></li>
+            <li><a href="#about-me">About</a></li>
             <li><a href="#experience">Core Capabilities</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -529,10 +565,10 @@ supported by compelling renders.</p>
           <circle cx="32" cy="47" r="3" fill="#111"/>
         </svg>
         <div class="reviewer-message">
-          <h2 id="reviewer-title">Website under construction</h2>
-          <p id="reviewer-description">I’m still developing my website. Peer reviewers can enter an access code below to explore the website and share feedback.</p>
+          <h2 id="reviewer-title">Welcome to the first beta version</h2>
+          <p id="reviewer-description">This is the first beta version of my website, so please keep in mind that things will still change regularly. Notice something? Email me at <a href="mailto:info@raouldihal.com" style="text-decoration:underline">info@raouldihal.com</a>.<br><br>To get access, use the password: <strong>Raoulisfun</strong></p>
           <form id="reviewer-form">
-            <label for="reviewer-code">Reviewer access code to ask premision mail info@raouldihal.com</label>
+            <label for="reviewer-code">Password</label>
             <input id="reviewer-code" name="code" type="password" autocomplete="off" required autofocus aria-describedby="reviewer-error">
             <p id="reviewer-error" role="status" aria-live="polite"></p>
             <button type="submit">Enter website</button>
@@ -540,6 +576,6 @@ supported by compelling renders.</p>
         </div>
       </div>
     </dialog>
-    <script src="script.js"></script>
+    <script src="script.js?v=20261017-2"></script>
 </body>
 </html>

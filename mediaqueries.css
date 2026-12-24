@@ -86,3 +86,70 @@
     #workflow .design-process { grid-template-columns: minmax(0, 1fr); }
     #workflow .process-step { min-height: 0; padding-bottom: 1.5rem; }
 }
+
+/* Mobile navigation: same destinations as desktop, tap to expand. */
+@media screen and (max-width: 1200px) {
+    #hamburger-nav .hamburger-icon {
+        box-sizing: content-box;
+        border: 0;
+        background: transparent;
+    }
+    #hamburger-nav .menu-links {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    #hamburger-nav .menu-links:not(.open) {
+        visibility: hidden;
+    }
+    #hamburger-nav .menu-links.open {
+        visibility: visible;
+        max-height: min(70dvh, 36rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+    #hamburger-nav .mobile-menu-row {
+        display: flex;
+        align-items: center;
+    }
+    #hamburger-nav .menu-links a {
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    #hamburger-nav .mobile-menu-row > a {
+        flex: 1;
+        min-width: 0;
+    }
+    #hamburger-nav .mobile-submenu-toggle {
+        flex-shrink: 0;
+        min-width: 44px;
+        min-height: 44px;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        font-size: 1.4rem;
+        cursor: pointer;
+    }
+    #hamburger-nav .mobile-submenu-toggle span {
+        display: inline-block;
+    }
+    #hamburger-nav .mobile-submenu-toggle[aria-expanded="true"] span {
+        transform: rotate(180deg);
+    }
+    #hamburger-nav .mobile-submenu {
+        margin: 0;
+        padding: 0 0 .5rem .75rem;
+        list-style: none;
+        background: #f6f6f6;
+    }
+    #hamburger-nav .mobile-submenu[hidden] {
+        display: none;
+    }
+    #hamburger-nav .menu-links a:focus-visible,
+    #hamburger-nav button:focus-visible {
+        outline: 2px solid #333;
+        outline-offset: -3px;
+    }
+}

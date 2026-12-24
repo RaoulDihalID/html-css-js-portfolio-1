@@ -231,8 +231,26 @@ body:has(#book:hover) .logo-cursor {
                 next.disabled = index + visiblePages >= count;
             }
 
-            pageFlip.on("init", updateButtons);
-            pageFlip.on("flip", updateButtons);
+            const pageTurnSound = new Audio("./assets/audio/pageturn.m4a?v=20261017-1");
+            pageTurnSound.preload = "auto";
+            pageTurnSound.volume = 0.4;
+            let lastSoundPage = null;
+
+            pageFlip.on("init", () => {
+                lastSoundPage = pageFlip.getCurrentPageIndex();
+                updateButtons();
+            });
+            pageFlip.on("flip", () => {
+                const index = pageFlip.getCurrentPageIndex();
+                if (lastSoundPage !== null && index !== lastSoundPage) {
+                    pageTurnSound.currentTime = 0;
+                    pageTurnSound.play().catch(() => {
+                        // Page navigation still works if audio cannot play.
+                    });
+                }
+                lastSoundPage = index;
+                updateButtons();
+            });
             pageFlip.on("changeOrientation", updateButtons);
 
             pageFlip.loadFromHTML(
