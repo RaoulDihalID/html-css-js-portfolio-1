@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gorilli — Raoul Dihal</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261225-1">
     <link rel="stylesheet" href="mediaqueries.css">
 </head>
 <body>
 
+    <nav id="desktop-nav">
 <a href="index.html#top" class="logo" aria-label="Go to homepage">
     <img
         src="./assets/logo-rounded.png"
@@ -17,8 +18,137 @@
     />
     <span class="nav-logo-text">Raoul Dihal</span>
 </a>
+        <div>
+        <ul class="nav-links">
+        <li class="nav-dropdown">
+    <a href="index.html#about-me">About me</a>
+    <ul class="nav-submenu">
+        <li>
+            <a href="personal-motivation.html"
+   aria-label="Personal motivation"
+   title="Discover my personal motivation">
+    <span aria-hidden="true">🥚</span>
+</a>
+        </li>
 
-<main style="max-width: 1000px; margin: 11rem auto 3rem; padding: 0 1.5rem;">
+<li><a href="personal-design-quote.html">Personal Design Quote</a></li>
+
+    </ul>
+</li>
+<li class="nav-dropdown">
+    <a href="index.html#workflow">Workflow</a>
+    <ul class="nav-submenu">
+        <li><a href="index.html#experience">Core Capabilities</a></li>
+        <li><a href="index.html#software-heading">Software</a></li>
+        <li><a href="index.html#courses-heading">Courses</a></li> 
+    </ul>
+</li>
+            <li class="nav-dropdown">
+    <a href="index.html#projects">Projects</a>
+
+    <ul class="nav-submenu">
+        <li>
+            <a href="./mate.html">Mate — Sample Tray Holder</a>
+        </li>
+        <li>
+            <a href="./bosch%20dem%20-%20plunge%20cutter.html">Dust Eject Master - Plunge Cutter</a>
+        </li>
+        <li>
+            <a href="./felyx.html">Felyx Moped - Sustainable Redesign</a>
+        </li>
+    </ul>
+</li>
+<li class="nav-dropdown">
+    <a href="index.html#personal-projects">Personal Projects</a>
+    <ul class="nav-submenu">
+        <li><a href="paintings.html?v=3">Paintings</a></li>
+        <li><a href="digital-art.html">Digital Art</a></li>
+       <li><a href="website.html">Website</a></li>
+    </ul>
+</li>
+<li class="nav-dropdown">
+    <span class="nav-label" tabindex="0">Previous Experience</span>
+    <ul class="nav-submenu">
+        <li><a href="gorilli.html" aria-current="page">Gorilli</a></li>
+        <li><a href="avelon.html">Avelon</a></li>
+        <li><a href="kings-of-indigo.html">Kings of Indigo</a></li>
+    </ul>
+</li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </div>
+    </nav>
+    <nav id="hamburger-nav">
+<a href="index.html#top" class="logo" aria-label="Go to homepage">
+    <img
+        src="./assets/logo-rounded.png"
+        alt=""
+        class="nav-logo-image"
+    />
+    <span class="nav-logo-text">Raoul Dihal</span>
+</a>
+        <div class="hamburger-menu">
+            <button type="button" class="hamburger-icon" onclick="togglemenu()" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="menu-links" id="mobile-menu">
+        <li class="mobile-dropdown">
+    <div class="mobile-menu-row"><a href="index.html#about-me">About me</a><button type="button" class="mobile-submenu-toggle" aria-expanded="false" aria-controls="mobile-submenu-1" aria-label="Show About me submenu"><span aria-hidden="true">⌄</span></button></div><ul class="mobile-submenu" id="mobile-submenu-1" hidden>
+        <li>
+            <a href="personal-motivation.html"
+   aria-label="Personal motivation"
+   title="Discover my personal motivation">
+    <span aria-hidden="true">🥚</span> Personal Motivation
+</a>
+        </li>
+
+<li><a href="personal-design-quote.html">Personal Design Quote</a></li>
+
+    </ul>
+</li>
+<li class="mobile-dropdown">
+    <div class="mobile-menu-row"><a href="index.html#workflow">Workflow</a><button type="button" class="mobile-submenu-toggle" aria-expanded="false" aria-controls="mobile-submenu-2" aria-label="Show Workflow submenu"><span aria-hidden="true">⌄</span></button></div><ul class="mobile-submenu" id="mobile-submenu-2" hidden>
+        <li><a href="index.html#experience">Core Capabilities</a></li>
+        <li><a href="index.html#software-heading">Software</a></li>
+        <li><a href="index.html#courses-heading">Courses</a></li> 
+    </ul>
+</li>
+            <li class="mobile-dropdown">
+    <div class="mobile-menu-row"><a href="index.html#projects">Projects</a><button type="button" class="mobile-submenu-toggle" aria-expanded="false" aria-controls="mobile-submenu-3" aria-label="Show Projects submenu"><span aria-hidden="true">⌄</span></button></div><ul class="mobile-submenu" id="mobile-submenu-3" hidden>
+        <li>
+            <a href="./mate.html">Mate — Sample Tray Holder</a>
+        </li>
+        <li>
+            <a href="./bosch%20dem%20-%20plunge%20cutter.html">Dust Eject Master - Plunge Cutter</a>
+        </li>
+        <li>
+            <a href="./felyx.html">Felyx Moped - Sustainable Redesign</a>
+        </li>
+    </ul>
+</li>
+<li class="mobile-dropdown">
+    <div class="mobile-menu-row"><a href="index.html#personal-projects">Personal Projects</a><button type="button" class="mobile-submenu-toggle" aria-expanded="false" aria-controls="mobile-submenu-4" aria-label="Show Personal Projects submenu"><span aria-hidden="true">⌄</span></button></div><ul class="mobile-submenu" id="mobile-submenu-4" hidden>
+        <li><a href="paintings.html?v=3">Paintings</a></li>
+        <li><a href="digital-art.html">Digital Art</a></li>
+       <li><a href="website.html">Website</a></li>
+    </ul>
+</li>
+<li class="mobile-dropdown">
+    <div class="mobile-menu-row"><button type="button" class="mobile-submenu-toggle mobile-submenu-label" aria-expanded="false" aria-controls="mobile-submenu-5">Previous Experience<span aria-hidden="true">⌄</span></button></div><ul class="mobile-submenu" id="mobile-submenu-5" hidden>
+        <li><a href="gorilli.html" aria-current="page">Gorilli</a></li>
+        <li><a href="avelon.html">Avelon</a></li>
+        <li><a href="kings-of-indigo.html">Kings of Indigo</a></li>
+    </ul>
+</li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        </div>
+
+    </nav>
+
+<main style="max-width: 1000px; margin: 2rem auto 3rem; padding: 0 1.5rem;">
         <a href="index.html">← Back to main page</a>
         <h1 class="title">Gorilli Concept Store</h1>
         <p style="margin-top: 1rem; text-align: center;"><strong>Marketing &amp; Store Manager</strong> · 2008–2017</p>
