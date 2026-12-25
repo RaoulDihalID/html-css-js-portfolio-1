@@ -992,3 +992,15 @@ body.reviewer-locked #reviewer-form button { cursor: pointer !important; }
     transform: scale(0.6);  
     transform-origin: top left;
 }
+/* Previous Experience: menu label without its own page */
+.nav-label { cursor: default; white-space: nowrap; }
+.nav-label:hover { color: grey; }
+#desktop-nav .nav-links > li { white-space: nowrap; }
+@media screen and (min-width: 1201px) and (max-width: 1700px) {
+    #desktop-nav .nav-links { font-size: 1.15rem; gap: 1.5rem; }
+}
+#hamburger-nav .mobile-submenu-toggle.mobile-submenu-label {
+    display: flex; flex: 1; justify-content: space-between; align-items: center; min-height: 3.1rem;
+    padding: 0 .7rem 0 1rem; font-size: 1rem; text-align: left;
+}
+#hamburger-nav .mobile-submenu-toggle.mobile-submenu-label span { font-size: 1.4rem; }
