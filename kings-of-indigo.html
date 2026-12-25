@@ -6,6 +6,25 @@
     <title>Kings of Indigo — Raoul Dihal</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="mediaqueries.css">
+    <style>
+        .koi-gallery { --g: 1.5rem; display: grid; gap: var(--g); margin-top: 2.5rem; }
+        .koi-gallery img { display: block; width: 100%; min-width: 0; object-fit: cover; border-radius: 1.5rem; }
+        .koi-row, .koi-pair { display: flex; gap: var(--g); min-width: 0; }
+        .koi-row > *, .koi-pair > * { flex: var(--r) 1 0; }
+        .koi-row img { aspect-ratio: var(--r); }
+        .koi-top { display: grid; gap: var(--g); grid-template-columns: 2.06fr 1fr; grid-template-rows: 1fr 1fr; aspect-ratio: 1000 / 440; }
+        .koi-top img { height: 100%; min-height: 0; }
+        .koi-top img:first-child { grid-row: 1 / 3; }
+        .koi-top img:last-child { object-position: 50% 10%; }
+        @media (max-width: 700px) {
+            .koi-gallery { --g: .75rem; }
+            .koi-gallery img { border-radius: 1rem; }
+            .koi-row { flex-direction: column; }
+            .koi-row > * { flex: none; }
+            .koi-top { grid-template-columns: 1fr 1fr; grid-template-rows: 2.2fr 1fr; aspect-ratio: 1 / 1; }
+            .koi-top img:first-child { grid-row: auto; grid-column: 1 / 3; }
+        }
+    </style>
 </head>
 <body>
 
@@ -21,13 +40,40 @@
 <main style="max-width: 1000px; margin: 11rem auto 3rem; padding: 0 1.5rem;">
         <a href="index.html">← Back to main page</a>
         <h1 class="title">Kings of Indigo</h1>
-        <div style="margin-top: 2rem; line-height: 1.8; text-align: center;">
-            <p><strong>Role</strong> · Period</p>
+        <p style="margin-top: 1rem; text-align: center;"><strong>Marketing, Project Coordination, PR &amp; E-commerce Intern</strong></p>
+
+        <p style="margin: 2rem auto 0; max-width: 720px; line-height: 1.8; text-align: center;">
+            Kings of Indigo (K.O.I.) is an Amsterdam denim brand that puts
+            sustainability first, with jeans made from organic and recycled cotton.
+        </p>
+        <p style="margin: 1.25rem auto 0; max-width: 720px; line-height: 1.8; text-align: center;">
+            I supported corporate, internal and brand marketing initiatives aimed at
+            strengthening brand positioning and awareness, working closely with
+            Leonie Zijlstra and founder Tony Tonnaer.
+        </p>
+
+        <section class="details-container" style="height: auto; margin: 2.5rem 0 0; padding: 2rem; text-align: left;">
+            <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">Responsibilities</h2>
+            <ul style="padding-left: 1.2rem; line-height: 1.9; color: rgb(85, 85, 85); columns: 2 280px; column-gap: 3rem;">
+                <li style="break-inside: avoid;">Developing marketing campaigns and events</li>
+                <li style="break-inside: avoid;">Organising and hosting PR events</li>
+                <li style="break-inside: avoid;">Supporting brand positioning and sponsorship activities</li>
+                <li style="break-inside: avoid;">Creating e-commerce content and supporting online marketing</li>
+                <li style="break-inside: avoid;">Writing press releases and conducting interviews</li>
+                <li style="break-inside: avoid;">Creating mood boards for design and campaign development</li>
+                <li style="break-inside: avoid;">Coordinating photoshoots for brand books and lookbooks</li>
+            </ul>
+        </section>
+
+        <div class="koi-gallery">
+            <div class="koi-top"><img src="assets/koi-coast.jpg" alt="Campaign photo of a man in blue jeans sitting on rocks by the sea" loading="lazy" style="--r: 1.499"><img src="assets/koi-jackets.jpg" alt="Two models in Kings of Indigo jackets with embroidered patches" loading="lazy" style="--r: 1.498"><img src="assets/koi-dunes.jpg" alt="Two models in a denim jacket and an off-white shirt in the dunes" loading="lazy" style="--r: 1.285"></div>
+            <div class="koi-row"><img src="assets/koi-window.jpg" alt="Shop window with K.O.I. denim, sewing thread and rolled-up jeans" loading="lazy" style="--r: 0.750"><div class="koi-pair" style="--r: 1.600"><img src="assets/koi-studio.jpg" alt="Portrait of a man in a patched blue jacket and dark jeans on a wooden stool" loading="lazy" style="--r: 0.800"><img src="assets/koi-hat.jpg" alt="Man in a patterned indigo jacket and jeans in a mountain landscape" loading="lazy" style="--r: 0.800"></div></div>
+            <div class="koi-row"><img src="assets/koi-show-tour.jpg" alt="Cut-out invitation for the K.O.I. Spring 2016 show tour with a cowboy riding a koi fish" loading="lazy" style="--r: 1.370"><div class="koi-pair" style="--r: 2.605"><img src="assets/koi-bicycle.jpg" alt="Blue bicycle with red rims and a wooden crate in front of a classic sports car" loading="lazy" style="--r: 1.463"><img src="assets/koi-made-your-clothes.jpg" alt="Garment maker holding a sign that says I made your clothes" loading="lazy" style="--r: 1.143"></div></div>
+            <div class="koi-row"><img src="assets/koi-transport.jpg" alt="Poster: clean transport, garments travel by boat and truck only" loading="lazy" style="--r: 0.800"><div class="koi-pair" style="--r: 1.600"><img src="assets/koi-water.jpg" alt="Poster: less water use, from soil to store" loading="lazy" style="--r: 0.800"><img src="assets/koi-materials.jpg" alt="Poster: planet friendly materials, organic, recycled, natural and vegan" loading="lazy" style="--r: 0.800"></div></div>
+            <div class="koi-row"><img src="assets/koi-label.jpg" alt="Jeans label that says made with organic cotton" loading="lazy" style="--r: 1.000"><div class="koi-pair" style="--r: 1.800"><img src="assets/koi-vintage.jpg" alt="Rolled-up selvedge jeans with a text about sustainable innovations" loading="lazy" style="--r: 0.800"><img src="assets/koi-quote.jpg" alt="Quote by founder Tony Tonnaer about using less water when washing denim" loading="lazy" style="--r: 1.000"></div></div>
+            <div class="koi-row"><img src="assets/koi-together.jpg" alt="Kings of Indigo logo with a heart and handshake: working together for a better future" loading="lazy" style="--r: 1.000"><div class="koi-pair" style="--r: 1.974"><img src="assets/koi-recycled.jpg" alt="Quote: 40 fresh styles made from 100% recycled fibres" loading="lazy" style="--r: 1.000"><img src="assets/koi-mug.jpg" alt="Kings of Indigo mug with a koi fish and the word Pioneer" loading="lazy" style="--r: 0.974"></div></div>
         </div>
-        <div style="margin-top: 2rem; line-height: 1.8;">
-            <p>More about my work here is coming soon.</p>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:2.5rem"><div style="height:200px;border:2px dashed #bbb;border-radius:2rem;display:grid;place-items:center;color:#777">Photo coming soon</div><div style="height:200px;border:2px dashed #bbb;border-radius:2rem;display:grid;place-items:center;color:#777">Photo coming soon</div><div style="height:200px;border:2px dashed #bbb;border-radius:2rem;display:grid;place-items:center;color:#777">Photo coming soon</div></div>
+        <p style="margin-top: 1.5rem; text-align: center; font-size: .85rem;">Campaign images: Kings of Indigo</p>
     </main>
 
 <script src="script.js"></script>
