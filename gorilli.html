@@ -6,6 +6,24 @@
     <title>Gorilli — Raoul Dihal</title>
     <link rel="stylesheet" href="style.css?v=20261225-1">
     <link rel="stylesheet" href="mediaqueries.css">
+    <style>
+        .go-gallery { --g: 1.5rem; display: grid; gap: var(--g); margin-top: 2.5rem; }
+        .go-gallery img, .go-gallery video { display: block; width: 100%; min-width: 0; object-fit: cover; border-radius: 1.5rem; }
+        .go-row, .go-pair { display: flex; gap: var(--g); min-width: 0; }
+        .go-row > *, .go-pair > * { flex: var(--r) 1 0; }
+        .go-row img { aspect-ratio: var(--r); }
+        .go-top { display: grid; gap: var(--g); grid-template-columns: 280fr 696fr; grid-template-rows: 1fr 1fr; aspect-ratio: 1000 / 392; }
+        .go-top > * { height: 100%; min-height: 0; }
+        .go-top video { grid-column: 2; grid-row: 1 / 3; }
+        @media (max-width: 700px) {
+            .go-gallery { --g: .75rem; }
+            .go-gallery img, .go-gallery video { border-radius: 1rem; }
+            .go-row { flex-direction: column; }
+            .go-row > * { flex: none; }
+            .go-top { grid-template-columns: 1fr 1fr; grid-template-rows: 1.72fr 1fr; aspect-ratio: 1 / .92; }
+            .go-top video { grid-column: 1 / 3; grid-row: 1; }
+        }
+    </style>
 </head>
 <body>
 
@@ -200,25 +218,13 @@
             </section>
         </div>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:2.5rem">
-            <img src="assets/gorilli-concept-store.jpg" alt="The Gorilli Concept Store seen from the street" style="display: block; width: 100%; height: 204px; object-fit: cover; border-radius: 2rem;">
-            <video src="assets/gorilli-neon.mp4" poster="assets/gorilli-neon-poster.jpg"
-                autoplay muted loop playsinline
-                aria-label="Neon light in the Gorilli store at night, slowly changing from blue to red to purple"
-                style="display: block; width: 100%; height: 204px; object-fit: cover; border-radius: 2rem;"></video>
-            <img src="assets/gorilli-store-inside.jpg" alt="Inside the Gorilli store, a man in a black winter coat next to a rail of jackets and T-shirts" style="display: block; width: 100%; height: 204px; object-fit: cover; border-radius: 2rem;">
-            <img src="assets/gorilli-lookbook.jpg" alt="Group photo for the black and white Gorilli lookbook, everyone wearing Gorilli clothing" loading="lazy" style="display: block; width: 100%; height: 204px; object-fit: cover; border-radius: 2rem;">
-            <img src="assets/gorilli-exhibition.jpg" alt="Three framed and signed concert photos on the wall" loading="lazy" style="display: block; width: 100%; height: 204px; object-fit: cover; border-radius: 2rem;">
-            <img src="assets/gorilli-g-shock-event.jpg" alt="Two men showing their colourful watches at the Dee and Ricky x Casio G-Shock event" loading="lazy" style="display: block; width: 100%; height: 204px; object-fit: cover; border-radius: 2rem;">
-            <img src="assets/gorilli-caps.jpg" alt="Shelves with caps and Ice Cream cushions in the Gorilli store" loading="lazy" style="display: block; width: 100%; height: 204px; object-fit: cover; border-radius: 2rem;">
-            <img src="assets/gorilli-clothing-rail.jpg" alt="Clothing rail with T-shirts and jackets in the Gorilli store" loading="lazy" style="display: block; width: 100%; height: 204px; object-fit: cover; border-radius: 2rem;">
-            <img src="assets/gorilli-figures.jpg" alt="Two collectible figures in front of the Ice Cream logo in the Gorilli store" loading="lazy" style="display: block; width: 100%; height: 204px; object-fit: cover; border-radius: 2rem;">
-            <img src="assets/gorilli-bracelets.jpg" alt="Beaded bracelets in wooden boxes with the Gorilli logo" loading="lazy" style="display: block; width: 100%; height: 204px; object-fit: cover; border-radius: 2rem;">
-            <img src="assets/gorilli-sneaker.jpg" alt="Close-up of a red sneaker with the Gorilli name stitched on the side" loading="lazy" style="display: block; width: 100%; height: 204px; object-fit: cover; border-radius: 2rem;">
-            <img src="assets/gorilli-g-shock-delft-blue.jpg" alt="Campaign photo for the Delft blue Gorilli x Casio G-Shock DW-6900 watch" loading="lazy" style="display: block; width: 100%; height: 204px; object-fit: cover; object-position: 50% 75%; border-radius: 2rem;">
-            <img src="assets/gorilli-interior.jpg" alt="Interior of the Gorilli store with the counter, clothing rails and green neon light" loading="lazy" style="display: block; width: 100%; height: 204px; object-fit: cover; border-radius: 2rem;">
-            <img src="assets/gorilli-shopping-bags.jpg" alt="Two customers on the street carrying black and white Gorilli shopping bags" loading="lazy" style="display: block; width: 100%; height: 204px; object-fit: cover; border-radius: 2rem;">
-            <img src="assets/gorilli-card.jpg" alt="White Gorilli card with the red Gorilli logo" loading="lazy" style="display: block; width: 100%; height: 204px; object-fit: cover; border-radius: 2rem;">
+        <div class="go-gallery">
+            <div class="go-top"><img src="assets/gorilli-concept-store.jpg" alt="The Gorilli Concept Store seen from the street" loading="lazy" style="--r: 1.533"><video src="assets/gorilli-neon.mp4" poster="assets/gorilli-neon-poster.jpg" autoplay muted loop playsinline aria-label="Neon light in the Gorilli store at night, slowly changing from blue to red to purple"></video><img src="assets/gorilli-store-inside.jpg" alt="Inside the Gorilli store, a man in a black winter coat next to a rail of jackets and T-shirts" loading="lazy" style="--r: 1.502"></div>
+            <div class="go-row"><img src="assets/gorilli-lookbook.jpg" alt="Group photo for the black and white Gorilli lookbook, everyone wearing Gorilli clothing" loading="lazy" style="--r: 2.309"><img src="assets/gorilli-exhibition.jpg" alt="Three framed and signed concert photos on the wall" loading="lazy" style="--r: 1.508"></div>
+            <div class="go-row"><img src="assets/gorilli-clothing-rail.jpg" alt="Clothing rail with T-shirts and jackets in the Gorilli store" loading="lazy" style="--r: 1.619"><div class="go-pair" style="--r: 2.556"><img src="assets/gorilli-caps.jpg" alt="Shelves with caps and Ice Cream cushions in the Gorilli store" loading="lazy" style="--r: 1.297"><img src="assets/gorilli-figures.jpg" alt="Two collectible figures in front of the Ice Cream logo in the Gorilli store" loading="lazy" style="--r: 1.259"></div></div>
+            <div class="go-row"><img src="assets/gorilli-g-shock-event.jpg" alt="Two men showing their colourful watches at the Dee and Ricky x Casio G-Shock event" loading="lazy" style="--r: 1.501"><img src="assets/gorilli-g-shock-delft-blue.jpg" alt="Campaign photo for the Delft blue Gorilli x Casio G-Shock DW-6900 watch" loading="lazy" style="--r: 1.000"></div>
+            <div class="go-row"><div class="go-pair" style="--r: 2.834"><img src="assets/gorilli-sneaker.jpg" alt="Close-up of a red sneaker with the Gorilli name stitched on the side" loading="lazy" style="--r: 1.332"><img src="assets/gorilli-bracelets.jpg" alt="Beaded bracelets in wooden boxes with the Gorilli logo" loading="lazy" style="--r: 1.502"></div></div>
+            <div class="go-row"><img src="assets/gorilli-interior.jpg" alt="Interior of the Gorilli store with the counter, clothing rails and green neon light" loading="lazy" style="--r: 1.333"><div class="go-pair" style="--r: 2.776"><img src="assets/gorilli-shopping-bags.jpg" alt="Two customers on the street carrying black and white Gorilli shopping bags" loading="lazy" style="--r: 1.333"><img src="assets/gorilli-card.jpg" alt="White Gorilli card with the red Gorilli logo" loading="lazy" style="--r: 1.443"></div></div>
         </div>
     </main>
 
