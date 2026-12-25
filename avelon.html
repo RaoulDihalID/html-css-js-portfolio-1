@@ -6,6 +6,19 @@
     <title>Avelon — Raoul Dihal</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="mediaqueries.css">
+    <style>
+        .av-gallery { --g: 1.5rem; display: grid; gap: var(--g); margin-top: 2.5rem; }
+        .av-gallery img { display: block; width: 100%; min-width: 0; object-fit: cover; aspect-ratio: var(--r); border-radius: 1.5rem; }
+        .av-video { display: block; width: 100%; min-width: 0; aspect-ratio: 16 / 9; border: 0; border-radius: 1.5rem; }
+        .av-row, .av-pair { display: flex; gap: var(--g); min-width: 0; }
+        .av-row > *, .av-pair > * { flex: var(--r) 1 0; }
+        @media (max-width: 700px) {
+            .av-gallery { --g: .75rem; }
+            .av-gallery img, .av-video { border-radius: 1rem; }
+            .av-row { flex-direction: column; }
+            .av-row > * { flex: none; }
+        }
+    </style>
 </head>
 <body>
 
@@ -21,13 +34,30 @@
 <main style="max-width: 1000px; margin: 11rem auto 3rem; padding: 0 1.5rem;">
         <a href="index.html">← Back to main page</a>
         <h1 class="title">Avelon</h1>
-        <div style="margin-top: 2rem; line-height: 1.8; text-align: center;">
-            <p><strong>Role</strong> · Period</p>
+        <p style="margin-top: 1rem; text-align: center;"><strong>Marketing, PR &amp; E-commerce Intern</strong> · 2014–2015</p>
+
+        <p style="margin: 2rem auto 0; max-width: 720px; line-height: 1.8; text-align: center;">
+            During my internship at Avelon (Frenken Fashion), I supported the label’s
+            high-end brand identity, from the shop floor to the online channels.
+        </p>
+
+        <section class="details-container" style="height: auto; margin: 2.5rem 0 0; padding: 2rem; text-align: left;">
+            <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">What I worked on</h2>
+            <ul style="padding-left: 1.2rem; line-height: 1.9; color: rgb(85, 85, 85); columns: 3 220px; column-gap: 3rem;">
+                <li>Retail</li>
+                <li>E-commerce</li>
+                <li>Events</li>
+                <li>Fashion shows</li>
+                <li>Sponsorship</li>
+                <li>Digital communication</li>
+            </ul>
+        </section>
+
+        <div class="av-gallery">
+            <div class="av-row"><iframe class="av-video" style="--r: 1.778" src="https://www.youtube-nocookie.com/embed/Q8Ny5oCsa2Q?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=Q8Ny5oCsa2Q&amp;playsinline=1&amp;rel=0" title="Avelon at Mercedes-Benz Fashion Week Amsterdam, January 2015" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><img src="assets/avelon-runway.jpg" alt="Model on the runway in a white outfit with fringed sleeves" loading="lazy" style="--r: 0.667"></div>
+            <div class="av-row"><img src="assets/avelon-atelier.jpg" alt="Erik Frenken adjusting a black coat in the Avelon studio" loading="lazy" style="--r: 0.893"><div class="av-pair" style="--r: 1.758"><img src="assets/avelon-trench.jpg" alt="Man in black holding a beige trench coat between moving boxes and mannequins" loading="lazy" style="--r: 0.936"><img src="assets/avelon-portrait.jpg" alt="Black and white portrait of a man with his arms crossed" loading="lazy" style="--r: 0.823"></div></div>
+            <div class="av-row"><img src="assets/avelon-wave.jpg" alt="Erik Frenken waving to the audience at the end of a show" loading="lazy" style="--r: 1.778"><img src="assets/avelon-audience.jpg" alt="Front row applauding during the show" loading="lazy" style="--r: 1.343"></div>
         </div>
-        <div style="margin-top: 2rem; line-height: 1.8;">
-            <p>More about my work here is coming soon.</p>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:2.5rem"><div style="height:200px;border:2px dashed #bbb;border-radius:2rem;display:grid;place-items:center;color:#777">Photo coming soon</div><div style="height:200px;border:2px dashed #bbb;border-radius:2rem;display:grid;place-items:center;color:#777">Photo coming soon</div><div style="height:200px;border:2px dashed #bbb;border-radius:2rem;display:grid;place-items:center;color:#777">Photo coming soon</div></div>
     </main>
 
 <script src="script.js"></script>
