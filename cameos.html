@@ -52,9 +52,21 @@
         .book-spine b { color: #f04023; font-size: 1.05rem; }
         .book-text h2 a, .book-text p a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
         .book-text h2 a:hover, .book-text p a:hover { color: #d5341a; }
+        .model-title { margin-top: 4rem; font-size: 2rem; text-align: center; }
+        .model-card { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1.5rem; margin-top: 1.5rem; padding: 3rem 1.5rem; border-radius: 1.5rem; background: #e9e1f5; }
+        .model-card img { display: block; justify-self: center; width: 300px; max-width: 100%; height: auto; border-radius: 1rem; }
+        .model-text { justify-self: center; max-width: 24rem; }
+        .model-text h3 { font-size: 2rem; line-height: 1.2; color: #000; }
+        .model-text p { margin-top: .9rem; line-height: 1.8; }
+        .model-text a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+        .model-text a:hover { color: #6a3aa8; }
         .book-text h2 { font-size: 2rem; }
         .book-text p { margin-top: .9rem; max-width: 26rem; line-height: 1.8; }
         @media (max-width: 700px) {
+            .model-title { margin-top: 3rem; }
+            .model-card { grid-template-columns: 1fr; gap: 1.8rem; border-radius: 1rem; }
+            .model-card img { order: -1; }
+            .model-text { justify-self: start; }
             .book-card { grid-template-columns: 1fr; gap: 2.2rem; margin-top: 2.5rem; border-radius: 1rem; }
             .book-stage { --w: 180px; --d: 25px; }
             .cam-list { grid-template-columns: 1fr; gap: 2rem; }
@@ -209,7 +221,7 @@
 <main style="max-width: 1000px; margin: 2rem auto 3rem; padding: 0 1.5rem;">
         <a href="index.html">← Back to main page</a>
         <h1 class="title">Cameos</h1>
-        <p style="margin-top: 1rem; text-align: center;"><strong>Cameo appearances</strong> · A novel and music videos</p>
+        <p style="margin-top: 1rem; text-align: center;"><strong>Cameo appearances</strong> · A novel, model work and music videos</p>
 
         <div class="book-card">
             <div class="book-side">
@@ -228,6 +240,16 @@
                 <p>A novel by <a href="https://uitgeverijprometheus.nl/auteurs/parham-rahimzadeh/" target="_blank" rel="noopener">Parham Rahimzadeh</a><br>2021 · <a href="https://uitgeverijprometheus.nl/boeken/arab-e-boek/" target="_blank" rel="noopener">Prometheus</a></p>
                 <p>A few of my character traits were used to shape one of the characters. You can find my name in the acknowledgements.</p>
             </div>
+        </div>
+
+        <h2 class="model-title">Model Work</h2>
+        <div class="model-card">
+            <div class="model-text">
+                <h3><a href="https://www.instagram.com/unqrnstudio/" target="_blank" rel="noopener">UNQRNSTUDIO</a></h3>
+                <p>Dutch artificial creator.<br>Art for private collectors.</p>
+                <p>#UNQRN #DUTCHARTIST</p>
+            </div>
+            <img src="assets/model-unqrn.jpg" alt="Model wearing a light grey T-shirt with a purple UNQRN wave print" width="334" height="500" loading="lazy">
         </div>
 
         <p style="margin: 3.5rem auto 0; max-width: 720px; line-height: 1.8; text-align: center;">
