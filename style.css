@@ -1063,3 +1063,12 @@ body.reviewer-locked #reviewer-form button { cursor: pointer !important; }
     .table-hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .project-card, .project-card *, .past-panel, .past-panel img, .print { transition: none; } }
+
+/* Homepage: software cards as wide as the other cards, all programs on one row */
+#experience .software-group { position: relative; }
+@media screen and (min-width: 801px) {
+    #experience .software-group .about-containers { max-width: none; gap: 1rem; margin: 1rem 0; }
+    #experience .software-group .article-container { flex-wrap: nowrap; }
+    #experience .software-group article { flex: 1 1 0; }
+    #experience .software-group .software-logo[src*="keyshot"] { width: 104px; }
+}
