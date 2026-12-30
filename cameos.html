@@ -33,7 +33,7 @@
             background-repeat: no-repeat; }
         .cam h2 { margin-top: 1rem; font-size: 1.3rem; }
         .cam p { margin-top: .25rem; line-height: 1.6; }
-        .book-card { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1.5rem; margin-top: 3.5rem; padding: 3rem 1.5rem; border-radius: 1.5rem; background: #f1efea; }
+        .book-card { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1.5rem; margin-top: 2.5rem; padding: 3rem 1.5rem; border-radius: 1.5rem; background: #f1efea; }
         .book-side { display: grid; justify-items: center; gap: 1.8rem; }
         .book-stage { --w: 220px; --d: 30px; width: var(--w); aspect-ratio: 16 / 25; padding: 0; border: 0; background: none; perspective: 1400px; cursor: pointer; }
         .book { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateY(24deg); transition: transform 1.1s cubic-bezier(.5, .05, .2, 1); }
@@ -211,9 +211,29 @@
 <main style="max-width: 1000px; margin: 2rem auto 3rem; padding: 0 1.5rem;">
         <a href="index.html">← Back to main page</a>
         <h1 class="title">Cameos</h1>
-        <p style="margin-top: 1rem; text-align: center;"><strong>Cameo appearances</strong> · Music videos and a novel</p>
+        <p style="margin-top: 1rem; text-align: center;"><strong>Cameo appearances</strong> · A novel and music videos</p>
 
-        <p style="margin: 2rem auto 0; max-width: 720px; line-height: 1.8; text-align: center;">
+        <div class="book-card">
+            <div class="book-side">
+                <button type="button" class="book-stage" aria-label="Turn the book over">
+                    <span class="book">
+                        <img class="book-front" src="assets/arab-front.jpg" alt="Front cover of the novel Arab">
+                        <img class="book-back" src="assets/arab-back.jpg" alt="Back cover of the novel Arab">
+                        <span class="book-spine" aria-hidden="true"><b>ARAB</b> Parham Rahimzadeh</span>
+                        <span class="book-pages"></span>
+                    </span>
+                </button>
+                <button type="button" class="book-turn">Turn book over</button>
+            </div>
+            <div class="book-text">
+                <h2><a href="https://uitgeverijprometheus.nl/boeken/arab-e-boek/" target="_blank" rel="noopener">Arab</a></h2>
+                <p>A novel by <a href="https://uitgeverijprometheus.nl/auteurs/parham-rahimzadeh/" target="_blank" rel="noopener">Parham Rahimzadeh</a><br>2021 · Prometheus</p>
+                <p>A few of my character traits were used to shape one of the characters. You can find my name in the acknowledgements.</p>
+                <a class="book-buy" href="https://www.bol.com/nl/nl/p/arab/9300000018466916/" target="_blank" rel="noopener">Buy the book at bol.com ↗</a>
+            </div>
+        </div>
+
+        <p style="margin: 3.5rem auto 0; max-width: 720px; line-height: 1.8; text-align: center;">
             Every now and then I step in front of the camera.
             Press play and see if you can spot me.
         </p>
@@ -249,26 +269,6 @@
                 <h2>Camera</h2>
                 <p>Kubus &amp; BangBang ft. Sticks<br>2008</p>
             </article>
-        </div>
-
-        <div class="book-card">
-            <div class="book-side">
-                <button type="button" class="book-stage" aria-label="Turn the book over">
-                    <span class="book">
-                        <img class="book-front" src="assets/arab-front.jpg" alt="Front cover of the novel Arab">
-                        <img class="book-back" src="assets/arab-back.jpg" alt="Back cover of the novel Arab">
-                        <span class="book-spine" aria-hidden="true"><b>ARAB</b> Parham Rahimzadeh</span>
-                        <span class="book-pages"></span>
-                    </span>
-                </button>
-                <button type="button" class="book-turn">Turn book over</button>
-            </div>
-            <div class="book-text">
-                <h2><a href="https://uitgeverijprometheus.nl/boeken/arab-e-boek/" target="_blank" rel="noopener">Arab</a></h2>
-                <p>A novel by <a href="https://uitgeverijprometheus.nl/auteurs/parham-rahimzadeh/" target="_blank" rel="noopener">Parham Rahimzadeh</a><br>2021 · Prometheus</p>
-                <p>A few of my character traits were used to shape one of the characters. You can find my name in the acknowledgements.</p>
-                <a class="book-buy" href="https://www.bol.com/nl/nl/p/arab/9300000018466916/" target="_blank" rel="noopener">Buy the book at bol.com ↗</a>
-            </div>
         </div>
     </main>
 
