@@ -1,0 +1,50 @@
+/* Pages for Gorilli, Avelon and Kings of Indigo */
+.xp { margin: 1rem 0 4rem; }
+.xp-in { box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+.xp-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .5rem 3rem; margin: 1.2rem 0 2rem; }
+.xp-head h1 { font-size: clamp(2.6rem, 7.5vw, 6rem); line-height: 1; letter-spacing: -.045em; }
+.xp-head p { max-width: 22rem; line-height: 1.6; }
+.xp-body { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem 5rem; margin-top: 4rem; }
+.xp-lead p { font-size: 1.35rem; line-height: 1.65; color: #222; }
+.xp-lead p + p { margin-top: 1.2rem; }
+.xp h2 { font-size: 1.3rem; }
+.xp-list { margin: .8rem 0 0; padding: 0; list-style: none; }
+.xp-list li { padding: .75rem 0; border-top: 1px solid #ccc; line-height: 1.5; color: #333; }
+.xp-names { margin-top: 4.5rem; }
+.xp-names p { margin-top: .8rem; font-size: clamp(1.4rem, 3.1vw, 2.4rem); font-weight: 600; line-height: 1.35; letter-spacing: -.02em; color: #111; }
+.xp-names p + p { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: #555; }
+.xp-names span { white-space: nowrap; }
+.xp-film { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 4.5rem; border: 0; border-radius: 1.5rem; }
+.xp-credit { margin-top: 1rem; text-align: center; font-size: .85rem; }
+
+/* Without WebGL this is an ordinary strip you can scroll sideways. */
+.glass { position: relative; overflow: hidden; background: var(--glass-bg, #ddd); }
+.glass-list { display: flex; align-items: center; gap: 2rem; margin: 0; padding: 4rem 2rem; overflow-x: auto; list-style: none; }
+.glass-list li { flex: none; }
+.glass-list img, .glass-list video { display: block; width: auto; height: 320px; border-radius: .9rem; }
+.glass.is-live { height: clamp(460px, 48vw, 680px); }
+.glass.is-live .glass-list { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.glass canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.glass canvas:active { cursor: grabbing; }
+.glass canvas:focus-visible { outline: 4px solid #1a73e8; outline-offset: -6px; }
+.glass-title { position: absolute; top: 7%; left: 50%; width: min(80%, 26rem); transform: translateX(-50%); text-align: center; font-weight: 600; font-size: 1.05rem; color: #14171c; pointer-events: none; transition: opacity .18s; }
+.glass-bar { position: absolute; bottom: 6%; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: .9rem; color: #14171c; font-weight: 600; font-variant-numeric: tabular-nums; }
+.glass-bar button, .glass-zoom button { width: 2.9rem; height: 2.9rem; border: 1px solid #fff; border-radius: 50%; background: #ffffff8c; color: #14171c; font: 600 1.1rem Poppins, sans-serif; cursor: pointer; box-shadow: 0 4px 14px #0000001f, inset 0 2px 6px #ffffffd9; }
+.glass-bar button:hover, .glass-zoom button:hover { background: #fff; }
+.glass-bar output { min-width: 4.6rem; text-align: center; }
+.glass-zoom { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: none; }
+.glass-zoom::backdrop { background: #14171ce0; }
+.glass-zoom img { position: absolute; inset: 0; margin: auto; max-width: 92vw; max-height: 86dvh; border-radius: .8rem; }
+.glass-zoom button { position: absolute; top: 1rem; right: 1rem; }
+
+@media (max-width: 800px) {
+    .xp-body { grid-template-columns: 1fr; margin-top: 2.5rem; }
+    .xp-lead p { font-size: 1.1rem; }
+    .xp-names, .xp-film { margin-top: 3rem; }
+}
+@media (max-width: 700px) {
+    .xp-in { padding: 0; }
+    .glass { margin-inline: -1rem; }
+    .glass-list img, .glass-list video { height: 220px; }
+    .xp-film { border-radius: 1rem; }
+}
