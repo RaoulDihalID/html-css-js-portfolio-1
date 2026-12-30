@@ -1,15 +1,16 @@
 /* Pages for Gorilli, Avelon and Kings of Indigo */
 .xp { margin: 1rem 0 4rem; }
 .xp-in { box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
-.xp-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .5rem 3rem; margin: 1.2rem 0 2rem; }
-.xp-head h1 { font-size: clamp(2.6rem, 7.5vw, 6rem); line-height: 1; letter-spacing: -.045em; }
-.xp-head p { max-width: 22rem; line-height: 1.6; }
-.xp-body { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem 5rem; margin-top: 4rem; }
-.xp-lead p { font-size: 1.35rem; line-height: 1.65; color: #222; }
-.xp-lead p + p { margin-top: 1.2rem; }
+.xp-head { display: grid; grid-template-columns: fit-content(19rem) 1fr; align-items: start; gap: 1.2rem 3rem; margin: 1.2rem 0 2rem; }
+.xp-head h1 { grid-column: 1 / -1; font-size: clamp(2.6rem, 7.5vw, 6rem); line-height: 1; letter-spacing: -.045em; }
+.xp-head p { line-height: 1.6; }
+.xp-head span { white-space: nowrap; }
+.xp-body { margin-top: 4rem; }
+.xp-lead p { color: #222; }
+.xp-lead p + p { margin-top: .5rem; }
 .xp h2 { font-size: 1.3rem; }
-.xp-list { margin: .8rem 0 0; padding: 0; list-style: none; }
-.xp-list li { padding: .75rem 0; border-top: 1px solid #ccc; line-height: 1.5; color: #333; }
+.xp-list { margin: .8rem 0 0; padding: 0; columns: 2 320px; column-gap: 5rem; list-style: none; }
+.xp-list li { padding: .75rem 0; border-top: 1px solid #ccc; break-inside: avoid; line-height: 1.5; color: #333; }
 .xp-names { margin-top: 4.5rem; }
 .xp-names p { margin-top: .8rem; font-size: clamp(1.4rem, 3.1vw, 2.4rem); font-weight: 600; line-height: 1.35; letter-spacing: -.02em; color: #111; }
 .xp-names p + p { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: #555; }
@@ -38,8 +39,9 @@
 .glass-zoom button { position: absolute; top: 1rem; right: 1rem; }
 
 @media (max-width: 800px) {
-    .xp-body { grid-template-columns: 1fr; margin-top: 2.5rem; }
-    .xp-lead p { font-size: 1.1rem; }
+    .xp-head { grid-template-columns: 1fr; gap: .8rem; }
+    .xp-body { margin-top: 2.5rem; }
+    .xp-list { columns: 1; }
     .xp-names, .xp-film { margin-top: 3rem; }
 }
 @media (max-width: 700px) {
