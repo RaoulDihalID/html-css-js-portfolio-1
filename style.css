@@ -1007,7 +1007,8 @@ body.reviewer-locked #reviewer-form button { cursor: pointer !important; }
 
 /* Homepage on desktop: blocks are as tall as their content, with even spacing */
 @media screen and (min-width: 1201px) {
-    #profile { height: auto; min-height: 66vh; }
+    #desktop-nav { height: 7.5rem; }
+    #profile { height: auto; padding: 3rem 0 3.5rem; }
     #about-me, #workflow, #experience, #projects { height: auto; padding-top: 3rem; padding-bottom: 4rem; }
     .capabilities-screen { min-height: 0; padding-bottom: 0; }
     #experience .software-group, #experience .courses-group { margin-top: 4rem; }
