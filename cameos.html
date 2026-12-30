@@ -7,89 +7,101 @@
     <link rel="stylesheet" href="style.css?v=20261225-1">
     <link rel="stylesheet" href="mediaqueries.css">
     <style>
-        .cam-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; margin-top: 2.5rem; }
-        .cam { min-width: 0; container-type: inline-size; }
-        .cam:first-child { grid-column: 1 / -1; }
-        .cam-screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 1.5rem; background: #111; }
-        .cam-screen iframe { display: block; width: 100%; height: 100%; border: 0; }
-        .cam-cover { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; color: #fff; text-decoration: none; }
-        .cam-cover:hover { color: #fff; text-decoration: none; }
-        .cam-word { font-weight: 700; line-height: 1; letter-spacing: -.05em; white-space: nowrap; transition: transform .5s ease; }
-        .cam-cover:hover .cam-word { transform: scale(1.05); }
-        .cam-play { position: absolute; left: 4cqw; bottom: 4cqw; display: flex; align-items: center; gap: .6rem; padding: .6rem 1.1rem; border-radius: 2rem; background: #fff; color: #111; font-size: .9rem; font-weight: 600; }
-        .cam-play::before { content: ""; border-left: .7rem solid; border-block: .42rem solid transparent; }
-        .cam-cover:focus-visible { outline: 4px solid #1a73e8; outline-offset: -8px; border-radius: 1.5rem; }
-        .cam-yuh { background: #e4391f; }
-        .cam-yuh .cam-word { font-size: 40cqw; color: #ffd9c9; }
-        @container (max-width: 520px) { .cam-yuh { padding-bottom: 11cqw; } .cam-yuh .cam-word { font-size: 34cqw; } }
-        .cam-rotterdam { background: linear-gradient(#00793f 0 33.3%, #fff 33.3% 66.7%, #00793f 66.7%); }
-        .cam-rotterdam .cam-word { font-size: 17cqw; color: #111; }
-        .cam-camera { background: #17191c; }
-        .cam-camera .cam-word { font-size: 18cqw; color: #f4f1ea; }
-        .cam-camera::before { content: ""; position: absolute; inset: 7cqw; background:
-            linear-gradient(#fff 0 0) 0 0 / 9cqw 2px, linear-gradient(#fff 0 0) 0 0 / 2px 9cqw,
-            linear-gradient(#fff 0 0) 100% 0 / 9cqw 2px, linear-gradient(#fff 0 0) 100% 0 / 2px 9cqw,
-            linear-gradient(#fff 0 0) 100% 100% / 9cqw 2px, linear-gradient(#fff 0 0) 100% 100% / 2px 9cqw;
-            background-repeat: no-repeat; }
-        .cam h2 { margin-top: 1rem; font-size: 1.3rem; }
-        .cam p { margin-top: .25rem; line-height: 1.6; }
-        .book-card { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1.5rem; margin-top: 2.5rem; padding: 3rem 1.5rem; border-radius: 1.5rem; background: #f1efea; }
-        .book-side { display: grid; justify-items: center; gap: 1.8rem; }
-        .book-stage { --w: 220px; --d: 30px; width: var(--w); aspect-ratio: 16 / 25; padding: 0; border: 0; background: none; perspective: 1400px; cursor: pointer; }
+        .deck { --ink: #14171c; margin: 2.5rem 0 0; padding: 4rem 1.5rem 5rem; background: #d3e5f4; }
+        .deck-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6rem 2.2rem; max-width: 1040px; margin: 0 auto; padding: 0; list-style: none; perspective: 1400px; }
+        .deck-card, .duo-card { box-sizing: border-box; border: 10px solid #fff; border-radius: 1.4rem; background: #fff; }
+        .deck-card { display: block; width: 100%; padding: 0; font: inherit; color: var(--ink); text-align: left; cursor: pointer; box-shadow: 0 14px 0 #17364f26; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--up, 0)); transition: transform .25s ease-out; animation: deal .7s cubic-bezier(.2, 1.3, .4, 1) backwards; animation-delay: calc(var(--i) * 90ms); }
+        .deck-card:hover { --up: -10px; }
+        .deck-card:focus-visible, .duo button:focus-visible, .duo a:focus-visible { outline: 4px solid #1a73e8; outline-offset: 4px; }
+        @keyframes deal { from { opacity: 0; transform: translateY(120px) rotate(calc((var(--i) - 2.5) * 5deg)); } }
+        .art { position: relative; display: block; overflow: hidden; border-radius: .8rem; container-type: inline-size; }
+        .deck-card .art { aspect-ratio: 3 / 4; }
+        .plate { position: absolute; z-index: 2; left: 6%; right: 6%; bottom: 5%; overflow: hidden; border: 3px solid var(--ink); border-radius: .5rem; text-align: center; }
+        .plate b { display: block; padding: .35rem .5rem; background: var(--ink); color: #fff; font-size: 1.35rem; line-height: 1.3; }
+        .plate span { display: block; padding: .3rem .5rem; background: #fff; color: var(--ink); font-size: .9rem; font-weight: 600; }
+
+        .art-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: transform .5s ease; }
+        .deck-card:hover .art-photo > img { transform: scale(1.06); }
+        .art-arab { background: #f04023; }
+        .art-arab > img { position: absolute; left: 21%; top: 7%; width: 58%; transform: rotate(-7deg); box-shadow: 0 10px 24px #0006; transition: transform .4s ease; }
+        .deck-card:hover .art-arab > img { transform: rotate(5deg) scale(1.05); }
+        .art-yuh { background: #ffc61a; }
+        .yuh { position: absolute; inset: -8% -10% 0; display: grid; align-content: start; justify-items: center; transform: rotate(-9deg); font-weight: 700; font-size: 45cqw; line-height: .82; letter-spacing: -.05em; }
+        .yuh i { font-style: normal; transition: transform .35s cubic-bezier(.2, 1.6, .4, 1); }
+        .yuh i:nth-child(2) { color: #e4391f; }
+        .yuh i:nth-child(3) { color: #fff; }
+        .deck-card:hover .yuh i:nth-child(odd) { transform: translateX(7cqw); }
+        .deck-card:hover .yuh i:nth-child(even) { transform: translateX(-7cqw); }
+        .art-rotterdam { background: linear-gradient(#07834a 0 33.3%, #fff 33.3% 66.6%, #07834a 66.6%); }
+        .art-rotterdam svg { position: absolute; inset: 0; width: 100%; height: 82%; overflow: visible; transition: transform .5s ease; }
+        .deck-card:hover .art-rotterdam svg { transform: scale(1.07); }
+        .art-camera { background: #394049; }
+        .art-camera svg { position: absolute; left: 14%; top: 13%; width: 72%; }
+        .art-camera::after { content: "REC"; position: absolute; top: 5%; right: 7%; color: #fff; font-size: .8rem; font-weight: 600; letter-spacing: .08em; }
+        .art-camera::before { content: ""; position: absolute; top: calc(5% + .3rem); right: calc(7% + 2.5rem); width: .65rem; height: .65rem; border-radius: 50%; background: #ff3b2f; animation: rec 1.2s steps(2, jump-none) infinite; }
+        @keyframes rec { to { opacity: 0; } }
+
+        .duo { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: auto; }
+        .duo::backdrop { background: #1c3348d9; }
+        .duo-in { box-sizing: border-box; min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 4.5rem 1.5rem 5.5rem; }
+        .duo-card { flex: none; box-shadow: 0 24px 50px #0006; }
+        .duo-pic { z-index: 1; width: 400px; transform: rotate(-6deg); animation: in-left .55s cubic-bezier(.2, 1.35, .4, 1) backwards; transition: transform .3s ease; }
+        .duo-info { width: 400px; min-height: 480px; margin-left: -6px; padding: 1.8rem; background: var(--tint); color: #14171c; transform: rotate(5deg) translateY(10px); animation: in-right .55s cubic-bezier(.2, 1.35, .4, 1) .08s backwards; transition: transform .3s ease; }
+        .duo-pic.straight, .duo-info:hover, .duo-info:focus-within { transform: none; }
+        @keyframes in-left { from { opacity: 0; transform: translate(45%, 60px) rotate(8deg) scale(.7); } }
+        @keyframes in-right { from { opacity: 0; transform: translate(-45%, 60px) rotate(-8deg) scale(.7); } }
+        .duo-pic .art { aspect-ratio: 3 / 4; }
+        .duo-wide .duo-pic { width: min(620px, 54vw); }
+        .duo-wide .duo-info { min-height: 400px; }
+        .duo-wide .duo-pic .art { aspect-ratio: 16 / 10; }
+        .duo-wide .yuh { inset: 0; align-content: center; font-size: 37cqw; }
+        .duo-wide .yuh i:nth-child(n + 2) { display: none; }
+        .duo-wide .art-rotterdam svg { height: 100%; }
+        .duo-wide .art-camera svg { left: 30%; top: 14%; width: 40%; }
+        .art iframe { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0; background: #000; }
+        .duo-info h2 { font-size: 2rem; line-height: 1.15; }
+        .duo-info p { margin-top: .9rem; color: inherit; line-height: 1.7; }
+        .duo-info .kind { margin-top: .2rem; font-weight: 600; }
+        .duo-info a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+        .duo-info a:hover { text-decoration-thickness: 3px; }
+        .duo-btn { padding: .65rem 1.2rem; border: 0; border-radius: 2rem; background: #fff; color: #14171c; font: 600 .95rem Poppins, sans-serif; cursor: pointer; box-shadow: 0 3px 10px #0004; }
+        .duo-btn:hover { background: #14171c; color: #fff; }
+        .art .duo-btn { position: absolute; z-index: 2; left: 50%; bottom: 5%; transform: translateX(-50%); white-space: nowrap; }
+        .duo-nav { position: fixed; z-index: 5; left: 0; right: 0; bottom: 1.2rem; display: flex; justify-content: center; gap: .6rem; pointer-events: none; }
+        .duo-nav button { pointer-events: auto; }
+
+        .book-stage { --w: 230px; --d: 30px; position: absolute; left: calc(50% - var(--w) / 2); top: 7%; width: var(--w); aspect-ratio: 16 / 25; padding: 0; border: 0; background: none; perspective: 1400px; cursor: pointer; }
         .book { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateY(24deg); transition: transform 1.1s cubic-bezier(.5, .05, .2, 1); }
-        .book-stage:hover .book { transform: rotateY(12deg); }
         .book.turned { transform: rotateY(204deg); }
-        .book-stage:hover .book.turned { transform: rotateY(192deg); }
         .book > * { position: absolute; top: 0; height: 100%; backface-visibility: hidden; }
         .book-front, .book-back { left: 0; width: 100%; object-fit: cover; }
         .book-front { transform: translateZ(calc(var(--d) / 2)); }
         .book-back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
         .book-spine, .book-pages { left: calc(50% - var(--d) / 2); width: var(--d); }
-        .book-spine { display: flex; align-items: center; justify-content: center; gap: .8rem; writing-mode: vertical-rl; background: #0c0d0f; color: #fff; font: 500 .72rem Poppins, sans-serif; letter-spacing: .06em; white-space: nowrap; transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
-        .book-pages { background: repeating-linear-gradient(90deg, #f7f2e6 0 2px, #ddd5c3 2px 3px); transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 3px)); }
-        .book-stage:focus-visible { outline: 3px solid #1a73e8; outline-offset: 14px; }
-        .book-turn { padding: .6rem 1.2rem; border: 0; border-radius: 2rem; background: #111; color: #fff; font: 600 .9rem Poppins, sans-serif; cursor: pointer; }
+        .book-spine { display: flex; align-items: center; justify-content: center; gap: .8rem; writing-mode: vertical-rl; background: #0c0d0f; color: #fff; font: 500 .72rem Poppins, sans-serif; white-space: nowrap; transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
         .book-spine b { color: #f04023; font-size: 1.05rem; }
-        .book-text h2 a, .book-text p a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-        .book-text h2 a:hover, .book-text p a:hover { color: #d5341a; }
-        .model-title { margin-top: 4rem; font-size: 2rem; text-align: center; }
-        .model-card { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1.5rem; margin-top: 1.5rem; padding: 3rem 1.5rem; border-radius: 1.5rem; background: #e9e1f5; }
-        .model-card img { display: block; justify-self: center; width: 300px; max-width: 100%; height: auto; border-radius: 1rem; }
-        .model-text { justify-self: center; max-width: 24rem; }
-        .model-text h3 { font-size: 2rem; line-height: 1.2; color: #000; }
-        .model-text p { margin-top: .9rem; line-height: 1.8; }
-        .model-text a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-        .model-text a:hover { color: #6a3aa8; }
-        .shoot-card { margin-top: 1.5rem; overflow: hidden; border: 1px solid #ddd; border-radius: 1.5rem; background: #fff; }
-        .shoot-card > img { display: block; width: 100%; height: auto; }
-        .shoot-info { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; padding: 2.5rem; }
-        .shoot-card h3 { font-size: 1.7rem; line-height: 1.25; color: #000; }
-        .shoot-card h4 { margin-top: 1.4rem; font-size: 1rem; color: #000; }
-        .shoot-card p, .shoot-card li { color: #555; line-height: 1.8; }
-        .shoot-card p { margin-top: .7rem; }
-        .shoot-card ul { margin-top: .3rem; padding: 0; list-style: none; }
-        .shoot-card p a, .shoot-card li a { color: #000; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-        .shoot-card p a:hover, .shoot-card li a:hover { color: #777; }
-        .shoot-video { container-type: inline-size; min-width: 0; }
-        .shoot-video .cam-screen { border-radius: 1rem; }
-        .cam-shoot { background: #ececea; }
-        .cam-shoot .cam-word { padding-bottom: 10cqw; font-size: 14cqw; line-height: 1.05; text-align: center; color: #111; }
-        .cam-shoot .cam-play { background: #111; color: #fff; }
-        .book-text h2 { font-size: 2rem; }
-        .book-text p { margin-top: .9rem; max-width: 26rem; line-height: 1.8; }
-        @media (max-width: 700px) {
-            .model-title { margin-top: 3rem; }
-            .model-card { grid-template-columns: 1fr; gap: 1.8rem; border-radius: 1rem; }
-            .model-card img { order: -1; }
-            .model-text { justify-self: start; }
-            .shoot-card { border-radius: 1rem; }
-            .shoot-info { grid-template-columns: 1fr; gap: 1.8rem; padding: 1.8rem 1.5rem; }
-            .book-card { grid-template-columns: 1fr; gap: 2.2rem; margin-top: 2.5rem; border-radius: 1rem; }
-            .book-stage { --w: 180px; --d: 25px; }
-            .cam-list { grid-template-columns: 1fr; gap: 2rem; }
-            .cam-screen { border-radius: 1rem; }
+        .book-pages { background: repeating-linear-gradient(90deg, #f7f2e6 0 2px, #ddd5c3 2px 3px); transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 3px)); }
+
+        @media (max-width: 900px) {
+            .duo-in { flex-direction: column; justify-content: flex-start; padding: 1.5rem 1.2rem 6rem; }
+            .duo-pic, .duo-wide .duo-pic { width: min(100%, 340px); transform: rotate(-2.5deg); }
+            .duo-info, .duo-wide .duo-info { width: min(100%, 340px); min-height: 0; margin: -4px 0 0; padding: 1.4rem; transform: rotate(1.5deg); }
+            .duo-pic .art { aspect-ratio: 4 / 5; }
+            .book-stage { --w: 190px; --d: 25px; }
         }
-        @media (prefers-reduced-motion: reduce) { .cam-word, .book { transition: none; } }
+        @media (max-width: 700px) {
+            .deck { margin-inline: -1rem; padding: 2rem 1rem 3rem; }
+            .deck-grid { grid-template-columns: 1fr 1fr; gap: 1.6rem .9rem; }
+            .deck-card { border-width: 6px; border-radius: 1rem; box-shadow: 0 8px 0 #17364f26; }
+            .plate { left: 4%; right: 4%; bottom: 4%; border-width: 2px; }
+            .plate b { padding: .2rem; font-size: .95rem; }
+            .plate span { padding: .15rem; font-size: .72rem; }
+            .deck-card .art-camera::after, .deck-card .art-camera::before { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .deck-card, .duo-pic, .duo-info, .art-camera::before { animation: none; }
+            .deck-card, .deck-card *, .duo-card, .book { transition: none; }
+        }
     </style>
 </head>
 <body>
@@ -235,134 +247,152 @@
 
     </nav>
 
-<main style="max-width: 1000px; margin: 2rem auto 3rem; padding: 0 1.5rem;">
-        <a href="index.html">← Back to main page</a>
-        <h1 class="title">Cameos</h1>
-        <p style="margin-top: 1rem; text-align: center;"><strong>Cameo appearances</strong> · A novel, model work and music videos</p>
-
-        <div class="book-card">
-            <div class="book-side">
-                <button type="button" class="book-stage" aria-label="Turn the book over">
-                    <span class="book">
-                        <img class="book-front" src="assets/arab-front.jpg" alt="Front cover of the novel Arab">
-                        <img class="book-back" src="assets/arab-back.jpg" alt="Back cover of the novel Arab">
-                        <span class="book-spine" aria-hidden="true"><b>ARAB</b> Parham Rahimzadeh</span>
-                        <span class="book-pages"></span>
-                    </span>
-                </button>
-                <button type="button" class="book-turn">Turn book over</button>
-            </div>
-            <div class="book-text">
-                <h2><a href="https://www.bol.com/nl/nl/p/arab/9300000018466916/" target="_blank" rel="noopener">Arab</a></h2>
-                <p>A novel by <a href="https://uitgeverijprometheus.nl/auteurs/parham-rahimzadeh/" target="_blank" rel="noopener">Parham Rahimzadeh</a><br>2021 · <a href="https://uitgeverijprometheus.nl/boeken/arab-e-boek/" target="_blank" rel="noopener">Prometheus</a></p>
-                <p>A few of my character traits were used to shape one of the characters. You can find my name in the acknowledgements.</p>
-            </div>
+<main style="margin: 2rem 0 0;">
+        <div style="max-width: 1000px; margin: 0 auto; padding: 0 1.5rem;">
+            <a href="index.html">← Back to main page</a>
+            <h1 class="title">Cameos</h1>
+            <p style="margin-top: 1rem; text-align: center;">Every now and then I show up in someone else’s story. Pick a card.</p>
         </div>
-
-        <h2 class="model-title">Gorilli Lookbook</h2>
-        <div class="shoot-card">
-            <img src="assets/model-gorilli-lookbook.jpg" alt="Black and white group photo of nine people in Gorilli clothing in front of a brick building" width="1200" height="797" loading="lazy">
-            <div class="shoot-info">
-                <div>
-                    <h3>Gorilli Black &amp; White Collection</h3>
-                    <p>2013 · Lookbook<br>Photography: <a href="https://kunstinstituutmelly.nl/en/people/7347-stacii-samidin" target="_blank" rel="noopener">Stacii Samidin</a></p>
-                    <h4>With</h4>
-                    <ul>
-                        <li><a href="https://www.winne.world/" target="_blank" rel="noopener">Winne</a></li>
-                        <li><a href="https://ronnieflex.nl/" target="_blank" rel="noopener">Ronnie Flex</a></li>
-                        <li><a href="https://www.instagram.com/stuntmanpapi/" target="_blank" rel="noopener">Jairzinho</a></li>
-                        <li><a href="https://noizboiz.nl/" target="_blank" rel="noopener">NoizBoiz</a> (Mucky, MC Man Like Axel (XL) and Don De Baron)</li>
-                        <li><a href="https://www.youtube.com/watch?v=suSGkSmK7Vc" target="_blank" rel="noopener">Appa</a></li>
-                        <li><a href="https://www.instagram.com/viddybywilly/" target="_blank" rel="noopener">Wilson Willy Almeida Duarte</a></li>
-                        <li><a href="https://en.wikipedia.org/wiki/Phatt" target="_blank" rel="noopener">Phatt</a></li>
-                        <li><a href="https://www.linkedin.com/in/micha-chie-ting-tsui-8355211a3/" target="_blank" rel="noopener">Micha Tsui</a></li>
-                        <li><a href="https://www.instagram.com/ginneynoa/" target="_blank" rel="noopener">Ginney Noa</a></li>
-                        <li><a href="https://linktr.ee/SunOC" target="_blank" rel="noopener">Sun O.C.</a></li>
-                    </ul>
-                </div>
-                <div class="shoot-video">
-                    <div class="cam-screen">
-                        <a class="cam-cover cam-shoot" href="https://www.youtube.com/watch?v=zlcI_76sbjM" data-video="zlcI_76sbjM" data-start="0" data-title="Gorilli Black &amp; White Collection – Behind the scenes" aria-label="Play video: Gorilli Black &amp; White Collection – Behind the scenes">
-                            <span class="cam-word" aria-hidden="true">Behind<br>the scenes</span>
-                            <span class="cam-play" aria-hidden="true">Play</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
+        <div class="deck">
+            <ul class="deck-grid">
+            <li><button type="button" class="deck-card" style="--i: 0" data-open="duo-arab" aria-haspopup="dialog">
+                <span class="art art-arab"><img src="assets/arab-front.jpg" alt=""><span class="plate"><b>Arab</b><span>Novel</span></span></span>
+            </button></li>
+            <li><button type="button" class="deck-card" style="--i: 1" data-open="duo-gorilli" aria-haspopup="dialog">
+                <span class="art art-photo"><img src="assets/model-gorilli-lookbook.jpg" alt="" width="1200" height="797" ><span class="plate"><b>Gorilli</b><span>Lookbook</span></span></span>
+            </button></li>
+            <li><button type="button" class="deck-card" style="--i: 2" data-open="duo-unqrn" aria-haspopup="dialog">
+                <span class="art art-photo"><img src="assets/model-unqrn.jpg" alt="" width="334" height="500" ><span class="plate"><b>UNQRN</b><span>Model work</span></span></span>
+            </button></li>
+            <li><button type="button" class="deck-card" style="--i: 3" data-open="duo-yuh" aria-haspopup="dialog">
+                <span class="art art-yuh"><span class="yuh" aria-hidden="true"><i>YUH!</i><i>YUH!</i><i>YUH!</i></span><span class="plate"><b>YUH!</b><span>Music video</span></span></span>
+            </button></li>
+            <li><button type="button" class="deck-card" style="--i: 4" data-open="duo-rotterdam" aria-haspopup="dialog">
+                <span class="art art-rotterdam"><svg viewBox="0 0 300 330" aria-hidden="true"><g stroke="#14171c" fill="none" stroke-width="2.5"><path d="M146 70L290 270"/><path d="M141 83L273 270"/><path d="M136 96L256 270"/><path d="M131 109L239 270"/><path d="M126 122L222 270"/><path d="M121 135L205 270"/><path d="M116 148L188 270"/><path d="M111 161L171 270"/><path d="M133 48L-10 270" stroke-width="4"/><path d="M137 60L20 270" stroke-width="4"/></g><path d="M128 40L150 66L104 182L122 270H100L84 180Z" fill="#14171c"/><path d="M-1200 268H1500V282H-1200Z" fill="#14171c"/></svg><span class="plate"><b>Rotterdam</b><span>Music video</span></span></span>
+            </button></li>
+            <li><button type="button" class="deck-card" style="--i: 5" data-open="duo-camera" aria-haspopup="dialog">
+                <span class="art art-camera"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="116" fill="#14171c"/><circle cx="120" cy="120" r="98" fill="none" stroke="#5d6772" stroke-width="5" stroke-dasharray="3 9"/><circle cx="120" cy="120" r="82" fill="#f4f1ea"/><g class="look"><circle cx="120" cy="120" r="54" fill="#2c7fb8"/><circle cx="120" cy="120" r="32" fill="#14171c"/><circle cx="103" cy="101" r="12" fill="#fff"/></g></svg><span class="plate"><b>Camera</b><span>Music video</span></span></span>
+            </button></li>
+            </ul>
         </div>
-
-        <h2 class="model-title">Model Work</h2>
-        <div class="model-card">
-            <div class="model-text">
-                <h3><a href="https://www.instagram.com/unqrnstudio/" target="_blank" rel="noopener">UNQRNSTUDIO</a></h3>
-                <p>Dutch artificial creator.<br>Art for private collectors.</p>
-                <p>#UNQRN #DUTCHARTIST</p>
-            </div>
-            <img src="assets/model-unqrn.jpg" alt="Model wearing a light grey T-shirt with a purple UNQRN wave print" width="334" height="500" loading="lazy">
+    <dialog class="duo" id="duo-arab" aria-label="Arab">
+        <div class="duo-in">
+            <div class="duo-card duo-pic"><div class="art art-arab"><button type="button" class="book-stage" aria-label="Turn the book over"><span class="book"><img class="book-front" src="assets/arab-front.jpg" alt="Front cover of the novel Arab"><img class="book-back" src="assets/arab-back.jpg" alt="Back cover of the novel Arab"><span class="book-spine" aria-hidden="true"><b>ARAB</b> Parham Rahimzadeh</span><span class="book-pages"></span></span></button><button type="button" class="duo-btn turn">Turn book over</button></div></div>
+            <div class="duo-card duo-info" style="--tint: #ffd9cf"><h2><a href="https://www.bol.com/nl/nl/p/arab/9300000018466916/" target="_blank" rel="noopener">Arab</a></h2><p class="kind">Novel · 2021</p><p>By <a href="https://uitgeverijprometheus.nl/auteurs/parham-rahimzadeh/" target="_blank" rel="noopener">Parham Rahimzadeh</a><br>Published by <a href="https://uitgeverijprometheus.nl/boeken/arab-e-boek/" target="_blank" rel="noopener">Prometheus</a></p><p>A few of my character traits were used to shape one of the characters. You can find my name in the acknowledgements.</p></div>
         </div>
-
-        <p style="margin: 3.5rem auto 0; max-width: 720px; line-height: 1.8; text-align: center;">
-            Every now and then I step in front of the camera.
-            Press play and see if you can spot me.
-        </p>
-
-        <div class="cam-list">
-            <article class="cam">
-                <div class="cam-screen">
-                    <a class="cam-cover cam-yuh" href="https://www.youtube.com/watch?v=QbGlLQEaRSY" data-video="QbGlLQEaRSY" data-start="0" data-title="Murda &amp; FS Green ft. Feis &amp; Ghaza – YUH!" aria-label="Play video: Murda &amp; FS Green ft. Feis &amp; Ghaza – YUH!">
-                        <span class="cam-word" aria-hidden="true">YUH!</span>
-                        <span class="cam-play" aria-hidden="true">Play</span>
-                    </a>
-                </div>
-                <h2>YUH!</h2>
-                <p>Murda &amp; FS Green ft. Feis &amp; Ghaza<br>2012 · Video by Daniel Porcedda</p>
-            </article>
-            <article class="cam">
-                <div class="cam-screen">
-                    <a class="cam-cover cam-rotterdam" href="https://www.youtube.com/watch?v=ZOyadtMYH_0" data-video="ZOyadtMYH_0" data-start="0" data-title="U-niq – Rotterdam" aria-label="Play video: U-niq – Rotterdam">
-                        <span class="cam-word" aria-hidden="true">Rotterdam</span>
-                        <span class="cam-play" aria-hidden="true">Play</span>
-                    </a>
-                </div>
-                <h2>Rotterdam</h2>
-                <p>U-niq<br>2008 · Remix</p>
-            </article>
-            <article class="cam">
-                <div class="cam-screen">
-                    <a class="cam-cover cam-camera" href="https://www.youtube.com/watch?v=VzJRg6Dka-s" data-video="VzJRg6Dka-s" data-start="0" data-title="Kubus &amp; BangBang ft. Sticks – Camera" aria-label="Play video: Kubus &amp; BangBang ft. Sticks – Camera">
-                        <span class="cam-word" aria-hidden="true">Camera</span>
-                        <span class="cam-play" aria-hidden="true">Play</span>
-                    </a>
-                </div>
-                <h2>Camera</h2>
-                <p>Kubus &amp; BangBang ft. Sticks<br>2008</p>
-            </article>
+        <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
+    </dialog>
+    <dialog class="duo duo-wide" id="duo-gorilli" aria-label="Gorilli">
+        <div class="duo-in">
+            <div class="duo-card duo-pic"><div class="art art-photo"><img src="assets/model-gorilli-lookbook.jpg" alt="Black and white group photo of nine people in Gorilli clothing in front of a brick building" width="1200" height="797" loading="lazy"><button type="button" class="duo-btn" data-video="zlcI_76sbjM" data-title="Gorilli Black &amp; White Collection – Behind the scenes">▶ Behind the scenes</button></div></div>
+            <div class="duo-card duo-info" style="--tint: #ececea"><h2>Gorilli Lookbook</h2><p class="kind">Black &amp; White Collection · 2013</p><p>Photography: <a href="https://kunstinstituutmelly.nl/en/people/7347-stacii-samidin" target="_blank" rel="noopener">Stacii Samidin</a></p><p>With <a href="https://www.winne.world/" target="_blank" rel="noopener">Winne</a>, <a href="https://ronnieflex.nl/" target="_blank" rel="noopener">Ronnie Flex</a>, <a href="https://www.instagram.com/stuntmanpapi/" target="_blank" rel="noopener">Jairzinho</a>, <a href="https://noizboiz.nl/" target="_blank" rel="noopener">NoizBoiz</a> (Mucky, MC Man Like Axel (XL) and Don De Baron), <a href="https://www.youtube.com/watch?v=suSGkSmK7Vc" target="_blank" rel="noopener">Appa</a>, <a href="https://www.instagram.com/viddybywilly/" target="_blank" rel="noopener">Wilson Willy Almeida Duarte</a>, <a href="https://en.wikipedia.org/wiki/Phatt" target="_blank" rel="noopener">Phatt</a>, <a href="https://www.linkedin.com/in/micha-chie-ting-tsui-8355211a3/" target="_blank" rel="noopener">Micha Tsui</a>, <a href="https://www.instagram.com/ginneynoa/" target="_blank" rel="noopener">Ginney Noa</a> and <a href="https://linktr.ee/SunOC" target="_blank" rel="noopener">Sun O.C.</a></p></div>
         </div>
+        <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
+    </dialog>
+    <dialog class="duo" id="duo-unqrn" aria-label="UNQRN">
+        <div class="duo-in">
+            <div class="duo-card duo-pic"><div class="art art-photo"><img src="assets/model-unqrn.jpg" alt="Model wearing a light grey T-shirt with a purple UNQRN wave print" width="334" height="500" loading="lazy"></div></div>
+            <div class="duo-card duo-info" style="--tint: #e3d6f6"><h2><a href="https://www.instagram.com/unqrnstudio/" target="_blank" rel="noopener">UNQRNSTUDIO</a></h2><p class="kind">Model work</p><p>Dutch artificial creator.<br>Art for private collectors.</p><p>#UNQRN #DUTCHARTIST</p></div>
+        </div>
+        <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
+    </dialog>
+    <dialog class="duo duo-wide" id="duo-yuh" aria-label="YUH!">
+        <div class="duo-in">
+            <div class="duo-card duo-pic"><div class="art art-yuh"><span class="yuh" aria-hidden="true"><i>YUH!</i><i>YUH!</i><i>YUH!</i></span><button type="button" class="duo-btn" data-video="QbGlLQEaRSY" data-title="Murda &amp; FS Green – YUH!">▶ Play video</button></div></div>
+            <div class="duo-card duo-info" style="--tint: #ffe9a8"><h2>YUH!</h2><p class="kind">Music video · 2012</p><p>Murda &amp; FS Green ft. Feis &amp; Ghaza<br>Video by Daniel Porcedda</p><p>Press play and see if you can spot me.</p></div>
+        </div>
+        <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
+    </dialog>
+    <dialog class="duo duo-wide" id="duo-rotterdam" aria-label="Rotterdam">
+        <div class="duo-in">
+            <div class="duo-card duo-pic"><div class="art art-rotterdam"><svg viewBox="0 0 300 330" aria-hidden="true"><g stroke="#14171c" fill="none" stroke-width="2.5"><path d="M146 70L290 270"/><path d="M141 83L273 270"/><path d="M136 96L256 270"/><path d="M131 109L239 270"/><path d="M126 122L222 270"/><path d="M121 135L205 270"/><path d="M116 148L188 270"/><path d="M111 161L171 270"/><path d="M133 48L-10 270" stroke-width="4"/><path d="M137 60L20 270" stroke-width="4"/></g><path d="M128 40L150 66L104 182L122 270H100L84 180Z" fill="#14171c"/><path d="M-1200 268H1500V282H-1200Z" fill="#14171c"/></svg><button type="button" class="duo-btn" data-video="ZOyadtMYH_0" data-title="U-niq – Rotterdam (Remix)">▶ Play video</button></div></div>
+            <div class="duo-card duo-info" style="--tint: #cdebd9"><h2>Rotterdam</h2><p class="kind">Music video · 2008</p><p>U-niq<br>Remix</p><p>Press play and see if you can spot me.</p></div>
+        </div>
+        <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
+    </dialog>
+    <dialog class="duo duo-wide" id="duo-camera" aria-label="Camera">
+        <div class="duo-in">
+            <div class="duo-card duo-pic"><div class="art art-camera"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="116" fill="#14171c"/><circle cx="120" cy="120" r="98" fill="none" stroke="#5d6772" stroke-width="5" stroke-dasharray="3 9"/><circle cx="120" cy="120" r="82" fill="#f4f1ea"/><g class="look"><circle cx="120" cy="120" r="54" fill="#2c7fb8"/><circle cx="120" cy="120" r="32" fill="#14171c"/><circle cx="103" cy="101" r="12" fill="#fff"/></g></svg><button type="button" class="duo-btn" data-video="VzJRg6Dka-s" data-title="Kubus &amp; BangBang – Camera">▶ Play video</button></div></div>
+            <div class="duo-card duo-info" style="--tint: #d9e1e8"><h2>Camera</h2><p class="kind">Music video · 2008</p><p>Kubus &amp; BangBang ft. Sticks</p><p>Press play and see if you can spot me.</p></div>
+        </div>
+        <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
+    </dialog>
     </main>
 
 <script src="script.js"></script>
 <script>
-    document.querySelectorAll(".book-stage, .book-turn").forEach((button) => {
-        button.addEventListener("click", () => document.querySelector(".book").classList.toggle("turned"));
+    const dialogs = [...document.querySelectorAll(".duo")];
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Closing a card also stops its video and turns the book back.
+    dialogs.forEach((dialog) => {
+        const picture = dialog.querySelector(".duo-pic");
+        dialog.addEventListener("close", () => {
+            dialog.querySelector("iframe")?.remove();
+            picture.classList.remove("straight");
+            dialog.querySelector(".book")?.classList.remove("turned");
+        });
+        dialog.addEventListener("click", (event) => {
+            const button = event.target.closest("button");
+            if (!button) {
+                if (!event.target.closest(".duo-card")) dialog.close();
+            } else if ("close" in button.dataset) {
+                dialog.close();
+            } else if (button.dataset.step) {
+                step(dialog, Number(button.dataset.step));
+            } else if (button.dataset.video) {
+                const frame = document.createElement("iframe");
+                frame.src = `https://www.youtube-nocookie.com/embed/${button.dataset.video}?autoplay=1&playsinline=1&rel=0`;
+                frame.title = button.dataset.title;
+                frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+                frame.allowFullscreen = true;
+                frame.referrerPolicy = "strict-origin-when-cross-origin";
+                picture.classList.add("straight");
+                picture.querySelector(".art").append(frame);
+                frame.focus();
+            } else {
+                dialog.querySelector(".book")?.classList.toggle("turned");
+            }
+        });
+        dialog.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowRight") step(dialog, 1);
+            if (event.key === "ArrowLeft") step(dialog, -1);
+        });
     });
 
-    // Load a video only after a click; opening another one closes the first.
-    let playing = null;
-    document.querySelectorAll(".cam-cover").forEach((cover) => {
-        cover.addEventListener("click", (event) => {
-            if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-            event.preventDefault();
-            if (playing) playing.frame.replaceWith(playing.cover);
-            const frame = document.createElement("iframe");
-            const { video, start, title } = cover.dataset;
-            frame.src = `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&playsinline=1&rel=0&start=${start}`;
-            frame.title = title;
-            frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
-            frame.allowFullscreen = true;
-            frame.referrerPolicy = "strict-origin-when-cross-origin";
-            cover.replaceWith(frame);
-            frame.focus();
-            playing = { frame, cover };
+    function step(dialog, by) {
+        const next = dialogs[(dialogs.indexOf(dialog) + by + dialogs.length) % dialogs.length];
+        dialog.close();
+        next.showModal();
+    }
+
+    // Cards lean towards the mouse.
+    document.querySelectorAll(".deck-card").forEach((card) => {
+        card.addEventListener("click", () => document.getElementById(card.dataset.open).showModal());
+        card.addEventListener("pointermove", (event) => {
+            if (calm || event.pointerType !== "mouse") return;
+            const box = card.getBoundingClientRect();
+            card.style.setProperty("--ry", `${((event.clientX - box.left) / box.width - .5) * 18}deg`);
+            card.style.setProperty("--rx", `${(.5 - (event.clientY - box.top) / box.height) * 14}deg`);
+        });
+        card.addEventListener("pointerleave", () => {
+            card.style.removeProperty("--ry");
+            card.style.removeProperty("--rx");
+        });
+    });
+
+    // The camera lens keeps an eye on the mouse.
+    const lenses = document.querySelectorAll(".look");
+    addEventListener("pointermove", (event) => {
+        if (calm) return;
+        lenses.forEach((look) => {
+            const box = look.ownerSVGElement.getBoundingClientRect();
+            if (!box.width) return;
+            const x = event.clientX - box.left - box.width / 2;
+            const y = event.clientY - box.top - box.height / 2;
+            const reach = Math.min(24, Math.hypot(x, y) / 8);
+            const angle = Math.atan2(y, x);
+            look.setAttribute("transform", `translate(${Math.cos(angle) * reach} ${Math.sin(angle) * reach})`);
         });
     });
 </script>
