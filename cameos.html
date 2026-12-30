@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cameos — Raoul Dihal</title>
+    <link rel="stylesheet" href="style.css?v=20261225-1">
+    <link rel="stylesheet" href="mediaqueries.css">
+    <style>
+        .cam-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; margin-top: 2.5rem; }
+        .cam { min-width: 0; container-type: inline-size; }
+        .cam:first-child { grid-column: 1 / -1; }
+        .cam-screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 1.5rem; background: #111; }
+        .cam-screen iframe { display: block; width: 100%; height: 100%; border: 0; }
+        .cam-cover { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; color: #fff; text-decoration: none; }
+        .cam-cover:hover { color: #fff; text-decoration: none; }
+        .cam-word { font-weight: 700; line-height: 1; letter-spacing: -.05em; white-space: nowrap; transition: transform .5s ease; }
+        .cam-cover:hover .cam-word { transform: scale(1.05); }
+        .cam-play { position: absolute; left: 4cqw; bottom: 4cqw; display: flex; align-items: center; gap: .6rem; padding: .6rem 1.1rem; border-radius: 2rem; background: #fff; color: #111; font-size: .9rem; font-weight: 600; }
+        .cam-play::before { content: ""; border-left: .7rem solid; border-block: .42rem solid transparent; }
+        .cam-cover:focus-visible { outline: 4px solid #1a73e8; outline-offset: -8px; border-radius: 1.5rem; }
+        .cam-yuh { background: #e4391f; }
+        .cam-yuh .cam-word { font-size: 40cqw; color: #ffd9c9; }
+        @container (max-width: 520px) { .cam-yuh { padding-bottom: 11cqw; } .cam-yuh .cam-word { font-size: 34cqw; } }
+        .cam-rotterdam { background: linear-gradient(#00793f 0 33.3%, #fff 33.3% 66.7%, #00793f 66.7%); }
+        .cam-rotterdam .cam-word { font-size: 17cqw; color: #111; }
+        .cam-camera { background: #17191c; }
+        .cam-camera .cam-word { font-size: 18cqw; color: #f4f1ea; }
+        .cam-camera::before { content: ""; position: absolute; inset: 7cqw; background:
+            linear-gradient(#fff 0 0) 0 0 / 9cqw 2px, linear-gradient(#fff 0 0) 0 0 / 2px 9cqw,
+            linear-gradient(#fff 0 0) 100% 0 / 9cqw 2px, linear-gradient(#fff 0 0) 100% 0 / 2px 9cqw,
+            linear-gradient(#fff 0 0) 100% 100% / 9cqw 2px, linear-gradient(#fff 0 0) 100% 100% / 2px 9cqw;
+            background-repeat: no-repeat; }
+        .cam h2 { margin-top: 1rem; font-size: 1.3rem; }
+        .cam p { margin-top: .25rem; line-height: 1.6; }
+        @media (max-width: 700px) {
+            .cam-list { grid-template-columns: 1fr; gap: 2rem; }
+            .cam-screen { border-radius: 1rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { .cam-word { transition: none; } }
+    </style>
+</head>
+<body>
+
+    <nav id="desktop-nav">
+<a href="index.html#top" class="logo" aria-label="Go to homepage">
+    <img
+        src="./assets/logo-rounded.png"
+        alt=""
+        class="nav-logo-image"
+    />
+    <span class="nav-logo-text">Raoul Dihal</span>
+</a>
+        <div>
+        <ul class="nav-links">
+        <li class="nav-dropdown">
+    <a href="index.html#about-me">About me</a>
+    <ul class="nav-submenu">
+        <li>
+            <a href="personal-motivation.html"
+   aria-label="Personal motivation"
+   title="Discover my personal motivation">
+    Personal Motivation <span aria-hidden="true">🥚</span>
+</a>
+        </li>
+
+<li><a href="personal-design-quote.html">Personal Design Quote</a></li>
+
+    </ul>
+</li>
+<li class="nav-dropdown">
+    <a href="index.html#workflow">Workflow</a>
+    <ul class="nav-submenu">
+        <li><a href="index.html#experience">Core Capabilities</a></li>
+        <li><a href="index.html#software-heading">Software</a></li>
+        <li><a href="index.html#courses-heading">Courses</a></li> 
+    </ul>
+</li>
+            <li class="nav-dropdown">
+    <a href="index.html#projects">Projects</a>
+
+    <ul class="nav-submenu">
+        <li>
+            <a href="./mate.html">Mate — Sample Tray Holder</a>
+        </li>
+        <li>
+            <a href="./bosch%20dem%20-%20plunge%20cutter.html">Dust Eject Master - Plunge Cutter</a>
+        </li>
+        <li>
+            <a href="./felyx.html">Felyx Moped - Sustainable Redesign</a>
+        </li>
+    </ul>
+</li>
+<li class="nav-dropdown">
+    <a href="index.html#personal-projects">Personal Projects</a>
+    <ul class="nav-submenu">
+        <li><a href="paintings.html?v=3">Paintings</a></li>
+        <li><a href="digital-art.html">Digital Art</a></li>
+        <li><a href="cameos.html" aria-current="page">Cameos</a></li>
+       <li><a href="website.html">Website</a></li>
+    </ul>
+</li>
+<li class="nav-dropdown">
+    <span class="nav-label" tabindex="0">Previous Experience</span>
+    <ul class="nav-submenu">
+        <li><a href="gorilli.html">Gorilli</a></li>
+        <li><a href="avelon.html">Avelon</a></li>
+        <li><a href="kings-of-indigo.html">Kings of Indigo</a></li>
+    </ul>
+</li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </div>
+    </nav>
+    <nav id="hamburger-nav">
+<a href="index.html#top" class="logo" aria-label="Go to homepage">
+    <img
+        src="./assets/logo-rounded.png"
+        alt=""
+        class="nav-logo-image"
+    />
+    <span class="nav-logo-text">Raoul Dihal</span>
+</a>
+        <div class="hamburger-menu">
+            <button type="button" class="hamburger-icon" onclick="togglemenu()" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="menu-links" id="mobile-menu">
+        <li class="mobile-dropdown">
+    <div class="mobile-menu-row"><a href="index.html#about-me">About me</a><button type="button" class="mobile-submenu-toggle" aria-expanded="false" aria-controls="mobile-submenu-1" aria-label="Show About me submenu"><span aria-hidden="true">⌄</span></button></div><ul class="mobile-submenu" id="mobile-submenu-1" hidden>
+        <li>
+            <a href="personal-motivation.html"
+   aria-label="Personal motivation"
+   title="Discover my personal motivation">
+    Personal Motivation <span aria-hidden="true">🥚</span>
+</a>
+        </li>
+
+<li><a href="personal-design-quote.html">Personal Design Quote</a></li>
+
+    </ul>
+</li>
+<li class="mobile-dropdown">
+    <div class="mobile-menu-row"><a href="index.html#workflow">Workflow</a><button type="button" class="mobile-submenu-toggle" aria-expanded="false" aria-controls="mobile-submenu-2" aria-label="Show Workflow submenu"><span aria-hidden="true">⌄</span></button></div><ul class="mobile-submenu" id="mobile-submenu-2" hidden>
+        <li><a href="index.html#experience">Core Capabilities</a></li>
+        <li><a href="index.html#software-heading">Software</a></li>
+        <li><a href="index.html#courses-heading">Courses</a></li> 
+    </ul>
+</li>
+            <li class="mobile-dropdown">
+    <div class="mobile-menu-row"><a href="index.html#projects">Projects</a><button type="button" class="mobile-submenu-toggle" aria-expanded="false" aria-controls="mobile-submenu-3" aria-label="Show Projects submenu"><span aria-hidden="true">⌄</span></button></div><ul class="mobile-submenu" id="mobile-submenu-3" hidden>
+        <li>
+            <a href="./mate.html">Mate — Sample Tray Holder</a>
+        </li>
+        <li>
+            <a href="./bosch%20dem%20-%20plunge%20cutter.html">Dust Eject Master - Plunge Cutter</a>
+        </li>
+        <li>
+            <a href="./felyx.html">Felyx Moped - Sustainable Redesign</a>
+        </li>
+    </ul>
+</li>
+<li class="mobile-dropdown">
+    <div class="mobile-menu-row"><a href="index.html#personal-projects">Personal Projects</a><button type="button" class="mobile-submenu-toggle" aria-expanded="false" aria-controls="mobile-submenu-4" aria-label="Show Personal Projects submenu"><span aria-hidden="true">⌄</span></button></div><ul class="mobile-submenu" id="mobile-submenu-4" hidden>
+        <li><a href="paintings.html?v=3">Paintings</a></li>
+        <li><a href="digital-art.html">Digital Art</a></li>
+        <li><a href="cameos.html" aria-current="page">Cameos</a></li>
+       <li><a href="website.html">Website</a></li>
+    </ul>
+</li>
+<li class="mobile-dropdown">
+    <div class="mobile-menu-row"><button type="button" class="mobile-submenu-toggle mobile-submenu-label" aria-expanded="false" aria-controls="mobile-submenu-5">Previous Experience<span aria-hidden="true">⌄</span></button></div><ul class="mobile-submenu" id="mobile-submenu-5" hidden>
+        <li><a href="gorilli.html">Gorilli</a></li>
+        <li><a href="avelon.html">Avelon</a></li>
+        <li><a href="kings-of-indigo.html">Kings of Indigo</a></li>
+    </ul>
+</li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        </div>
+
+    </nav>
+
+<main style="max-width: 1000px; margin: 2rem auto 3rem; padding: 0 1.5rem;">
+        <a href="index.html">← Back to main page</a>
+        <h1 class="title">Cameos</h1>
+        <p style="margin-top: 1rem; text-align: center;"><strong>Muse &amp; cameo appearances</strong> · Music videos</p>
+
+        <p style="margin: 2rem auto 0; max-width: 720px; line-height: 1.8; text-align: center;">
+            Every now and then I step in front of the camera.
+            Press play and see if you can spot me.
+        </p>
+
+        <div class="cam-list">
+            <article class="cam">
+                <div class="cam-screen">
+                    <a class="cam-cover cam-yuh" href="https://www.youtube.com/watch?v=QbGlLQEaRSY" data-video="QbGlLQEaRSY" data-start="0" data-title="Murda &amp; FS Green ft. Feis &amp; Ghaza – YUH!" aria-label="Play video: Murda &amp; FS Green ft. Feis &amp; Ghaza – YUH!">
+                        <span class="cam-word" aria-hidden="true">YUH!</span>
+                        <span class="cam-play" aria-hidden="true">Play</span>
+                    </a>
+                </div>
+                <h2>YUH!</h2>
+                <p>Murda &amp; FS Green ft. Feis &amp; Ghaza<br>2012 · Video by Daniel Porcedda</p>
+            </article>
+            <article class="cam">
+                <div class="cam-screen">
+                    <a class="cam-cover cam-rotterdam" href="https://www.youtube.com/watch?v=ZOyadtMYH_0" data-video="ZOyadtMYH_0" data-start="0" data-title="U-niq – Rotterdam" aria-label="Play video: U-niq – Rotterdam">
+                        <span class="cam-word" aria-hidden="true">Rotterdam</span>
+                        <span class="cam-play" aria-hidden="true">Play</span>
+                    </a>
+                </div>
+                <h2>Rotterdam</h2>
+                <p>U-niq<br>2008 · Remix</p>
+            </article>
+            <article class="cam">
+                <div class="cam-screen">
+                    <a class="cam-cover cam-camera" href="https://www.youtube.com/watch?v=VzJRg6Dka-s" data-video="VzJRg6Dka-s" data-start="0" data-title="Kubus &amp; BangBang ft. Sticks – Camera" aria-label="Play video: Kubus &amp; BangBang ft. Sticks – Camera">
+                        <span class="cam-word" aria-hidden="true">Camera</span>
+                        <span class="cam-play" aria-hidden="true">Play</span>
+                    </a>
+                </div>
+                <h2>Camera</h2>
+                <p>Kubus &amp; BangBang ft. Sticks<br>2008</p>
+            </article>
+        </div>
+    </main>
+
+<script src="script.js"></script>
+<script>
+    // Load a video only after a click; opening another one closes the first.
+    let playing = null;
+    document.querySelectorAll(".cam-cover").forEach((cover) => {
+        cover.addEventListener("click", (event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+            event.preventDefault();
+            if (playing) playing.frame.replaceWith(playing.cover);
+            const frame = document.createElement("iframe");
+            const { video, start, title } = cover.dataset;
+            frame.src = `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&playsinline=1&rel=0&start=${start}`;
+            frame.title = title;
+            frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+            frame.allowFullscreen = true;
+            frame.referrerPolicy = "strict-origin-when-cross-origin";
+            cover.replaceWith(frame);
+            frame.focus();
+            playing = { frame, cover };
+        });
+    });
+</script>
+</body>
+</html>
