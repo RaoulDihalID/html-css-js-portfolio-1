@@ -33,11 +33,36 @@
             background-repeat: no-repeat; }
         .cam h2 { margin-top: 1rem; font-size: 1.3rem; }
         .cam p { margin-top: .25rem; line-height: 1.6; }
+        .book-card { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1.5rem; margin-top: 3.5rem; padding: 3rem 1.5rem; border-radius: 1.5rem; background: #f1efea; }
+        .book-side { display: grid; justify-items: center; gap: 1.8rem; }
+        .book-stage { --w: 220px; --d: 30px; width: var(--w); aspect-ratio: 16 / 25; padding: 0; border: 0; background: none; perspective: 1400px; cursor: pointer; }
+        .book { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateY(24deg); transition: transform 1.1s cubic-bezier(.5, .05, .2, 1); }
+        .book-stage:hover .book { transform: rotateY(12deg); }
+        .book.turned { transform: rotateY(204deg); }
+        .book-stage:hover .book.turned { transform: rotateY(192deg); }
+        .book > * { position: absolute; top: 0; height: 100%; backface-visibility: hidden; }
+        .book-front, .book-back { left: 0; width: 100%; object-fit: cover; }
+        .book-front { transform: translateZ(calc(var(--d) / 2)); }
+        .book-back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+        .book-spine, .book-pages { left: calc(50% - var(--d) / 2); width: var(--d); }
+        .book-spine { display: flex; align-items: center; justify-content: center; gap: .8rem; writing-mode: vertical-rl; background: #0c0d0f; color: #fff; font: 500 .72rem Poppins, sans-serif; letter-spacing: .06em; white-space: nowrap; transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+        .book-pages { background: repeating-linear-gradient(90deg, #f7f2e6 0 2px, #ddd5c3 2px 3px); transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 3px)); }
+        .book-stage:focus-visible { outline: 3px solid #1a73e8; outline-offset: 14px; }
+        .book-turn { padding: .6rem 1.2rem; border: 0; border-radius: 2rem; background: #111; color: #fff; font: 600 .9rem Poppins, sans-serif; cursor: pointer; }
+        .book-buy { display: inline-block; margin-top: 1.4rem; padding: .6rem 1.2rem; border: 1.5px solid #111; border-radius: 2rem; color: #111; font-size: .9rem; font-weight: 600; text-decoration: none; }
+        .book-buy:hover { background: #111; color: #fff; text-decoration: none; }
+        .book-spine b { color: #f04023; font-size: 1.05rem; }
+        .book-text h2 a, .book-text p a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+        .book-text h2 a:hover, .book-text p a:hover { color: #d5341a; }
+        .book-text h2 { font-size: 2rem; }
+        .book-text p { margin-top: .9rem; max-width: 26rem; line-height: 1.8; }
         @media (max-width: 700px) {
+            .book-card { grid-template-columns: 1fr; gap: 2.2rem; margin-top: 2.5rem; border-radius: 1rem; }
+            .book-stage { --w: 180px; --d: 25px; }
             .cam-list { grid-template-columns: 1fr; gap: 2rem; }
             .cam-screen { border-radius: 1rem; }
         }
-        @media (prefers-reduced-motion: reduce) { .cam-word { transition: none; } }
+        @media (prefers-reduced-motion: reduce) { .cam-word, .book { transition: none; } }
     </style>
 </head>
 <body>
@@ -186,7 +211,7 @@
 <main style="max-width: 1000px; margin: 2rem auto 3rem; padding: 0 1.5rem;">
         <a href="index.html">← Back to main page</a>
         <h1 class="title">Cameos</h1>
-        <p style="margin-top: 1rem; text-align: center;"><strong>Cameo appearances</strong> · Music videos</p>
+        <p style="margin-top: 1rem; text-align: center;"><strong>Cameo appearances</strong> · Music videos and a novel</p>
 
         <p style="margin: 2rem auto 0; max-width: 720px; line-height: 1.8; text-align: center;">
             Every now and then I step in front of the camera.
@@ -225,10 +250,34 @@
                 <p>Kubus &amp; BangBang ft. Sticks<br>2008</p>
             </article>
         </div>
+
+        <div class="book-card">
+            <div class="book-side">
+                <button type="button" class="book-stage" aria-label="Turn the book over">
+                    <span class="book">
+                        <img class="book-front" src="assets/arab-front.jpg" alt="Front cover of the novel Arab">
+                        <img class="book-back" src="assets/arab-back.jpg" alt="Back cover of the novel Arab">
+                        <span class="book-spine" aria-hidden="true"><b>ARAB</b> Parham Rahimzadeh</span>
+                        <span class="book-pages"></span>
+                    </span>
+                </button>
+                <button type="button" class="book-turn">Turn book over</button>
+            </div>
+            <div class="book-text">
+                <h2><a href="https://uitgeverijprometheus.nl/boeken/arab-e-boek/" target="_blank" rel="noopener">Arab</a></h2>
+                <p>A novel by <a href="https://uitgeverijprometheus.nl/auteurs/parham-rahimzadeh/" target="_blank" rel="noopener">Parham Rahimzadeh</a><br>2021 · Prometheus</p>
+                <p>A few of my character traits were used to shape one of the characters. You can find my name in the acknowledgements.</p>
+                <a class="book-buy" href="https://www.bol.com/nl/nl/p/arab/9300000018466916/" target="_blank" rel="noopener">Buy the book at bol.com ↗</a>
+            </div>
+        </div>
     </main>
 
 <script src="script.js"></script>
 <script>
+    document.querySelectorAll(".book-stage, .book-turn").forEach((button) => {
+        button.addEventListener("click", () => document.querySelector(".book").classList.toggle("turned"));
+    });
+
     // Load a video only after a click; opening another one closes the first.
     let playing = null;
     document.querySelectorAll(".cam-cover").forEach((cover) => {
