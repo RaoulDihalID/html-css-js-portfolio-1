@@ -118,6 +118,7 @@ body:has(#book:hover) .logo-cursor {
 }
 
     </style>
+    <link rel="stylesheet" href="./project-hero.css?v=1">
 </head>
 <body>
 
@@ -131,8 +132,15 @@ body:has(#book:hover) .logo-cursor {
 </a>
 
     <main>
-        <a href="./index.html#projects">← Back to projects</a>
-        <h1>Felyx Moped - Sustainable Redesign</h1>
+        <div class="hero hero-right" style="--focus: 50% 60%; --focus-small: 22% 60%">
+            <img src="./assets/hero-felyx.webp" alt="Render of the Felyx Moped project" width="2000" height="1259" fetchpriority="high">
+            <div class="hero-tab">
+                <a class="hero-back" href="./index.html#projects">← Back to projects</a>
+                <h1>Felyx Moped<span>Sustainable Redesign</span></h1>
+                <a class="hero-open" href="#flip">Open the book <i aria-hidden="true">↓</i></a>
+            </div>
+        </div>
+        <p id="flip">Drag a corner or use the arrows to turn the page.</p>
 
 <p id="book-status">Loading portfolio…</p>
 
@@ -279,6 +287,7 @@ body:has(#book:hover) .logo-cursor {
 </main>
     
 <script src="./script.js"></script>
+<script src="./project-hero.js?v=1"></script>
 
 </body>
 
