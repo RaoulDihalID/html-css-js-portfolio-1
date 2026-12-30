@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Raoul Dihal website</title>
-    <link rel="stylesheet" href="style.css?v=20261225-1">
+    <link rel="stylesheet" href="style.css?v=20261230-2">
     <link rel="stylesheet" href="mediaqueries.css?v=20261008-1">
 </head>
 <body id="top" class="reviewer-locked">
@@ -67,7 +67,7 @@
     </ul>
 </li>
 <li class="nav-dropdown">
-    <span class="nav-label" tabindex="0">Previous Experience</span>
+    <a href="#previous-experience">Previous Experience</a>
     <ul class="nav-submenu">
         <li><a href="gorilli.html">Gorilli</a></li>
         <li><a href="avelon.html">Avelon</a></li>
@@ -159,7 +159,7 @@
     <div class="profile-heading-text">
         <h1 class="title">Raoul Dihal</h1>
         <p class="section__text__p2">
-            Industrial Product Design Student
+            Design Engineer Student
         </p>
     </div>
 
@@ -228,7 +228,7 @@
                     </h3>
 
                     <p>
-                       Design Engineer based in Rotterdam, with a background in high-end fashion and marketing. I am interested in products where design, materiality, engineering and brand identity come together. 
+                       Design Engineer Student based in Rotterdam, with a background in high-end fashion and marketing. I am interested in products where design, materiality, engineering and brand identity come together. 
                        My work moves from research and sketching to concept development, CAD modelling, prototyping and visual communication. 
                        I consider manufacturability, production costs and commercial potential throughout the design process.
                        I have learned to translate ideas into technically feasible product concepts while preserving their proportion, detail and overall look and feel. 
@@ -450,71 +450,54 @@ supported by compelling renders.</p>
         <p class="section__text__p1">Browse My Recent</p>
         <h1 class="title">Projects</h1>
         <div class="experience-details-container">
-            <div class="details-container color-container">
-            <div class="article-container">
-                <img src="./assets/project-1-mate-web.webp" 
-                alt="Project 1"
-                class="project-img"
-                />
-
-            </div>
-            
-<div class="btn-container">
-    <button class="btn btn-color-2 project-btn"
-            onclick="location.href='./mate.html'">
-        Mate —<br>
-        Sample Tray Holder
-    </button>
-</div>
-
-            </div>
-            <div class="details-container color-container">
-            <div class="article-container">
-                <img src="./assets/project-2-bosch-web.webp" 
-                alt="Project 2"
-                class="project-img"
-                />
-            </div>
-          
-<div class="btn-container">
-    <button
-        class="btn btn-color-2 project-btn"
-        onclick="location.href='./bosch%20dem%20-%20plunge%20cutter.html'"
-    >
-        Dust Eject Master —<br>
-        Plunge Cutter
-    </button>
-</div>
-
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-3-felyx-web.webp"
-                alt="Project 3"
-                class="project-img"
-              />
-            </div>
-
-<div class="btn-container">
-    <button
-        class="btn btn-color-2 project-btn"
-        onclick="location.href='./felyx.html'"
-    >
-        Felyx Moped —<br>
-        Sustainable Redesign
-    </button>
-</div>
-
-        </div>
+            <a class="details-container color-container project-card" href="./mate.html">
+                <span class="article-container"><img src="./assets/project-1-mate-hero-web.webp" alt="" class="project-img" /></span>
+                <span class="btn-container"><span class="btn btn-color-2 project-btn">Mate —<br> Sample Tray Holder</span></span>
+            </a>
+            <a class="details-container color-container project-card" href="./bosch%20dem%20-%20plunge%20cutter.html">
+                <span class="article-container"><img src="./assets/project-2-bosch-hero-web.webp" alt="" class="project-img" /></span>
+                <span class="btn-container"><span class="btn btn-color-2 project-btn">Dust Eject Master —<br> Plunge Cutter</span></span>
+            </a>
+          <a class="details-container color-container project-card" href="./felyx.html">
+                <span class="article-container"><img src="./assets/project-3-felyx-hero-web.webp" alt="" class="project-img" /></span>
+                <span class="btn-container"><span class="btn btn-color-2 project-btn">Felyx Moped —<br> Sustainable Redesign</span></span>
+            </a>
     </div>
-</div>
       <img
         src="./assets/arrow.png"
         alt="Arrow icon"
         class="icon arrow"
-        onclick="location.href='./#contact'"
+        onclick="location.href='./#previous-experience'"
       />
+    </section>
+    <section id="previous-experience">
+        <p class="section__text__p1">Where I Come From</p>
+        <h1 class="title">Previous Experience</h1>
+        <div class="past-panels">
+            <a class="past-panel" href="gorilli.html">
+                <img src="./assets/gorilli-concept-store.jpg" alt="" loading="lazy">
+                <span class="past-text"><strong>Gorilli</strong><span>2008–2017</span><span class="past-role">Marketing &amp; Store Manager</span></span>
+            </a>
+            <a class="past-panel" href="avelon.html">
+                <img src="./assets/avelon-runway.jpg" alt="" loading="lazy">
+                <span class="past-text"><strong>Avelon</strong><span>2014–2015</span><span class="past-role">Marketing, PR &amp; <span style="white-space: nowrap">E-commerce</span> Intern</span></span>
+            </a>
+            <a class="past-panel" href="kings-of-indigo.html">
+                <img src="./assets/koi-coast.jpg" alt="" loading="lazy">
+                <span class="past-text"><strong>Kings of Indigo</strong><span>2013–2014</span><span class="past-role">Marketing, Project Coordination, PR &amp; <span style="white-space: nowrap">E-commerce</span> Intern</span></span>
+            </a>
+        </div>
+    </section>
+    <section id="personal-projects">
+        <p class="section__text__p1">Made For Fun</p>
+        <h1 class="title">Personal Projects</h1>
+        <p class="table-hint">Drag them around. Click to look inside.</p>
+        <div class="table">
+            <a class="print" href="paintings.html?v=3" style="--x: 3%; --y: 14%; --w: 35%; --turn: -5deg"><img src="./assets/home-painting-web.webp" alt="" width="900" height="693" loading="lazy"><span>Paintings</span></a>
+            <a class="print" href="cameos.html" style="--x: 56%; --y: 6%; --w: 40%; --turn: 3deg"><img src="./assets/home-cameos-web.webp" alt="" width="900" height="458" loading="lazy"><span>Cameos</span></a>
+            <a class="print" href="website.html" style="--x: 61%; --y: 55%; --w: 30%; --turn: -4deg"><span class="print-code" aria-hidden="true">&lt;h1&gt;<br>&nbsp;&nbsp;Raoul Dihal<br>&lt;/h1&gt;</span><span>Website</span></a>
+            <a class="print" href="digital-art.html" style="--x: 37%; --y: 27%; --w: 20%; --turn: 6deg"><img src="./assets/home-digital-art-web.webp" alt="" width="560" height="795" loading="lazy"><span>Digital Art</span></a>
+        </div>
     </section>
         <section id="contact">
       <p class="section__text__p1">Get in Touch</p>
@@ -589,6 +572,6 @@ supported by compelling renders.</p>
         </div>
       </div>
     </dialog>
-    <script src="script.js?v=20261017-2"></script>
+    <script src="script.js?v=20261230-1"></script>
 </body>
 </html>

@@ -121,3 +121,41 @@ if (reviewerGate) {
         document.body.classList.remove("reviewer-locked");
     });
 }
+
+// Homepage: the prints on the table can be dragged; a click without dragging opens the page.
+{
+    const table = document.querySelector(".table");
+    let top = 1;
+    table?.querySelectorAll(".print").forEach((print) => {
+        let start = null, x = 0, y = 0, moved = false;
+        print.draggable = false;
+        print.addEventListener("pointerdown", (event) => {
+            moved = false;
+            if (event.button || getComputedStyle(print).position !== "absolute") return;
+            start = { x: event.clientX - x, y: event.clientY - y };
+        });
+        print.addEventListener("pointermove", (event) => {
+            if (!start) return;
+            const nextX = event.clientX - start.x, nextY = event.clientY - start.y;
+            if (!moved && Math.hypot(nextX - x, nextY - y) < 6) return;
+            if (!moved) {
+                moved = true;
+                print.style.zIndex = ++top;
+                print.classList.add("held");
+                print.setPointerCapture(event.pointerId);
+            }
+            x = Math.min(Math.max(nextX, -print.offsetLeft), table.clientWidth - print.offsetLeft - print.offsetWidth);
+            y = Math.min(Math.max(nextY, -print.offsetTop), table.clientHeight - print.offsetTop - print.offsetHeight);
+            print.style.setProperty("--dx", `${x}px`);
+            print.style.setProperty("--dy", `${y}px`);
+        });
+        const drop = () => { start = null; print.classList.remove("held"); };
+        print.addEventListener("pointerup", drop);
+        print.addEventListener("pointercancel", drop);
+        print.addEventListener("click", (event) => { if (moved) event.preventDefault(); });
+    });
+    addEventListener("resize", () => table?.querySelectorAll(".print").forEach((print) => {
+        print.style.removeProperty("--dx");
+        print.style.removeProperty("--dy");
+    }));
+}

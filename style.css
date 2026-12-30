@@ -1004,3 +1004,61 @@ body.reviewer-locked #reviewer-form button { cursor: pointer !important; }
     padding: 0 .7rem 0 1rem; font-size: 1rem; text-align: left;
 }
 #hamburger-nav .mobile-submenu-toggle.mobile-submenu-label span { font-size: 1.4rem; }
+
+/* Homepage on desktop: blocks are as tall as their content, with even spacing */
+@media screen and (min-width: 1201px) {
+    #profile { height: auto; min-height: 66vh; }
+    #about-me, #workflow, #experience, #projects { height: auto; padding-top: 3rem; padding-bottom: 4rem; }
+    .capabilities-screen { min-height: 0; padding-bottom: 0; }
+    #experience .software-group, #experience .courses-group { margin-top: 4rem; }
+    #projects .experience-details-container { margin-top: 1.5rem; }
+    #contact { height: auto; padding: 3rem 0 2rem; }
+    footer { height: auto; padding: 1rem 0 2.5rem; }
+    footer nav { height: auto; margin-bottom: 1.25rem; }
+    .capabilities-arrow { bottom: 0; }
+}
+
+/* Homepage: clickable project cards */
+.project-card { display: block; color: inherit; transition: transform .3s ease, box-shadow .3s ease; }
+.project-card:hover { color: inherit; text-decoration: none; transform: translateY(-8px); box-shadow: 0 18px 34px #0002; }
+.project-card .article-container { overflow: hidden; border-radius: 2rem; }
+.project-card .project-img { display: block; transition: transform .5s ease; }
+.project-card:hover .project-img { transform: scale(1.07); }
+.project-card .btn-container, .project-card .btn { display: block; }
+.project-card .btn { margin: 0 auto; font-size: .95rem; text-align: center; }
+.project-card:hover .btn { background: rgb(53, 53, 53); color: white; }
+.project-card:focus-visible, .past-panel:focus-visible, .print:focus-visible { outline: 4px solid #1a73e8; outline-offset: 4px; }
+
+/* Homepage: previous experience, the panel you point at opens up */
+#previous-experience, #personal-projects { height: auto; padding-top: 3rem; padding-bottom: 4rem; }
+.past-panels { display: flex; gap: 1rem; height: 460px; margin-top: 1.5rem; }
+.past-panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 2rem; background: #222; color: #fff; transition: flex-grow .6s cubic-bezier(.2, .8, .2, 1); }
+.past-panel:hover, .past-panel:focus-visible { flex-grow: 2.4; color: #fff; text-decoration: none; }
+.past-panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; transition: transform .8s ease; }
+.past-panel:hover img { transform: scale(1.04); }
+.past-panel::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, #000c); }
+.past-text { position: absolute; z-index: 1; left: 1.6rem; right: 1.6rem; bottom: 1.4rem; display: grid; }
+.past-text strong { font-size: 1.8rem; line-height: 1.2; }
+.past-role { margin-top: .4rem; }
+
+/* Homepage: personal projects as loose prints on a table */
+.table-hint { margin-top: .5rem; text-align: center; }
+.table { position: relative; aspect-ratio: 1120 / 570; margin-top: 1.5rem; overflow: hidden; border-radius: 2rem; background: #bcd9cd; }
+.print { position: absolute; left: var(--x); top: var(--y); width: var(--w); box-sizing: border-box; padding: .7rem .7rem .55rem; background: #fff; color: #111; font-weight: 600; text-align: center; box-shadow: 0 8px 20px #0003; transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--turn)); transition: transform .25s ease, box-shadow .25s ease; touch-action: pan-y; user-select: none; -webkit-user-drag: none; }
+.print:hover { color: #111; text-decoration: none; transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(0deg) scale(1.04); box-shadow: 0 18px 36px #0004; }
+.print.held { transition: box-shadow .25s ease; }
+.print img { display: block; width: 100%; height: auto; pointer-events: none; }
+.print > span:last-child { display: block; padding-top: .5rem; }
+.print-code { display: block; padding: clamp(.7rem, 1.7vw, 1.6rem) 1.4rem; background: #1d2430; color: #9fe3c4; font: 500 1.15rem/1.7 Consolas, Menlo, monospace; text-align: left; }
+
+@media screen and (max-width: 800px) {
+    #previous-experience, #personal-projects { padding-top: 2rem; padding-bottom: 3rem; }
+    #projects .experience-details-container { margin-top: 1.25rem; }
+    .past-panels { flex-direction: column; height: auto; }
+    .past-panel, .past-panel:hover { flex: none; height: 230px; }
+    .table { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1.6rem 1rem; aspect-ratio: auto; padding: 1.8rem 1rem; }
+    .print { position: static; width: auto; padding: .45rem .45rem .35rem; font-size: .9rem; }
+    .print-code { padding: .9rem .7rem; font-size: .8rem; }
+    .table-hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .project-card, .project-card *, .past-panel, .past-panel img, .print { transition: none; } }
