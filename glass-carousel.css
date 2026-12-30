@@ -15,14 +15,14 @@
 .xp-names p { margin-top: .8rem; font-size: clamp(1.4rem, 3.1vw, 2.4rem); font-weight: 600; line-height: 1.35; letter-spacing: -.02em; color: #111; }
 .xp-names p + p { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: #555; }
 .xp-names span { white-space: nowrap; }
-.xp-film { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 4.5rem; border: 0; border-radius: 1.5rem; }
+.xp-film { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 4.5rem; border: 0; }
 .xp-credit { margin-top: 1rem; text-align: center; font-size: .85rem; }
 
 /* Without WebGL this is an ordinary strip you can scroll sideways. */
 .glass { position: relative; overflow: hidden; background: var(--glass-bg, #ddd); }
 .glass-list { display: flex; align-items: center; gap: 2rem; margin: 0; padding: 4rem 2rem; overflow-x: auto; list-style: none; }
 .glass-list li { flex: none; }
-.glass-list img, .glass-list video { display: block; width: auto; height: 320px; border-radius: .9rem; }
+.glass-list img, .glass-list video { display: block; width: auto; height: 320px; }
 .glass.is-live { height: clamp(460px, 48vw, 680px); }
 .glass.is-live .glass-list { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
 .glass canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
@@ -35,7 +35,7 @@
 .glass-bar output { min-width: 4.6rem; text-align: center; }
 .glass-zoom { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: none; }
 .glass-zoom::backdrop { background: #14171ce0; }
-.glass-zoom img { position: absolute; inset: 0; margin: auto; max-width: 92vw; max-height: 86dvh; border-radius: .8rem; }
+.glass-zoom img { position: absolute; inset: 0; margin: auto; max-width: 92vw; max-height: 86dvh; }
 .glass-zoom button { position: absolute; top: 1rem; right: 1rem; }
 
 @media (max-width: 800px) {
@@ -48,5 +48,4 @@
     .xp-in { padding: 0; }
     .glass { margin-inline: -1rem; }
     .glass-list img, .glass-list video { height: 220px; }
-    .xp-film { border-radius: 1rem; }
 }

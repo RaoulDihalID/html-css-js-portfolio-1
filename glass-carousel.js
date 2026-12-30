@@ -8,15 +8,13 @@
         out vec2 uv;
         void main() { uv = a; vec2 p = box.xy + a * box.zw; gl_Position = vec4(p * 2. - 1., 0., 1.); }`;
 
-    // Step 1: flat photos with rounded corners.
+    // Step 1: flat photos with straight corners, like real prints.
     const PHOTO = `#version 300 es
         precision highp float;
         in vec2 uv; out vec4 color;
-        uniform sampler2D map; uniform vec2 size; uniform float radius;
+        uniform sampler2D map;
         void main() {
-            vec2 d = abs(uv - .5) * size - size * .5 + radius;
-            float edge = length(max(d, 0.)) - radius;
-            color = vec4(texture(map, vec2(uv.x, 1. - uv.y)).rgb, 1. - smoothstep(-.7, .7, edge));
+            color = vec4(texture(map, vec2(uv.x, 1. - uv.y)).rgb, 1.);
         }`;
 
     // Step 2: the glass. The middle stays clear, both sides act as a lens.
@@ -183,7 +181,6 @@
             gl.clear(gl.COLOR_BUFFER_BIT);
             gl.enable(gl.BLEND);
             gl.useProgram(photo.made);
-            gl.uniform1f(photo.radius, 14 * scale);
             items.forEach((item) => {
                 let x = width / 2 + away(item);
                 while (x - total + item.w / 2 > 0) x -= total;
@@ -191,7 +188,6 @@
                     if (x + item.w / 2 < 0 || !item.ready) continue;
                     if (item.film && !item.media.paused) fill(item);
                     gl.bindTexture(gl.TEXTURE_2D, item.texture);
-                    gl.uniform2f(photo.size, item.w * scale, item.h * scale);
                     gl.uniform4f(photo.box, (x - item.w / 2) / width, .5 - item.h / height / 2, item.w / width, item.h / height);
                     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
                 }
