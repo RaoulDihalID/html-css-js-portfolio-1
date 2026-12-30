@@ -60,6 +60,21 @@
         .model-text p { margin-top: .9rem; line-height: 1.8; }
         .model-text a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
         .model-text a:hover { color: #6a3aa8; }
+        .shoot-card { margin-top: 1.5rem; overflow: hidden; border-radius: 1.5rem; background: #111; }
+        .shoot-card > img { display: block; width: 100%; height: auto; }
+        .shoot-info { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; padding: 2.5rem; }
+        .shoot-card h3 { font-size: 1.7rem; line-height: 1.25; color: #fff; }
+        .shoot-card h4 { margin-top: 1.4rem; font-size: 1rem; color: #fff; }
+        .shoot-card p, .shoot-card li { color: #c9c9c9; line-height: 1.8; }
+        .shoot-card p { margin-top: .7rem; }
+        .shoot-card ul { margin-top: .3rem; padding: 0; list-style: none; }
+        .shoot-card p a, .shoot-card li a { color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+        .shoot-card p a:hover, .shoot-card li a:hover { color: #c9c9c9; }
+        .shoot-video { container-type: inline-size; min-width: 0; }
+        .shoot-video .cam-screen { border-radius: 1rem; }
+        .cam-shoot { background: #f4f4f2; }
+        .cam-shoot .cam-word { padding-bottom: 10cqw; font-size: 14cqw; line-height: 1.05; text-align: center; color: #111; }
+        .cam-shoot .cam-play { background: #111; color: #fff; }
         .book-text h2 { font-size: 2rem; }
         .book-text p { margin-top: .9rem; max-width: 26rem; line-height: 1.8; }
         @media (max-width: 700px) {
@@ -67,6 +82,8 @@
             .model-card { grid-template-columns: 1fr; gap: 1.8rem; border-radius: 1rem; }
             .model-card img { order: -1; }
             .model-text { justify-self: start; }
+            .shoot-card { border-radius: 1rem; }
+            .shoot-info { grid-template-columns: 1fr; gap: 1.8rem; padding: 1.8rem 1.5rem; }
             .book-card { grid-template-columns: 1fr; gap: 2.2rem; margin-top: 2.5rem; border-radius: 1rem; }
             .book-stage { --w: 180px; --d: 25px; }
             .cam-list { grid-template-columns: 1fr; gap: 2rem; }
@@ -250,6 +267,38 @@
                 <p>#UNQRN #DUTCHARTIST</p>
             </div>
             <img src="assets/model-unqrn.jpg" alt="Model wearing a light grey T-shirt with a purple UNQRN wave print" width="334" height="500" loading="lazy">
+        </div>
+
+        <h2 class="model-title">Gorilli Lookbook</h2>
+        <div class="shoot-card">
+            <img src="assets/model-gorilli-lookbook.jpg" alt="Black and white group photo of nine people in Gorilli clothing in front of a brick building" width="1200" height="797" loading="lazy">
+            <div class="shoot-info">
+                <div>
+                    <h3>Gorilli Black &amp; White Collection</h3>
+                    <p>2013 · Lookbook<br>Photography: <a href="https://kunstinstituutmelly.nl/en/people/7347-stacii-samidin" target="_blank" rel="noopener">Stacii Samidin</a></p>
+                    <h4>With</h4>
+                    <ul>
+                        <li><a href="https://www.winne.world/" target="_blank" rel="noopener">Winne</a></li>
+                        <li><a href="https://ronnieflex.nl/" target="_blank" rel="noopener">Ronnie Flex</a></li>
+                        <li><a href="https://www.instagram.com/stuntmanpapi/" target="_blank" rel="noopener">Jairzinho</a></li>
+                        <li><a href="https://noizboiz.nl/" target="_blank" rel="noopener">NoizBoiz</a> (Mucky, MC Man Like Axel (XL) and Don De Baron)</li>
+                        <li><a href="https://www.youtube.com/watch?v=suSGkSmK7Vc" target="_blank" rel="noopener">Appa</a></li>
+                        <li><a href="https://www.instagram.com/viddybywilly/" target="_blank" rel="noopener">Wilson Willy Almeida Duarte</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Phatt" target="_blank" rel="noopener">Phatt</a></li>
+                        <li><a href="https://www.linkedin.com/in/micha-chie-ting-tsui-8355211a3/" target="_blank" rel="noopener">Micha Tsui</a></li>
+                        <li><a href="https://www.instagram.com/ginneynoa/" target="_blank" rel="noopener">Ginney Noa</a></li>
+                        <li><a href="https://linktr.ee/SunOC" target="_blank" rel="noopener">Sun O.C.</a></li>
+                    </ul>
+                </div>
+                <div class="shoot-video">
+                    <div class="cam-screen">
+                        <a class="cam-cover cam-shoot" href="https://www.youtube.com/watch?v=zlcI_76sbjM" data-video="zlcI_76sbjM" data-start="0" data-title="Gorilli Black &amp; White Collection – Behind the scenes" aria-label="Play video: Gorilli Black &amp; White Collection – Behind the scenes">
+                            <span class="cam-word" aria-hidden="true">Behind<br>the scenes</span>
+                            <span class="cam-play" aria-hidden="true">Play</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <p style="margin: 3.5rem auto 0; max-width: 720px; line-height: 1.8; text-align: center;">
