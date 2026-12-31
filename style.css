@@ -1103,3 +1103,12 @@ body.reviewer-locked #reviewer-form button { cursor: pointer !important; }
 .project-card { cursor: pointer; }
 .project-name { display: block; margin-top: 1.1rem; color: #000; font-size: 1.05rem; font-weight: 600; line-height: 1.45; text-align: center; }
 .project-card:hover .project-name { text-decoration: underline; text-underline-offset: .3em; }
+
+/* Introduction: portrait between name and title; studio photo in the contact card */
+.profile-photo { display: block; width: 260px; height: 260px; margin: 1.5rem auto 1.25rem; object-fit: cover; border-radius: 50%; }
+#profile .section__text > .section__text__p2 { margin-bottom: .5rem; }
+.contact-photo { width: 280px; height: 280px; }
+@media screen and (max-width: 800px) {
+    .profile-photo { width: 210px; height: 210px; }
+    .contact-photo { width: 240px; height: 240px; }
+}
