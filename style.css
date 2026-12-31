@@ -1075,3 +1075,20 @@ body.reviewer-locked #reviewer-form button { cursor: pointer !important; }
 
 /* Homepage: Software is now a section of its own */
 #experience .software-group { margin-top: 0; }
+
+/* Homepage: introduction without photo, About Me over the full width, photo next to the contact details */
+#profile .title { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.1; }
+.design-profile { margin-top: 2rem; }
+.design-profile h2 { font-size: 2rem; color: #000; }
+.design-profile h3 { margin-top: .25rem; }
+.design-profile p { margin-top: 1rem; columns: 2 20rem; column-gap: 3rem; line-height: 1.7; }
+#about-me .about-containers { margin: 2.5rem 0 0; }
+#about-me .about-containers .details-container { min-width: 0; }
+.contact-info-upper-container { align-items: center; gap: 1.5rem; width: fit-content; padding: 1.5rem 2.5rem 1.5rem 1.5rem; }
+.contact-photo { width: 220px; height: 220px; object-fit: cover; border-radius: 1.5rem; }
+.contact-lines .contact-info-container { justify-content: flex-start; }
+@media screen and (min-width: 1201px) { #about-me > .arrow { bottom: 3.2rem; } }
+@media screen and (max-width: 800px) {
+    .contact-info-upper-container { gap: .5rem; width: auto; padding: 1.25rem; }
+    .contact-photo { width: 200px; height: 200px; }
+}
