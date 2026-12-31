@@ -159,3 +159,51 @@ if (reviewerGate) {
         print.style.removeProperty("--dy");
     }));
 }
+
+// Portrait: the photo under the drawing shows in a soft circle that follows the mouse.
+// Without a mouse the circle wanders slowly over the face, and follows a finger.
+{
+    const portrait = document.querySelector(".portrait-reveal");
+    const under = portrait?.querySelector(".portrait-under");
+    if (under) {
+        const touchOnly = matchMedia("(hover: none)").matches;
+        const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const now = { x: .5, y: .34, r: 0 };
+        const goal = { x: .5, y: .34, r: 0 };
+        let held = false, visible = true, frame = 0;
+        const draw = (time) => {
+            frame = 0;
+            if (touchOnly && !held) {
+                goal.r = .155;
+                goal.x = calm ? .5 : .5 + .2 * Math.sin(time / 1700);
+                goal.y = calm ? .34 : .37 + .13 * Math.sin(time / 1100);
+            }
+            let rest = 0;
+            for (const key in now) {
+                const gap = goal[key] - now[key];
+                now[key] += gap * (calm ? 1 : .16);
+                rest = Math.max(rest, Math.abs(gap));
+            }
+            under.style.setProperty("--x", `${now.x * 100}%`);
+            under.style.setProperty("--y", `${now.y * 100}%`);
+            under.style.setProperty("--r", `${now.r * portrait.clientWidth}px`);
+            if (visible && (rest > .0005 || (touchOnly && !held && !calm))) wake();
+        };
+        const wake = () => { if (!frame) frame = requestAnimationFrame(draw); };
+        const follow = (event) => {
+            const box = portrait.getBoundingClientRect();
+            goal.x = (event.clientX - box.left) / box.width;
+            goal.y = (event.clientY - box.top) / box.height;
+            if (now.r < .01) { now.x = goal.x; now.y = goal.y; }
+            goal.r = .165;
+            held = true;
+            wake();
+        };
+        const leave = () => { held = false; goal.r = 0; wake(); };
+        portrait.addEventListener("pointerdown", follow);
+        portrait.addEventListener("pointermove", follow);
+        portrait.addEventListener("pointerleave", leave);
+        portrait.addEventListener("pointercancel", leave);
+        new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) wake(); }).observe(portrait);
+    }
+}
