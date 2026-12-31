@@ -1072,3 +1072,6 @@ body.reviewer-locked #reviewer-form button { cursor: pointer !important; }
     #experience .software-group article { flex: 1 1 0; }
     #experience .software-group .software-logo[src*="keyshot"] { width: 104px; }
 }
+
+/* Homepage: Software is now a section of its own */
+#experience .software-group { margin-top: 0; }
