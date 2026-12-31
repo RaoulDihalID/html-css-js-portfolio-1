@@ -1092,3 +1092,9 @@ body.reviewer-locked #reviewer-form button { cursor: pointer !important; }
     .contact-info-upper-container { gap: .5rem; width: auto; padding: 1.25rem; }
     .contact-photo { width: 200px; height: 200px; }
 }
+
+/* Workflow notes: all equally tall, following the longest text so nothing is cut off */
+@media screen and (min-width: 1201px) {
+    #workflow .design-process { grid-auto-rows: 1fr; align-items: stretch; gap: 1.75rem 1.25rem; }
+    #workflow .process-step { aspect-ratio: auto; min-height: calc((100vw - 26rem) / 5); overflow: visible; padding-bottom: 1.4rem; }
+}
