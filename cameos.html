@@ -22,28 +22,17 @@
 
         .art-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: transform .5s ease; }
         .deck-card:hover .art-photo > img { transform: scale(1.06); }
+        .deck-card .art-yuhfoto > img { object-position: 45% 50%; }
+        .duo-pic .art-uniq > img { object-position: 50% 6%; }
+        .deck-card .art-kubus > img { object-position: 16% 50%; }
+        .duo-pic .art-kubus > img { object-position: 48% 50%; }
+        .deck-card .art-opium > img { object-position: 38% 50%; }
+        .duo-pic .art-opium > img { object-position: 50% 10%; }
+        .art-dome > img { object-position: 50% 50%; }
         .art-arab { background: #f04023; }
         .art-arab > img { position: absolute; left: 21%; top: 7%; width: 58%; transform: rotate(-7deg); box-shadow: 0 10px 24px #0006; transition: transform .4s ease; }
         .deck-card:hover .art-arab > img { transform: rotate(5deg) scale(1.05); }
-        .art-yuh { background: #ffc61a; }
-        .yuh { position: absolute; inset: -8% -10% 0; display: grid; align-content: start; justify-items: center; transform: rotate(-9deg); font-weight: 700; font-size: 45cqw; line-height: .82; letter-spacing: -.05em; }
-        .yuh i { font-style: normal; transition: transform .35s cubic-bezier(.2, 1.6, .4, 1); }
-        .yuh i:nth-child(2) { color: #e4391f; }
-        .yuh i:nth-child(3) { color: #fff; }
-        .deck-card:hover .yuh i:nth-child(odd) { transform: translateX(7cqw); }
-        .deck-card:hover .yuh i:nth-child(even) { transform: translateX(-7cqw); }
-        .art-rotterdam { background: linear-gradient(#07834a 0 33.3%, #fff 33.3% 66.6%, #07834a 66.6%); }
-        .art-rotterdam svg { position: absolute; inset: 0; width: 100%; height: 82%; overflow: visible; transition: transform .5s ease; }
-        .deck-card:hover .art-rotterdam svg { transform: scale(1.07); }
-        .art-lotus { background: #f6c84c; }
-        .art-lotus svg { position: absolute; inset: 0; width: 100%; height: 88%; overflow: visible; }
-        .art-lotus .waves { transform-origin: 150px 170px; transition: transform .5s cubic-bezier(.2, 1.6, .4, 1); }
-        .deck-card:hover .art-lotus .waves { transform: scale(1.14); }
-        .art-camera { background: #394049; }
-        .art-camera svg { position: absolute; left: 14%; top: 13%; width: 72%; }
-        .art-camera::after { content: "REC"; position: absolute; top: 5%; right: 7%; color: #fff; font-size: .8rem; font-weight: 600; letter-spacing: .08em; }
-        .art-camera::before { content: ""; position: absolute; top: calc(5% + .3rem); right: calc(7% + 2.5rem); width: .65rem; height: .65rem; border-radius: 50%; background: #ff3b2f; animation: rec 1.2s steps(2, jump-none) infinite; }
-        @keyframes rec { to { opacity: 0; } }
+        .duo-soon { cursor: default; }
 
         .duo { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: auto; }
         .duo::backdrop { background: #1c3348d9; }
@@ -58,12 +47,7 @@
         .duo-wide .duo-pic { width: min(620px, 54vw); }
         .duo-wide .duo-info { min-height: 400px; }
         .duo-wide .duo-pic .art { aspect-ratio: 16 / 10; }
-        .duo-wide .art-lotus svg { height: 92%; }
         .deck-grid li:last-child:nth-child(3n + 1) { grid-column: 2; }
-        .duo-wide .yuh { inset: 0; align-content: center; font-size: 37cqw; }
-        .duo-wide .yuh i:nth-child(n + 2) { display: none; }
-        .duo-wide .art-rotterdam svg { height: 100%; }
-        .duo-wide .art-camera svg { left: 30%; top: 14%; width: 40%; }
         .art iframe { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0; background: #000; }
         .duo-info h2 { font-size: 2rem; line-height: 1.15; }
         .duo-info p { margin-top: .9rem; color: inherit; line-height: 1.7; }
@@ -103,10 +87,9 @@
             .plate { left: 4%; right: 4%; bottom: 4%; border-width: 2px; }
             .plate b { padding: .2rem; font-size: .95rem; }
             .plate span { padding: .15rem; font-size: .72rem; }
-            .deck-card .art-camera::after, .deck-card .art-camera::before { display: none; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .deck-card, .duo-pic, .duo-info, .art-camera::before { animation: none; }
+            .deck-card, .duo-pic, .duo-info { animation: none; }
             .deck-card, .deck-card *, .duo-card, .book { transition: none; }
         }
     </style>
@@ -268,16 +251,19 @@
                 <span class="art art-photo"><img src="assets/model-unqrn.jpg" alt="" width="334" height="500" ><span class="plate"><b>UNQRN</b><span>Model work</span></span></span>
             </button></li>
             <li><button type="button" class="deck-card" style="--i: 3" data-open="duo-yuh" aria-haspopup="dialog">
-                <span class="art art-yuh"><span class="yuh" aria-hidden="true"><i>YUH!</i><i>YUH!</i><i>YUH!</i></span><span class="plate"><b>YUH!</b><span>Music video</span></span></span>
+                <span class="art art-photo art-yuhfoto"><img src="assets/cameo-yuh.webp" alt="" width="745" height="427"><span class="plate"><b>YUH!</b><span>Music video</span></span></span>
             </button></li>
             <li><button type="button" class="deck-card" style="--i: 4" data-open="duo-rotterdam" aria-haspopup="dialog">
-                <span class="art art-rotterdam"><svg viewBox="0 0 300 330" aria-hidden="true"><g stroke="#14171c" fill="none" stroke-width="2.5"><path d="M146 70L290 270"/><path d="M141 83L273 270"/><path d="M136 96L256 270"/><path d="M131 109L239 270"/><path d="M126 122L222 270"/><path d="M121 135L205 270"/><path d="M116 148L188 270"/><path d="M111 161L171 270"/><path d="M133 48L-10 270" stroke-width="4"/><path d="M137 60L20 270" stroke-width="4"/></g><path d="M128 40L150 66L104 182L122 270H100L84 180Z" fill="#14171c"/><path d="M-1200 268H1500V282H-1200Z" fill="#14171c"/></svg><span class="plate"><b>Rotterdam</b><span>Music video</span></span></span>
+                <span class="art art-photo"><img src="assets/cameo-rotterdam-card.webp" alt=""><span class="plate"><b>Rotterdam</b><span>Music video</span></span></span>
             </button></li>
             <li><button type="button" class="deck-card" style="--i: 5" data-open="duo-camera" aria-haspopup="dialog">
-                <span class="art art-camera"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="116" fill="#14171c"/><circle cx="120" cy="120" r="98" fill="none" stroke="#5d6772" stroke-width="5" stroke-dasharray="3 9"/><circle cx="120" cy="120" r="82" fill="#f4f1ea"/><g class="look"><circle cx="120" cy="120" r="54" fill="#2c7fb8"/><circle cx="120" cy="120" r="32" fill="#14171c"/><circle cx="103" cy="101" r="12" fill="#fff"/></g></svg><span class="plate"><b>Camera</b><span>Music video</span></span></span>
+                <span class="art art-photo art-kubus"><img src="assets/cameo-camera.webp" alt=""><span class="plate"><b>Camera</b><span>Music video</span></span></span>
             </button></li>
             <li><button type="button" class="deck-card" style="--i: 6" data-open="duo-lotus" aria-haspopup="dialog">
-                <span class="art art-lotus"><svg viewBox="0 0 300 330" aria-hidden="true"><g class="waves" fill="none" stroke="#14171c" stroke-width="5"><circle cx="150" cy="170" r="98"/><circle cx="150" cy="170" r="126"/><circle cx="150" cy="170" r="154"/><circle cx="150" cy="170" r="182"/><circle cx="150" cy="170" r="210"/></g><g stroke="#14171c" stroke-width="4" stroke-linejoin="round"><path style="--a: -76deg" transform="rotate(-76 150 232) translate(150 232) scale(0.86) translate(-150 -232)" d="M150 232C108 196 112 138 150 96C188 138 192 196 150 232Z" fill="#e8537a"/><path style="--a: 76deg" transform="rotate(76 150 232) translate(150 232) scale(0.86) translate(-150 -232)" d="M150 232C108 196 112 138 150 96C188 138 192 196 150 232Z" fill="#e8537a"/><path style="--a: -50deg" transform="rotate(-50 150 232) translate(150 232) scale(0.98) translate(-150 -232)" d="M150 232C108 196 112 138 150 96C188 138 192 196 150 232Z" fill="#f27d9b"/><path style="--a: 50deg" transform="rotate(50 150 232) translate(150 232) scale(0.98) translate(-150 -232)" d="M150 232C108 196 112 138 150 96C188 138 192 196 150 232Z" fill="#f27d9b"/><path style="--a: -25deg" transform="rotate(-25 150 232) translate(150 232) scale(1.06) translate(-150 -232)" d="M150 232C108 196 112 138 150 96C188 138 192 196 150 232Z" fill="#f9b3c4"/><path style="--a: 25deg" transform="rotate(25 150 232) translate(150 232) scale(1.06) translate(-150 -232)" d="M150 232C108 196 112 138 150 96C188 138 192 196 150 232Z" fill="#f9b3c4"/><path style="--a: 0deg" transform="rotate(0 150 232) translate(150 232) scale(1.1) translate(-150 -232)" d="M150 232C108 196 112 138 150 96C188 138 192 196 150 232Z" fill="#fff"/></g></svg><span class="plate"><b>Luister naar me</b><span>Music video</span></span></span>
+                <span class="art art-photo art-opium"><img src="assets/cameo-lotus.webp" alt=""><span class="plate"><b>Luister naar me</b><span>Music video</span></span></span>
+            </button></li>
+            <li><button type="button" class="deck-card" style="--i: 7" data-open="duo-resonant" aria-haspopup="dialog">
+                <span class="art art-photo art-dome"><img src="assets/cameo-resonant.webp" alt=""><span class="plate"><b>Resonant</b><span>Live concert</span></span></span>
             </button></li>
             </ul>
         </div>
@@ -304,29 +290,36 @@
     </dialog>
     <dialog class="duo duo-wide" id="duo-yuh" aria-label="YUH!">
         <div class="duo-in">
-            <div class="duo-card duo-pic"><div class="art art-yuh"><span class="yuh" aria-hidden="true"><i>YUH!</i><i>YUH!</i><i>YUH!</i></span><button type="button" class="duo-btn" data-video="QbGlLQEaRSY" data-title="Murda &amp; FS Green – YUH!">▶ Play video</button></div></div>
+            <div class="duo-card duo-pic"><div class="art art-photo art-yuhfoto"><img src="assets/cameo-yuh.webp" alt="Blurred, grainy close-up of a man in a dark jacket" width="745" height="427"><button type="button" class="duo-btn" data-video="QbGlLQEaRSY" data-title="Murda &amp; FS Green – YUH!">▶ Play video</button></div></div>
             <div class="duo-card duo-info" style="--tint: #ffe9a8"><h2>YUH!</h2><p class="kind">Music video · 2012</p><p>Murda &amp; FS Green ft. Feis &amp; Ghaza<br>Video by Daniel Porcedda</p><p>Press play and see if you can spot me.</p></div>
         </div>
         <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
     </dialog>
     <dialog class="duo duo-wide" id="duo-rotterdam" aria-label="Rotterdam">
         <div class="duo-in">
-            <div class="duo-card duo-pic"><div class="art art-rotterdam"><svg viewBox="0 0 300 330" aria-hidden="true"><g stroke="#14171c" fill="none" stroke-width="2.5"><path d="M146 70L290 270"/><path d="M141 83L273 270"/><path d="M136 96L256 270"/><path d="M131 109L239 270"/><path d="M126 122L222 270"/><path d="M121 135L205 270"/><path d="M116 148L188 270"/><path d="M111 161L171 270"/><path d="M133 48L-10 270" stroke-width="4"/><path d="M137 60L20 270" stroke-width="4"/></g><path d="M128 40L150 66L104 182L122 270H100L84 180Z" fill="#14171c"/><path d="M-1200 268H1500V282H-1200Z" fill="#14171c"/></svg><button type="button" class="duo-btn" data-video="ZOyadtMYH_0" data-title="U-niq – Rotterdam (Remix)">▶ Play video</button></div></div>
+            <div class="duo-card duo-pic"><div class="art art-photo art-uniq"><img src="assets/cameo-rotterdam.webp" alt="Grainy cover image: a man with crossed arms in front of a wall with U-NIQ in big red letters and a Rotterdam sign" loading="lazy"><button type="button" class="duo-btn" data-video="ZOyadtMYH_0" data-title="U-niq – Rotterdam (Remix)">▶ Play video</button></div></div>
             <div class="duo-card duo-info" style="--tint: #cdebd9"><h2>Rotterdam</h2><p class="kind">Music video · 2008</p><p><a href="https://www.youtube.com/watch?v=ii4hyXOV7eU" target="_blank" rel="noopener">U-niq</a> (Remix)</p><p>With <a href="https://npo.nl/start/video/feis-forever/meer-informatie" target="_blank" rel="noopener">Feis</a>, <a href="https://www.winne.world/blank" target="_blank" rel="noopener">Winne</a>, <a href="https://www.youtube.com/watch?v=iGeEX6CJUpw" target="_blank" rel="noopener">Alee Rock</a>, <a href="https://www.youtube.com/watch?v=eOchdkLgglQ" target="_blank" rel="noopener">Eddy Ra</a> (second part is in English), <a href="https://www.youtube.com/watch?v=OATFMiUL8SY" target="_blank" rel="noopener">Crimitov aka Crimison</a>, <a href="https://www.youtube.com/watch?v=-r2Q14YMBo8" target="_blank" rel="noopener">Millz</a> and <a href="https://www.instagram.com/lxcpr_ecktuh/" target="_blank" rel="noopener">Alex (Lexcouper)</a></p><p><b>Interviews</b><br><a href="https://www.youtube.com/watch?v=ii4hyXOV7eU" target="_blank" rel="noopener">U-niq in Real Talk</a>, hosted by Nando (2025)<br><a href="https://www.youtube.com/watch?v=-r2Q14YMBo8" target="_blank" rel="noopener">Millz</a> in the podcast <a href="https://www.youtube.com/@papaspraat7201" target="_blank" rel="noopener">Papa’s Praat</a>, hosted by Paulo (2026)</p><p>Press play and see if you can spot me.</p></div>
         </div>
         <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
     </dialog>
     <dialog class="duo duo-wide" id="duo-camera" aria-label="Camera">
         <div class="duo-in">
-            <div class="duo-card duo-pic"><div class="art art-camera"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="116" fill="#14171c"/><circle cx="120" cy="120" r="98" fill="none" stroke="#5d6772" stroke-width="5" stroke-dasharray="3 9"/><circle cx="120" cy="120" r="82" fill="#f4f1ea"/><g class="look"><circle cx="120" cy="120" r="54" fill="#2c7fb8"/><circle cx="120" cy="120" r="32" fill="#14171c"/><circle cx="103" cy="101" r="12" fill="#fff"/></g></svg><button type="button" class="duo-btn" data-video="VzJRg6Dka-s" data-title="Kubus &amp; BangBang – Camera">▶ Play video</button></div></div>
+            <div class="duo-card duo-pic"><div class="art art-photo art-kubus"><img src="assets/cameo-camera.webp" alt="Grainy still: a man with a black cap, glasses and a fur collar, with a woman beside him"><button type="button" class="duo-btn" data-video="VzJRg6Dka-s" data-title="Kubus &amp; BangBang – Camera">▶ Play video</button></div></div>
             <div class="duo-card duo-info" style="--tint: #d9e1e8"><h2>Camera</h2><p class="kind">Music video · 2008</p><p>Kubus &amp; BangBang ft. Sticks</p><p>Press play and see if you can spot me.</p></div>
         </div>
         <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
     </dialog>
     <dialog class="duo duo-wide" id="duo-lotus" aria-label="Luister naar me">
         <div class="duo-in">
-            <div class="duo-card duo-pic"><div class="art art-lotus"><svg viewBox="0 0 300 330" aria-hidden="true"><g class="waves" fill="none" stroke="#14171c" stroke-width="5"><circle cx="150" cy="170" r="98"/><circle cx="150" cy="170" r="126"/><circle cx="150" cy="170" r="154"/><circle cx="150" cy="170" r="182"/><circle cx="150" cy="170" r="210"/></g><g stroke="#14171c" stroke-width="4" stroke-linejoin="round"><path style="--a: -76deg" transform="rotate(-76 150 232) translate(150 232) scale(0.86) translate(-150 -232)" d="M150 232C108 196 112 138 150 96C188 138 192 196 150 232Z" fill="#e8537a"/><path style="--a: 76deg" transform="rotate(76 150 232) translate(150 232) scale(0.86) translate(-150 -232)" d="M150 232C108 196 112 138 150 96C188 138 192 196 150 232Z" fill="#e8537a"/><path style="--a: -50deg" transform="rotate(-50 150 232) translate(150 232) scale(0.98) translate(-150 -232)" d="M150 232C108 196 112 138 150 96C188 138 192 196 150 232Z" fill="#f27d9b"/><path style="--a: 50deg" transform="rotate(50 150 232) translate(150 232) scale(0.98) translate(-150 -232)" d="M150 232C108 196 112 138 150 96C188 138 192 196 150 232Z" fill="#f27d9b"/><path style="--a: -25deg" transform="rotate(-25 150 232) translate(150 232) scale(1.06) translate(-150 -232)" d="M150 232C108 196 112 138 150 96C188 138 192 196 150 232Z" fill="#f9b3c4"/><path style="--a: 25deg" transform="rotate(25 150 232) translate(150 232) scale(1.06) translate(-150 -232)" d="M150 232C108 196 112 138 150 96C188 138 192 196 150 232Z" fill="#f9b3c4"/><path style="--a: 0deg" transform="rotate(0 150 232) translate(150 232) scale(1.1) translate(-150 -232)" d="M150 232C108 196 112 138 150 96C188 138 192 196 150 232Z" fill="#fff"/></g></svg><button type="button" class="duo-btn" data-video="xW-3UbD_tIY" data-title="Opium Lotus – Luister naar me">▶ Play video</button></div></div>
+            <div class="duo-card duo-pic"><div class="art art-photo art-opium"><img src="assets/cameo-lotus.webp" alt="Blurred, grainy photo of a man seen from the side, wearing a striped shirt"><button type="button" class="duo-btn" data-video="xW-3UbD_tIY" data-title="Opium Lotus – Luister naar me">▶ Play video</button></div></div>
             <div class="duo-card duo-info" style="--tint: #fbdbe2"><h2 lang="nl">Luister naar me</h2><p class="kind">Music video · 2010</p><p>Opium Lotus<br>From the EP <span lang="nl">Stem van de Straat</span></p><p>Press play and see if you can spot me.</p></div>
+        </div>
+        <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
+    </dialog>
+    <dialog class="duo duo-wide" id="duo-resonant" aria-label="Resonant">
+        <div class="duo-in">
+            <div class="duo-card duo-pic"><div class="art art-photo art-dome"><img src="assets/cameo-resonant.webp" alt="Grainy, blurred picture of a glass dome above piano keys"><span class="duo-btn duo-soon">Video coming soon</span></div></div>
+            <div class="duo-card duo-info" style="--tint: #cfe6fb"><h2><a href="https://bluecity.nl/en/agenda/resonant-klanken-van-de-dome" target="_blank" rel="noopener">Resonant</a></h2><p class="kind">Live concert · 2026</p><p><a href="https://www.doubleveeconcerts.nl/artists/reginald-somai/" target="_blank" rel="noopener">Reginald Somai</a> on piano, in the old wave pool of Tropicana, now <a href="https://bluecity.nl/en" target="_blank" rel="noopener">BlueCity</a>, in Rotterdam.</p><p>He trained as a footballer at Excelsior until he was 21, then taught himself to play. <a href="https://www.rijnmond.nl/nieuws/2172875/van-voetbalveld-naar-podium-reginald-somai-vult-voormalig-zwembad-met-muzieknoten" target="_blank" rel="noopener">Read his story at Rijnmond</a> (in Dutch).</p></div>
         </div>
         <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
     </dialog>
@@ -391,21 +384,6 @@
         card.addEventListener("pointerleave", () => {
             card.style.removeProperty("--ry");
             card.style.removeProperty("--rx");
-        });
-    });
-
-    // The camera lens keeps an eye on the mouse.
-    const lenses = document.querySelectorAll(".look");
-    addEventListener("pointermove", (event) => {
-        if (calm) return;
-        lenses.forEach((look) => {
-            const box = look.ownerSVGElement.getBoundingClientRect();
-            if (!box.width) return;
-            const x = event.clientX - box.left - box.width / 2;
-            const y = event.clientY - box.top - box.height / 2;
-            const reach = Math.min(24, Math.hypot(x, y) / 8);
-            const angle = Math.atan2(y, x);
-            look.setAttribute("transform", `translate(${Math.cos(angle) * reach} ${Math.sin(angle) * reach})`);
         });
     });
 </script>
