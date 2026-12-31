@@ -32,7 +32,6 @@
         .art-arab { background: #f04023; }
         .art-arab > img { position: absolute; left: 21%; top: 7%; width: 58%; transform: rotate(-7deg); box-shadow: 0 10px 24px #0006; transition: transform .4s ease; }
         .deck-card:hover .art-arab > img { transform: rotate(5deg) scale(1.05); }
-        .duo-soon { cursor: default; }
 
         .duo { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: auto; }
         .duo::backdrop { background: #1c3348d9; }
@@ -49,9 +48,14 @@
         .duo-wide .duo-pic .art { aspect-ratio: 16 / 10; }
         .deck-grid li:last-child:nth-child(3n + 1) { grid-column: 2; }
         .art iframe { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0; background: #000; }
+        .art video { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; object-fit: cover; background: #000; }
         .duo-info h2 { font-size: 2rem; line-height: 1.15; }
         .duo-info p { margin-top: .9rem; color: inherit; line-height: 1.7; }
         .duo-info .kind { margin-top: .2rem; font-weight: 600; }
+        .poem { margin: .9rem 0 0; padding-left: .9rem; border-left: 3px solid currentColor; font-size: .9rem; font-style: italic; }
+        .duo-info .poem p { margin-top: 0; line-height: 1.55; }
+        .duo-info .poem p + p { margin-top: .7rem; }
+        #duo-resonant .duo-info { width: min(460px, 38vw); }
         .duo-info a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
         .duo-info a:hover { text-decoration-thickness: 3px; }
         .duo-btn { padding: .65rem 1.2rem; border: 0; border-radius: 2rem; background: #fff; color: #14171c; font: 600 .95rem Poppins, sans-serif; cursor: pointer; box-shadow: 0 3px 10px #0004; }
@@ -75,7 +79,7 @@
         @media (max-width: 900px) {
             .duo-in { flex-direction: column; justify-content: flex-start; padding: 1.5rem 1.2rem 6rem; }
             .duo-pic, .duo-wide .duo-pic { width: min(100%, 340px); transform: rotate(-2.5deg); }
-            .duo-info, .duo-wide .duo-info { width: min(100%, 340px); min-height: 0; margin: -4px 0 0; padding: 1.4rem; transform: rotate(1.5deg); }
+            .duo-info, .duo-wide .duo-info, #duo-resonant .duo-info { width: min(100%, 340px); min-height: 0; margin: -4px 0 0; padding: 1.4rem; transform: rotate(1.5deg); }
             .duo-pic .art { aspect-ratio: 4 / 5; }
             .book-stage { --w: 190px; --d: 25px; }
         }
@@ -241,32 +245,39 @@
         </div>
         <div class="deck">
             <ul class="deck-grid">
-            <li><button type="button" class="deck-card" style="--i: 0" data-open="duo-arab" aria-haspopup="dialog">
+            <li><button type="button" class="deck-card" style="--i: 0" data-open="duo-resonant" aria-haspopup="dialog">
+                <span class="art art-photo art-dome"><img src="assets/cameo-resonant.webp" alt=""><span class="plate"><b>Resonant</b><span>Live concert</span></span></span>
+            </button></li>
+            <li><button type="button" class="deck-card" style="--i: 1" data-open="duo-arab" aria-haspopup="dialog">
                 <span class="art art-arab"><img src="assets/arab-front.jpg" alt=""><span class="plate"><b>Arab</b><span>Novel</span></span></span>
             </button></li>
-            <li><button type="button" class="deck-card" style="--i: 1" data-open="duo-gorilli" aria-haspopup="dialog">
+            <li><button type="button" class="deck-card" style="--i: 2" data-open="duo-gorilli" aria-haspopup="dialog">
                 <span class="art art-photo"><img src="assets/model-gorilli-lookbook.jpg" alt="" width="1200" height="797" ><span class="plate"><b>Gorilli</b><span>Lookbook</span></span></span>
-            </button></li>
-            <li><button type="button" class="deck-card" style="--i: 2" data-open="duo-unqrn" aria-haspopup="dialog">
-                <span class="art art-photo"><img src="assets/model-unqrn.jpg" alt="" width="334" height="500" ><span class="plate"><b>UNQRN</b><span>Model work</span></span></span>
             </button></li>
             <li><button type="button" class="deck-card" style="--i: 3" data-open="duo-yuh" aria-haspopup="dialog">
                 <span class="art art-photo art-yuhfoto"><img src="assets/cameo-yuh.webp" alt="" width="745" height="427"><span class="plate"><b>YUH!</b><span>Music video</span></span></span>
             </button></li>
-            <li><button type="button" class="deck-card" style="--i: 4" data-open="duo-rotterdam" aria-haspopup="dialog">
-                <span class="art art-photo"><img src="assets/cameo-rotterdam-card.webp" alt=""><span class="plate"><b>Rotterdam</b><span>Music video</span></span></span>
+            <li><button type="button" class="deck-card" style="--i: 4" data-open="duo-unqrn" aria-haspopup="dialog">
+                <span class="art art-photo"><img src="assets/model-unqrn.jpg" alt="" width="334" height="500" ><span class="plate"><b>UNQRN</b><span>Model work</span></span></span>
             </button></li>
-            <li><button type="button" class="deck-card" style="--i: 5" data-open="duo-camera" aria-haspopup="dialog">
-                <span class="art art-photo art-kubus"><img src="assets/cameo-camera.webp" alt=""><span class="plate"><b>Camera</b><span>Music video</span></span></span>
-            </button></li>
-            <li><button type="button" class="deck-card" style="--i: 6" data-open="duo-lotus" aria-haspopup="dialog">
+            <li><button type="button" class="deck-card" style="--i: 5" data-open="duo-lotus" aria-haspopup="dialog">
                 <span class="art art-photo art-opium"><img src="assets/cameo-lotus.webp" alt=""><span class="plate"><b>Luister naar me</b><span>Music video</span></span></span>
             </button></li>
-            <li><button type="button" class="deck-card" style="--i: 7" data-open="duo-resonant" aria-haspopup="dialog">
-                <span class="art art-photo art-dome"><img src="assets/cameo-resonant.webp" alt=""><span class="plate"><b>Resonant</b><span>Live concert</span></span></span>
+            <li><button type="button" class="deck-card" style="--i: 6" data-open="duo-camera" aria-haspopup="dialog">
+                <span class="art art-photo art-kubus"><img src="assets/cameo-camera.webp" alt=""><span class="plate"><b>Camera</b><span>Music video</span></span></span>
+            </button></li>
+            <li><button type="button" class="deck-card" style="--i: 7" data-open="duo-rotterdam" aria-haspopup="dialog">
+                <span class="art art-photo"><img src="assets/cameo-rotterdam-card.webp" alt=""><span class="plate"><b>Rotterdam</b><span>Music video</span></span></span>
             </button></li>
             </ul>
         </div>
+    <dialog class="duo duo-wide" id="duo-resonant" aria-label="Resonant">
+        <div class="duo-in">
+            <div class="duo-card duo-pic"><div class="art art-photo art-dome"><img src="assets/cameo-resonant.webp" alt="Grainy, blurred picture of a glass dome above piano keys"><button type="button" class="duo-btn" data-file="assets/resonant.mp4" data-title="Resonant – live at BlueCity, Rotterdam">▶ Play video</button></div></div>
+            <div class="duo-card duo-info" style="--tint: #cfe6fb"><h2><a href="https://bluecity.nl/en/agenda/resonant-klanken-van-de-dome" target="_blank" rel="noopener">Resonant</a></h2><p class="kind">Live concert · 2026</p><p>I hosted and presented the concert, and recited a poem I wrote (in Dutch):</p><blockquote class="poem" lang="nl"><p>Tussen de klanken vallen stiltes, reizend in de ruimtes die het woord doen.<br>Misschien raken de klanken de woorden die we niet kunnen vinden.<br>Hier worden emoties verwerkt.<br>Wanneer er niks meer te vertellen is, is de compositie af.<br>Wanneer er niks meer te leren is slaan we het blad om.<br>Gelukkig zijn er nog andere akkoorden om nieuwe herinneringen te maken.<br>Dezelfde noten maar andere hoogtes.<br>Vertrouwd maar toch nieuw.<br>Nu ken je jezelf een stuk beter dat is een gift.</p><p>Laat het eind van elk nummer een nieuw begin zijn.</p></blockquote><p><a href="https://www.doubleveeconcerts.nl/artists/reginald-somai/" target="_blank" rel="noopener">Reginald Somai</a> on piano, in the old wave pool of Tropicana, now <a href="https://bluecity.nl/en" target="_blank" rel="noopener">BlueCity</a>, in Rotterdam.</p><p>Reginald trained as a footballer at Excelsior until he was 21, then taught himself to play. <a href="https://www.rijnmond.nl/nieuws/2172875/van-voetbalveld-naar-podium-reginald-somai-vult-voormalig-zwembad-met-muzieknoten" target="_blank" rel="noopener">Read his story at Rijnmond</a> (in Dutch).</p></div>
+        </div>
+        <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
+    </dialog>
     <dialog class="duo" id="duo-arab" aria-label="Arab">
         <div class="duo-in">
             <div class="duo-card duo-pic"><div class="art art-arab"><button type="button" class="book-stage" aria-label="Turn the book over"><span class="book"><img class="book-front" src="assets/arab-front.jpg" alt="Front cover of the novel Arab"><img class="book-back" src="assets/arab-back.jpg" alt="Back cover of the novel Arab"><span class="book-spine" aria-hidden="true"><b>ARAB</b> Parham Rahimzadeh</span><span class="book-pages"></span></span></button><button type="button" class="duo-btn turn">Turn book over</button></div></div>
@@ -281,13 +292,6 @@
         </div>
         <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
     </dialog>
-    <dialog class="duo" id="duo-unqrn" aria-label="UNQRN">
-        <div class="duo-in">
-            <div class="duo-card duo-pic"><div class="art art-photo"><img src="assets/model-unqrn.jpg" alt="Model wearing a light grey T-shirt with a purple UNQRN wave print" width="334" height="500" loading="lazy"></div></div>
-            <div class="duo-card duo-info" style="--tint: #e3d6f6"><h2><a href="https://www.instagram.com/unqrnstudio/" target="_blank" rel="noopener">UNQRNSTUDIO</a></h2><p class="kind">Model work</p><p>Dutch artificial creator.<br>Art for private collectors.</p><p>#UNQRN #DUTCHARTIST</p></div>
-        </div>
-        <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
-    </dialog>
     <dialog class="duo duo-wide" id="duo-yuh" aria-label="YUH!">
         <div class="duo-in">
             <div class="duo-card duo-pic"><div class="art art-photo art-yuhfoto"><img src="assets/cameo-yuh.webp" alt="Blurred, grainy close-up of a man in a dark jacket" width="745" height="427"><button type="button" class="duo-btn" data-video="QbGlLQEaRSY" data-title="Murda &amp; FS Green – YUH!">▶ Play video</button></div></div>
@@ -295,17 +299,10 @@
         </div>
         <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
     </dialog>
-    <dialog class="duo duo-wide" id="duo-rotterdam" aria-label="Rotterdam">
+    <dialog class="duo" id="duo-unqrn" aria-label="UNQRN">
         <div class="duo-in">
-            <div class="duo-card duo-pic"><div class="art art-photo art-uniq"><img src="assets/cameo-rotterdam.webp" alt="Grainy cover image: a man with crossed arms in front of a wall with U-NIQ in big red letters and a Rotterdam sign" loading="lazy"><button type="button" class="duo-btn" data-video="ZOyadtMYH_0" data-title="U-niq – Rotterdam (Remix)">▶ Play video</button></div></div>
-            <div class="duo-card duo-info" style="--tint: #cdebd9"><h2>Rotterdam</h2><p class="kind">Music video · 2008</p><p><a href="https://www.youtube.com/watch?v=ii4hyXOV7eU" target="_blank" rel="noopener">U-niq</a> (Remix)</p><p>With <a href="https://npo.nl/start/video/feis-forever/meer-informatie" target="_blank" rel="noopener">Feis</a>, <a href="https://www.winne.world/blank" target="_blank" rel="noopener">Winne</a>, <a href="https://www.youtube.com/watch?v=iGeEX6CJUpw" target="_blank" rel="noopener">Alee Rock</a>, <a href="https://www.youtube.com/watch?v=eOchdkLgglQ" target="_blank" rel="noopener">Eddy Ra</a> (second part is in English), <a href="https://www.youtube.com/watch?v=OATFMiUL8SY" target="_blank" rel="noopener">Crimitov aka Crimison</a>, <a href="https://www.youtube.com/watch?v=-r2Q14YMBo8" target="_blank" rel="noopener">Millz</a> and <a href="https://www.instagram.com/lxcpr_ecktuh/" target="_blank" rel="noopener">Alex (Lexcouper)</a></p><p><b>Interviews</b><br><a href="https://www.youtube.com/watch?v=ii4hyXOV7eU" target="_blank" rel="noopener">U-niq in Real Talk</a>, hosted by Nando (2025)<br><a href="https://www.youtube.com/watch?v=-r2Q14YMBo8" target="_blank" rel="noopener">Millz</a> in the podcast <a href="https://www.youtube.com/@papaspraat7201" target="_blank" rel="noopener">Papa’s Praat</a>, hosted by Paulo (2026)</p><p>Press play and see if you can spot me.</p></div>
-        </div>
-        <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
-    </dialog>
-    <dialog class="duo duo-wide" id="duo-camera" aria-label="Camera">
-        <div class="duo-in">
-            <div class="duo-card duo-pic"><div class="art art-photo art-kubus"><img src="assets/cameo-camera.webp" alt="Grainy still: a man with a black cap, glasses and a fur collar, with a woman beside him"><button type="button" class="duo-btn" data-video="VzJRg6Dka-s" data-title="Kubus &amp; BangBang – Camera">▶ Play video</button></div></div>
-            <div class="duo-card duo-info" style="--tint: #d9e1e8"><h2>Camera</h2><p class="kind">Music video · 2008</p><p>Kubus &amp; BangBang ft. Sticks</p><p>Press play and see if you can spot me.</p></div>
+            <div class="duo-card duo-pic"><div class="art art-photo"><img src="assets/model-unqrn.jpg" alt="Model wearing a light grey T-shirt with a purple UNQRN wave print" width="334" height="500" loading="lazy"></div></div>
+            <div class="duo-card duo-info" style="--tint: #e3d6f6"><h2><a href="https://www.instagram.com/unqrnstudio/" target="_blank" rel="noopener">UNQRNSTUDIO</a></h2><p class="kind">Model work</p><p>Dutch artificial creator.<br>Art for private collectors.</p><p>#UNQRN #DUTCHARTIST</p></div>
         </div>
         <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
     </dialog>
@@ -316,10 +313,17 @@
         </div>
         <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
     </dialog>
-    <dialog class="duo duo-wide" id="duo-resonant" aria-label="Resonant">
+    <dialog class="duo duo-wide" id="duo-camera" aria-label="Camera">
         <div class="duo-in">
-            <div class="duo-card duo-pic"><div class="art art-photo art-dome"><img src="assets/cameo-resonant.webp" alt="Grainy, blurred picture of a glass dome above piano keys"><span class="duo-btn duo-soon">Video coming soon</span></div></div>
-            <div class="duo-card duo-info" style="--tint: #cfe6fb"><h2><a href="https://bluecity.nl/en/agenda/resonant-klanken-van-de-dome" target="_blank" rel="noopener">Resonant</a></h2><p class="kind">Live concert · 2026</p><p><a href="https://www.doubleveeconcerts.nl/artists/reginald-somai/" target="_blank" rel="noopener">Reginald Somai</a> on piano, in the old wave pool of Tropicana, now <a href="https://bluecity.nl/en" target="_blank" rel="noopener">BlueCity</a>, in Rotterdam.</p><p>He trained as a footballer at Excelsior until he was 21, then taught himself to play. <a href="https://www.rijnmond.nl/nieuws/2172875/van-voetbalveld-naar-podium-reginald-somai-vult-voormalig-zwembad-met-muzieknoten" target="_blank" rel="noopener">Read his story at Rijnmond</a> (in Dutch).</p></div>
+            <div class="duo-card duo-pic"><div class="art art-photo art-kubus"><img src="assets/cameo-camera.webp" alt="Grainy still: a man with a black cap, glasses and a fur collar, with a woman beside him"><button type="button" class="duo-btn" data-video="VzJRg6Dka-s" data-title="Kubus &amp; BangBang – Camera">▶ Play video</button></div></div>
+            <div class="duo-card duo-info" style="--tint: #d9e1e8"><h2>Camera</h2><p class="kind">Music video · 2008</p><p>Kubus &amp; BangBang ft. Sticks</p><p>Press play and see if you can spot me.</p></div>
+        </div>
+        <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
+    </dialog>
+    <dialog class="duo duo-wide" id="duo-rotterdam" aria-label="Rotterdam">
+        <div class="duo-in">
+            <div class="duo-card duo-pic"><div class="art art-photo art-uniq"><img src="assets/cameo-rotterdam.webp" alt="Grainy cover image: a man with crossed arms in front of a wall with U-NIQ in big red letters and a Rotterdam sign" loading="lazy"><button type="button" class="duo-btn" data-video="ZOyadtMYH_0" data-title="U-niq – Rotterdam (Remix)">▶ Play video</button></div></div>
+            <div class="duo-card duo-info" style="--tint: #cdebd9"><h2>Rotterdam</h2><p class="kind">Music video · 2008</p><p><a href="https://www.youtube.com/watch?v=ii4hyXOV7eU" target="_blank" rel="noopener">U-niq</a> (Remix)</p><p>With <a href="https://npo.nl/start/video/feis-forever/meer-informatie" target="_blank" rel="noopener">Feis</a>, <a href="https://www.winne.world/blank" target="_blank" rel="noopener">Winne</a>, <a href="https://www.youtube.com/watch?v=iGeEX6CJUpw" target="_blank" rel="noopener">Alee Rock</a>, <a href="https://www.youtube.com/watch?v=eOchdkLgglQ" target="_blank" rel="noopener">Eddy Ra</a> (second part is in English), <a href="https://www.youtube.com/watch?v=OATFMiUL8SY" target="_blank" rel="noopener">Crimitov aka Crimison</a>, <a href="https://www.youtube.com/watch?v=-r2Q14YMBo8" target="_blank" rel="noopener">Millz</a> and <a href="https://www.instagram.com/lxcpr_ecktuh/" target="_blank" rel="noopener">Alex (Lexcouper)</a></p><p><b>Interviews</b><br><a href="https://www.youtube.com/watch?v=ii4hyXOV7eU" target="_blank" rel="noopener">U-niq in Real Talk</a>, hosted by Nando (2025)<br><a href="https://www.youtube.com/watch?v=-r2Q14YMBo8" target="_blank" rel="noopener">Millz</a> in the podcast <a href="https://www.youtube.com/@papaspraat7201" target="_blank" rel="noopener">Papa’s Praat</a>, hosted by Paulo (2026)</p><p>Press play and see if you can spot me.</p></div>
         </div>
         <div class="duo-nav"><button type="button" class="duo-btn" data-step="-1" aria-label="Previous cameo">←</button><button type="button" class="duo-btn" data-close autofocus>Close</button><button type="button" class="duo-btn" data-step="1" aria-label="Next cameo">→</button></div>
     </dialog>
@@ -335,6 +339,9 @@
         const picture = dialog.querySelector(".duo-pic");
         dialog.addEventListener("close", () => {
             dialog.querySelector("iframe")?.remove();
+            const film = dialog.querySelector("video");
+            film?.pause();
+            film?.remove();
             picture.classList.remove("straight");
             dialog.querySelector(".book")?.classList.remove("turned");
         });
@@ -346,6 +353,18 @@
                 dialog.close();
             } else if (button.dataset.step) {
                 step(dialog, Number(button.dataset.step));
+            } else if (button.dataset.file) {
+                const film = document.createElement("video");
+                film.src = button.dataset.file;
+                film.setAttribute("aria-label", button.dataset.title);
+                film.controls = true;
+                film.playsInline = true;
+                picture.classList.add("straight");
+                picture.querySelector(".art").append(film);
+                film.focus();
+                film.play().catch(() => {
+                    // The visitor can still press play in the video itself.
+                });
             } else if (button.dataset.video) {
                 const frame = document.createElement("iframe");
                 frame.src = `https://www.youtube-nocookie.com/embed/${button.dataset.video}?autoplay=1&playsinline=1&rel=0`;
@@ -361,6 +380,7 @@
             }
         });
         dialog.addEventListener("keydown", (event) => {
+            if (event.target.closest("video")) return; // Arrow keys seek in the video.
             if (event.key === "ArrowRight") step(dialog, 1);
             if (event.key === "ArrowLeft") step(dialog, -1);
         });
