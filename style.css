@@ -1123,14 +1123,14 @@ body.reviewer-locked #reviewer-form button { cursor: pointer !important; }
     .portrait-reveal { width: 290px; }
 }
 
-/* Pill on the homepage: CV, LinkedIn, Contact. The raised part slides to the option you point at. */
-.pill { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 5fr); width: min(27rem, 100%); margin: 1.4rem auto 0; padding: .3rem; border-radius: 99rem; background: linear-gradient(#dfdfe3, #ebebee); box-shadow: inset 0 1px 3px #0000002b, inset 0 -1px 1px #fff, 0 0 0 1px #fff, 0 .5rem 1.1rem #00000021; }
-.pill::before { content: ""; position: absolute; top: .3rem; bottom: .3rem; left: calc(.3rem + (100% - .6rem) * var(--n, 0)); width: calc((100% - .6rem) * var(--m, .3846)); border-radius: 99rem; background: linear-gradient(#fbfbfc, #eeeef1); box-shadow: 0 1px 1px #fff inset, 0 0 0 1px #0000000f, 0 .2rem .5rem #00000029; transition: left .35s cubic-bezier(.3, 1.2, .5, 1), width .35s cubic-bezier(.3, 1.2, .5, 1); }
+/* Pill on the homepage: CV, LinkedIn, Contact, in green glass. The raised part slides to the option you point at. */
+.pill { position: relative; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 5fr); width: min(27.6rem, 100%); margin: 1.4rem auto 0; padding: .35rem; border-radius: 99rem; background: linear-gradient(#c3cfc0, #c9d8c6 55%, #c4e3c6); box-shadow: inset 0 0 0 1px #2f5f45b3, inset 0 3px 2px -1px #eefaeed9, inset 0 -5px 6px -2px #b4f5bfe6, inset 4px 0 5px -3px #e4f7e4b3, inset -4px 0 5px -3px #e4f7e4b3, 0 .45rem 1.1rem #1f4a3324; }
+.pill::before { content: ""; position: absolute; top: .35rem; bottom: .35rem; left: calc(.35rem + (100% - .7rem) * var(--n, 0)); width: calc((100% - .7rem) * var(--m, .3846)); border-radius: 99rem; background: linear-gradient(#f3faf1, #dcefdb); box-shadow: inset 0 0 0 1px #2f5f4559, inset 0 2px 1px -1px #fff, inset 0 -4px 5px -2px #b9f3c2, 0 .15rem .45rem #1f4a3338; transition: left .35s cubic-bezier(.3, 1.2, .5, 1), width .35s cubic-bezier(.3, 1.2, .5, 1); }
 .pill:has(a:nth-child(2):is(:hover, :focus-visible, :active)) { --n: .3846; --m: .2308; }
 .pill:has(a:nth-child(3):is(:hover, :focus-visible, :active)) { --n: .6154; }
-.pill a { position: relative; display: grid; place-items: center; min-height: 3.4rem; border-radius: 99rem; color: #353535; font-size: .95rem; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; white-space: nowrap; }
-.pill a:hover { color: #353535; text-decoration: none; }
-.pill a:focus-visible { outline: 2px solid #353535; outline-offset: -3px; }
+.pill a { position: relative; z-index: 1; display: grid; place-items: center; min-height: 3.3rem; border-radius: 99rem; color: #123d26; font-size: .95rem; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; white-space: nowrap; }
+.pill a:hover { color: #123d26; text-decoration: none; }
+.pill a:focus-visible { outline: 2px solid #123d26; outline-offset: -3px; }
 .pill img { width: 1.75rem; height: auto; transition: transform .25s; }
 .pill a:hover img { transform: scale(1.12); }
 @media (max-width: 600px) { .pill a { font-size: clamp(.68rem, 3.25vw, .95rem); } }
