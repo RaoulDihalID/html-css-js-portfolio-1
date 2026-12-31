@@ -62,6 +62,12 @@ function resetMouseState() {
 document.addEventListener("pointermove", function (event) {
     if (event.pointerType !== "mouse") return;
 
+    // An open window lies on top of the logo, so the normal mouse is used there.
+    if (event.target.closest?.("dialog[open]")) {
+        resetMouseState();
+        return;
+    }
+
     clearTimeout(mouseStopTimer);
     clearTimeout(nameChangeTimer);
 
