@@ -1,0 +1,75 @@
+/* Homepage: the software stands on Raoul's desk. Scrolling moves towards the laptop.
+   Your own mouse moves the mouse on the mat, and that moves the cursor on the laptop (desk.js).
+   Room, chair and desk are pictures made in Blender; the two laptop screens are real HTML laid over them. */
+#experience { height: auto; margin: 0; padding: 0; background: #d0cbc4; }
+.desk { position: relative; height: 250vh; }
+.desk-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #d0cbc4; contain: paint; }
+.desk-world { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; }
+.desk-world > img { position: absolute; display: block; user-select: none; -webkit-user-select: none; pointer-events: none; }
+.desk-far { inset: 0; width: 100%; height: 100%; }
+.desk-near { left: 40%; top: 15%; width: 40%; height: 47%; -webkit-mask: linear-gradient(90deg, #0000, #000 4% 96%, #0000), linear-gradient(#0000, #000 4% 96%, #0000); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, #0000, #000 4% 96%, #0000), linear-gradient(#0000, #000 4% 96%, #0000); mask-composite: intersect; }
+.desk-world > .desk-mouse { left: 62.972%; top: 43.8309%; width: 6.1611%; height: 9.2149%; transform: translate(var(--mx, 0px), var(--my, 0px)) scale(var(--ms, 1)); }
+.desk-mouse.pressed { filter: brightness(.94); }
+.desk-title { position: absolute; z-index: 3; left: 0; right: 0; top: 0; padding: 5vh 1rem 0; text-align: center; pointer-events: none; opacity: var(--title, 1); }
+.desk-title .title { margin: 0; }
+.desk-title p { margin-top: .4rem; color: #4d4944; }
+.desk-hint { position: absolute; z-index: 3; left: 50%; bottom: 1.4rem; margin: 0; padding: .6rem 1.2rem; background: #fffdf9; color: #14171c; font-size: 1rem; text-align: center; white-space: nowrap; transform: translateX(-50%); opacity: 0; transition: opacity .35s; pointer-events: none; box-shadow: 0 3px 12px #3a333033; }
+.desk-live .desk-hint { opacity: 1; }
+.desk-live.desk-used .desk-hint { opacity: 0; }
+.hint-touch { display: none; }
+.desk-next { position: absolute; z-index: 4; right: 1.6rem; bottom: 1.2rem; padding: .5rem; }
+.desk-next img { display: block; width: auto; height: 3.4rem; }
+
+/* The two screens, drawn flat and then laid over the laptop in perspective */
+.desk-top, .desk-low { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
+.desk-top { width: 960px; height: 540px; background: #222 url(assets/home-painting-web.webp) center / cover; }
+.desk-low { display: flex; align-items: center; justify-content: center; width: 1000px; height: 280px; background: linear-gradient(100deg, #12363c, #1c565c 55%, #17464d); }
+.desk-top::after, .desk-low::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, #fff2, #fff0 34%); pointer-events: none; }
+.desk-app { box-sizing: border-box; width: 137px; padding: 0; border: 0; background: none; color: #fff; font: 600 17px/1.2 Poppins, sans-serif; text-align: center; cursor: inherit; }
+.desk-app img { display: block; width: 100px; height: 100px; margin: 0 auto 11px; border-radius: 22px; box-shadow: 0 5px 9px #0005; transition: transform .18s; }
+.desk-app.over img { transform: translateY(-5px) scale(1.07); }
+.desk-app[aria-pressed="true"] img { outline: 4px solid #fff; outline-offset: 4px; }
+.desk-app:focus-visible { outline: 4px solid #ffb37c; outline-offset: 2px; }
+.desk-window { position: absolute; left: 190px; top: 68px; width: 580px; height: 372px; overflow: hidden; border-radius: 10px; background: #fdfcfa; color: #14171c; box-shadow: 0 16px 38px #0009; text-align: left; }
+.desk-window[hidden] { display: none; }
+.desk-window.opening { animation: desk-open .32s cubic-bezier(.2, 1.1, .4, 1); }
+@keyframes desk-open { from { opacity: 0; transform: translateY(150px) scale(.35); } }
+.desk-bar { display: flex; justify-content: space-between; height: 42px; padding: 0 16px 0 18px; background: #14171c; color: #fff; font: 600 18px/42px Poppins, sans-serif; }
+.desk-close { width: 42px; margin-right: -16px; text-align: center; font-size: 24px; }
+.desk-close.over { background: #d4281f; }
+.desk-body { display: flex; align-items: center; gap: 32px; height: 330px; padding: 0 34px; box-sizing: border-box; }
+.desk-body > img { flex: none; width: 176px; height: 176px; border-radius: 38px; box-shadow: 0 0 0 1px #0001, 0 6px 14px #0002; }
+.desk-body h3 { margin: 0; color: #14171c; font: 700 37px/1.12 Poppins, sans-serif; }
+.desk-body p { margin: 8px 0 16px; color: #555; font: 500 23px/1.2 Poppins, sans-serif; }
+.desk-dots { display: flex; gap: 10px; }
+.desk-dots i { box-sizing: border-box; width: 23px; height: 23px; border: 3px solid #d4281f; border-radius: 50%; }
+.desk-dots i.on { background: #d4281f; }
+.desk-cursor { position: absolute; z-index: 5; left: 0; top: 0; width: 34px; height: 46px; opacity: 0; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 23'%3E%3Cpath d='M1 1v16.5l4-3.8 2.7 6.9 3.2-1.3-2.7-6.7h5.6z' fill='%23fff' stroke='%2314171c' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.desk-live .desk-cursor.here { opacity: 1; }
+
+/* While you work on the laptop, your own cursor makes way for the one on the laptop */
+@media (hover: hover) {
+    .desk-live .desk-stage { cursor: none; }
+    body:has(.desk-live .desk-stage:hover):not(:has(.desk-next:hover)) .logo-cursor { display: none; }
+}
+
+/* On an upright phone the mat gets a place of its own under the laptop, so the mouse is big enough for a finger */
+.desk-pad { display: none; }
+.desk-grab { position: absolute; z-index: 2; left: 62.5%; top: 44.5%; width: 7%; height: 8%; transform: translate(var(--mx, 0px), var(--my, 0px)); touch-action: none; }
+.desk-pad .desk-grab { left: 64.1%; top: 46.2%; width: 4.1%; height: 5.4%; }
+.desk-world > .desk-mat { left: 61.2%; top: 42.5%; width: 10.1%; height: 13.5%; }
+@media (hover: none) {
+    .hint-mouse { display: none; }
+    .hint-touch { display: inline; }
+}
+.desk-upright .desk-pad { position: absolute; z-index: 2; display: block; left: 0; right: 0; bottom: 0; height: 40%; overflow: hidden; background: #c8552a; box-shadow: 0 -4px 14px #3a333040; transform: translateY(calc((1 - var(--pad, 0)) * 105%)); }
+.desk-upright .desk-hint { bottom: calc(40% + 1rem); font-size: .9rem; }
+.desk-upright .desk-next { right: .6rem; bottom: .5rem; }
+.desk-upright .desk-next img { height: 2.6rem; }
+@media (prefers-reduced-motion: reduce) {
+    .desk { height: 100vh; height: 100svh; }
+    .desk-title p { display: none; }
+    .desk:not(.desk-upright) .desk-title { left: 56%; }
+    .desk-app img, .desk-hint { transition: none; }
+    .desk-window.opening { animation: none; }
+}
