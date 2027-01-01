@@ -214,10 +214,9 @@ if (reviewerGate) {
     }
 }
 
-// Homepage: the window light on the cork board moves along with the scroll.
-{
-    const board = document.querySelector(".table");
-    if (board && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+// Homepage: the window light on the cork board and the reflection on the whiteboard move along with the scroll.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".table, .board").forEach((board) => {
         let sun = null, frame = 0;
         const shine = () => {
             const box = board.getBoundingClientRect();
@@ -231,5 +230,5 @@ if (reviewerGate) {
         addEventListener("scroll", wake, { passive: true });
         addEventListener("resize", wake);
         wake();
-    }
+    });
 }

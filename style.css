@@ -1163,3 +1163,37 @@ html:has(.wall) { overflow-x: clip; }
     .print-code { padding: 2.2rem 2.2rem; font-size: clamp(1.5rem, 1.5vw, 2.4rem); }
     .print { --pin: 29px; }
 }
+
+/* Homepage: the projects hang on a whiteboard, the photos are held by magnets.
+   The writing is a picture (whiteboard-inkt); .board-text holds the same words for screen readers. */
+.wall-office { padding-top: 2.6rem; padding-bottom: 3rem; background: #e7e6e2 url(assets/muur-wit.webp) center top / 450px; }
+.board { position: relative; aspect-ratio: 1240 / 640; }
+.board::before { content: ""; position: absolute; inset: 0; box-shadow: 4px 14px 22px #3a333055, 1px 3px 5px #3a333055; }
+.board::after, .board-ink, .board-notes { content: ""; position: absolute; inset: -4.6875% -2.4194%; background: url(assets/whiteboard.webp) center / 100% 100%; }
+.board::after { z-index: 0; }
+.board-ink { z-index: 2; background-image: url(assets/whiteboard-inkt.webp); pointer-events: none; }
+.board-notes { z-index: 2; background-image: url(assets/whiteboard-briefjes.webp); pointer-events: none; }
+/* A window mirrors in the board and slides along with the scroll. The ink stays dark on top of it.
+   Paper and photos are matt: they do not mirror, a soft glow (.board-glow) only lights them up a little. */
+.board-shine, .board-glow { position: absolute; z-index: 1; inset: .6% .4%; overflow: hidden; container-type: size; pointer-events: none; }
+.board-glow { z-index: 5; opacity: .7; mix-blend-mode: soft-light; }
+.board-shine::before, .board-glow::before { content: ""; position: absolute; left: 50%; top: 50%; width: 118cqw; aspect-ratio: 1500 / 900; background: url(assets/whiteboard-spiegeling.webp) center / 100% 100%; transform: translate(-50%, -50%) translate(calc(var(--sun, 0) * -42cqw), calc(var(--sun, 0) * 62cqh)) skewY(calc(var(--sun, 0) * 5deg)); will-change: transform; }
+.snap { position: absolute; z-index: 3; left: var(--x); top: var(--y); box-sizing: border-box; width: 23.39%; padding: .55%; background: #fff; box-shadow: 0 1px 2px #0004, 3px 7px 12px #2a303833; transform: rotate(var(--turn)); transform-origin: var(--mx) 3%; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), box-shadow .25s ease; }
+.snap img { display: block; width: 100%; height: auto; }
+.snap::after { content: ""; position: absolute; left: var(--mx); top: 3%; width: 10.3%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle at 36% 30%, #ffffffb5 0 6%, #fff0 26%), radial-gradient(circle, var(--mag) 0 58%, var(--mag-dark) 62% 70%, var(--mag) 72%); box-shadow: 0 1px 1px #0006, 4px 7px 7px #0005; }
+.snap:hover { z-index: 4; transform: rotate(calc(var(--turn) * -1.5)) scale(1.06); box-shadow: 0 2px 3px #0003, 8px 18px 26px #2a303855; }
+.snap:focus-visible { outline: 4px solid #1a73e8; outline-offset: 4px; }
+@media screen and (min-width: 1201px) { #projects > .arrow { bottom: 6rem; } }
+.board-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.board-glow::before { background-image: url(assets/whiteboard-gloed.webp); }
+@media screen and (max-width: 800px) {
+    .wall-office { padding-top: 2rem; padding-bottom: 2.2rem; }
+    .board { aspect-ratio: 380 / 1500; }
+    .board::after, .board-ink, .board-notes { inset: -2% -7.8947%; }
+    .board::after { background-image: url(assets/whiteboard-phone.webp); }
+    .board-ink { background-image: url(assets/whiteboard-inkt-phone.webp); }
+    .board-notes { background-image: url(assets/whiteboard-briefjes-phone.webp); }
+    .board-shine::before, .board-glow::before { width: 210cqw; transform: translate(-50%, -50%) translate(calc(var(--sun, 0) * -50cqw), calc(var(--sun, 0) * 48cqh)); }
+    .snap { left: var(--px); top: var(--py); width: 82.1%; padding: 1.8%; }
+}
+@media (prefers-reduced-motion: reduce) { .snap { transition: none; } }
