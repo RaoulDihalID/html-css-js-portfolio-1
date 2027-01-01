@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="style.css?v=20261225-1">
     <link rel="stylesheet" href="mediaqueries.css">
     <link rel="stylesheet" href="glass-carousel.css?v=20261230-3">
+    <link rel="stylesheet" href="koi-tape.css?v=20270101-1">
 </head>
 <body>
 
@@ -159,6 +160,16 @@
                 </div>
             </div>
         </div>
+        <section class="tape" data-tape aria-label="Kings of Indigo photos" hidden>
+            <div class="tape-view">
+                <div class="tape-bar">
+                    <button type="button" data-by="-1" aria-label="Previous photo">←</button>
+                    <button type="button" class="tape-caption"></button>
+                    <button type="button" data-by="1" aria-label="Next photo">→</button>
+                </div>
+            </div>
+            <dialog class="tape-big" aria-label="Photo"><img alt=""><p></p><button type="button">Close</button></dialog>
+        </section>
         <div class="glass" data-glass style="--glass-bg: #bfcfe8">
             <ul class="glass-list">
                 <li><img src="assets/koi-coast.jpg" alt="Campaign photo of a man in blue jeans sitting on rocks by the sea" width="1300" height="867" data-title="Campaign by the sea" loading="lazy"></li>
@@ -199,6 +210,7 @@
     </main>
 
 <script src="script.js?v=20261231-4"></script>
+<script src="koi-tape.js?v=20270101-1"></script>
 <script src="glass-carousel.js?v=20261230-3"></script>
 </body>
 </html>

@@ -1,0 +1,19 @@
+/* Kings of Indigo: photos on a roll of tape. Used by koi-tape.js. */
+.xp .tape, .tape { position: relative; box-sizing: border-box; width: auto; max-width: none; height: 620vh; min-height: 0; margin: 2.5rem 0 0; padding: 0; background: linear-gradient(#cfdcf0, #b9cae6); }
+.tape[hidden] { display: none !important; }
+.tape-view { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.tape-view canvas { display: block; width: 100%; height: 100%; }
+.tape-bar { position: absolute; left: 50%; bottom: 1.6rem; display: flex; align-items: center; gap: .6rem; max-width: calc(100% - 1.6rem); transform: translateX(-50%); }
+.tape-bar button { min-height: 2.75rem; padding: .6rem 1.1rem; border: 0; border-radius: 2rem; background: #fff; color: #14171c; font: 500 .95rem Poppins, sans-serif; cursor: pointer; box-shadow: 0 3px 12px #1d2c4a40; }
+.tape-bar button:hover { background: #22366b; color: #fff; }
+.tape-bar button:focus-visible, .tape-big button:focus-visible { outline: 3px solid #22366b; outline-offset: 3px; }
+.tape-caption { width: 19rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tape-caption b { margin-right: .5rem; font-weight: 600; }
+.tape-list { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.tape-big { box-sizing: border-box; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 1.5rem; border: 0; background: none; }
+.tape-big[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; place-items: center; gap: .9rem; }
+.tape-big::backdrop { background: #16233fe6; }
+.tape-big img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
+.tape-big p { color: #fff; }
+.tape-big button { padding: .6rem 1.4rem; border: 0; border-radius: 2rem; background: #fff; color: #14171c; font: 500 .95rem Poppins, sans-serif; cursor: pointer; }
+@media (max-width: 760px) { .xp .tape, .tape { height: 520vh; } .tape-bar button { padding: .55rem .9rem; font-size: .85rem; } .tape-caption { width: 14rem; } }
