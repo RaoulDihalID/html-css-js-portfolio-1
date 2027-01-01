@@ -23,8 +23,11 @@
         .fan .deck-grid li, .fan .deck-grid li:last-child:nth-child(odd) { position: absolute; left: 50%; top: 0; width: var(--w); margin-left: calc(var(--w) / -2); perspective: 1400px; transform: translate(calc(var(--d) * var(--step)), calc(var(--a) * var(--a) * 26px)) rotate(calc(var(--d) * 7.5deg)) scale(calc(1.06 - min(var(--a), 1) * .1)); transition: transform .55s cubic-bezier(.2, 1.15, .4, 1), opacity .3s; }
         .fan.dragging .deck-grid li, .fan .deck-grid li.jump { transition: none; }
         .fan .deck-card img { -webkit-user-drag: none; }
+        /* The cards lie on a map shawl of Srinagar (c. 1870), like at a fortune teller's table. */
+        .deck.fan { background: #b5402f url(assets/cameos-srinagar.webp) center / cover; }
+        .fan .deck-card { box-shadow: 0 2px 5px #0008, 0 14px 26px #000a; }
         .fan-nav { display: flex; align-items: center; justify-content: center; gap: .9rem; }
-        .fan-nav output { min-width: 4rem; color: var(--ink); font-weight: 600; text-align: center; }
+        .fan-nav output { min-width: 4rem; padding: .5rem .9rem; border-radius: 2rem; background: var(--ink); color: #fff; font-weight: 600; text-align: center; }
         .plate { position: absolute; z-index: 2; left: 6%; right: 6%; bottom: 5%; overflow: hidden; border: 3px solid var(--ink); border-radius: .5rem; text-align: center; }
         .plate b { display: block; padding: .35rem .5rem; background: var(--ink); color: #fff; font-size: 1.35rem; line-height: 1.3; }
         .plate span { display: block; padding: .3rem .5rem; background: #fff; color: var(--ink); font-size: .9rem; font-weight: 600; }
@@ -101,6 +104,7 @@
             .plate b { padding: .2rem; font-size: .95rem; }
             .plate span { padding: .15rem; font-size: .72rem; }
             .fan { --w: min(64vw, 270px); --step: min(69vw, 290px); --foot: 55px; padding: 2.2rem 0 2.4rem; }
+            .deck.fan { background-image: url(assets/cameos-srinagar-phone.webp); }
         }
         @media (prefers-reduced-motion: reduce) {
             .deck-card, .duo-pic, .duo-info { animation: none; }
