@@ -16,6 +16,15 @@
         @keyframes deal { from { opacity: 0; transform: translateY(120px) rotate(calc((var(--i) - 2.5) * 5deg)); } }
         .art { position: relative; display: block; overflow: hidden; border-radius: .8rem; container-type: inline-size; }
         .deck-card .art { aspect-ratio: 3 / 4; }
+        /* Fan carousel. Without JavaScript the cards stay in the grid above. */
+        .fan { --w: 300px; --step: 332px; --foot: 105px; overflow: hidden; padding: 3.5rem 0 3rem; }
+        .fan .deck-grid { position: relative; display: block; max-width: none; height: calc(var(--w) * 1.36 + var(--foot)); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+        .fan.dragging .deck-grid, .fan.dragging .deck-card { cursor: grabbing; }
+        .fan .deck-grid li, .fan .deck-grid li:last-child:nth-child(odd) { position: absolute; left: 50%; top: 0; width: var(--w); margin-left: calc(var(--w) / -2); perspective: 1400px; transform: translate(calc(var(--d) * var(--step)), calc(var(--a) * var(--a) * 26px)) rotate(calc(var(--d) * 7.5deg)) scale(calc(1.06 - min(var(--a), 1) * .1)); transition: transform .55s cubic-bezier(.2, 1.15, .4, 1), opacity .3s; }
+        .fan.dragging .deck-grid li, .fan .deck-grid li.jump { transition: none; }
+        .fan .deck-card img { -webkit-user-drag: none; }
+        .fan-nav { display: flex; align-items: center; justify-content: center; gap: .9rem; }
+        .fan-nav output { min-width: 4rem; color: var(--ink); font-weight: 600; text-align: center; }
         .plate { position: absolute; z-index: 2; left: 6%; right: 6%; bottom: 5%; overflow: hidden; border: 3px solid var(--ink); border-radius: .5rem; text-align: center; }
         .plate b { display: block; padding: .35rem .5rem; background: var(--ink); color: #fff; font-size: 1.35rem; line-height: 1.3; }
         .plate span { display: block; padding: .3rem .5rem; background: #fff; color: var(--ink); font-size: .9rem; font-weight: 600; }
@@ -91,10 +100,11 @@
             .plate { left: 4%; right: 4%; bottom: 4%; border-width: 2px; }
             .plate b { padding: .2rem; font-size: .95rem; }
             .plate span { padding: .15rem; font-size: .72rem; }
+            .fan { --w: min(64vw, 270px); --step: min(69vw, 290px); --foot: 55px; padding: 2.2rem 0 2.4rem; }
         }
         @media (prefers-reduced-motion: reduce) {
             .deck-card, .duo-pic, .duo-info { animation: none; }
-            .deck-card, .deck-card *, .duo-card, .book { transition: none; }
+            .deck-card, .deck-card *, .duo-card, .book, .fan .deck-grid li { transition: none; }
         }
     </style>
 </head>
@@ -392,9 +402,103 @@
         next.showModal();
     }
 
+    // The cards lie in a fan: drag, swipe, use the arrows or click a card at the side to bring it to the middle.
+    const deck = document.querySelector(".deck");
+    const grid = deck.querySelector(".deck-grid");
+    const spots = [...grid.children];
+    const count = spots.length;
+    const nav = document.createElement("div");
+    nav.className = "fan-nav";
+    nav.innerHTML = '<button type="button" class="duo-btn" aria-label="Previous card">←</button><output aria-live="off"></output><button type="button" class="duo-btn" aria-label="Next card">→</button>';
+    deck.append(nav);
+    deck.classList.add("fan");
+
+    let at = 0;
+    let drag = null;
+    let dragged = false;
+    const wrap = (value) => ((value % count) + count) % count;
+    const middle = () => wrap(Math.round(at));
+
+    function layFan() {
+        spots.forEach((spot, index) => {
+            const d = wrap(index - at + count / 2) - count / 2;
+            const before = Number(spot.style.getPropertyValue("--d") || d);
+            spot.classList.toggle("jump", Math.abs(d - before) > count / 2);
+            spot.style.setProperty("--d", d.toFixed(3));
+            spot.style.setProperty("--a", Math.abs(d).toFixed(3));
+            spot.style.zIndex = Math.round(100 - Math.abs(d) * 10);
+            const away = Math.abs(d) > 3.4;
+            spot.style.opacity = away ? 0 : 1;
+            spot.style.pointerEvents = away ? "none" : "";
+        });
+        nav.querySelector("output").textContent = `${middle() + 1} / ${count}`;
+    }
+
+    function bringToMiddle(index) {
+        at = Math.round(at) + (wrap(index - Math.round(at) + count / 2) - count / 2);
+        layFan();
+    }
+
+    const [back, forward] = nav.querySelectorAll("button");
+    back.addEventListener("click", () => { at = Math.round(at) - 1; layFan(); });
+    forward.addEventListener("click", () => { at = Math.round(at) + 1; layFan(); });
+
+    spots.forEach((spot, index) => {
+        const card = spot.querySelector(".deck-card");
+        card.addEventListener("focus", () => {
+            if (!card.matches(":focus-visible")) return;
+            bringToMiddle(index);
+            deck.scrollLeft = 0;
+        });
+        card.addEventListener("click", () => {
+            if (dragged) return;
+            if (index === middle()) document.getElementById(card.dataset.open).showModal();
+            else bringToMiddle(index);
+        });
+        card.addEventListener("keydown", (event) => {
+            const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+            if (!by) return;
+            event.preventDefault();
+            spots[wrap(index + by)].querySelector(".deck-card").focus({ preventScroll: true });
+        });
+    });
+
+    grid.addEventListener("dragstart", (event) => event.preventDefault());
+    grid.addEventListener("pointerdown", (event) => {
+        dragged = false;
+        if (event.button === 0) drag = { id: event.pointerId, x: event.clientX, from: at };
+    });
+    addEventListener("pointermove", (event) => {
+        if (!drag || event.pointerId !== drag.id) return;
+        const moved = event.clientX - drag.x;
+        if (Math.abs(moved) > 8) {
+            dragged = true;
+            deck.classList.add("dragging");
+        }
+        if (!dragged) return;
+        at = drag.from - moved / ((spots[0].offsetWidth || 300) * 1.1);
+        layFan();
+    });
+    const letGo = (event) => {
+        if (!drag || event.pointerId !== drag.id) return;
+        const moved = at - drag.from;
+        // A short flick is enough to go one card further.
+        if (dragged) at = Math.abs(moved) < .5 && Math.abs(moved) > .12 ? Math.round(drag.from) + Math.sign(moved) : Math.round(at);
+        drag = null;
+        deck.classList.remove("dragging");
+        layFan();
+    };
+    addEventListener("pointerup", letGo);
+    addEventListener("pointercancel", letGo);
+
+    // Close a cameo and its card lies in the middle.
+    dialogs.forEach((dialog) => dialog.addEventListener("close", () => {
+        bringToMiddle(spots.findIndex((spot) => spot.querySelector(".deck-card").dataset.open === dialog.id));
+    }));
+    layFan();
+
     // Cards lean towards the mouse.
     document.querySelectorAll(".deck-card").forEach((card) => {
-        card.addEventListener("click", () => document.getElementById(card.dataset.open).showModal());
         card.addEventListener("pointermove", (event) => {
             if (calm || event.pointerType !== "mouse") return;
             const box = card.getBoundingClientRect();
