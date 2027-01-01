@@ -166,51 +166,87 @@ if (reviewerGate) {
     }));
 }
 
-// Portrait: the photo under the drawing shows in a soft circle that follows the mouse.
-// Without a mouse the circle wanders slowly over the face, and follows a finger.
+// Portrait: works like a scratch card. The mouse or a finger rubs the drawing away with a soft
+// round brush, and the photo underneath stays visible. Without a mouse one stroke is scratched as a hint.
 {
     const portrait = document.querySelector(".portrait-reveal");
-    const under = portrait?.querySelector(".portrait-under");
-    if (under) {
-        const touchOnly = matchMedia("(hover: none)").matches;
-        const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const now = { x: .5, y: .34, r: 0 };
-        const goal = { x: .5, y: .34, r: 0 };
-        let held = false, visible = true, frame = 0;
-        const draw = (time) => {
+    const photo = portrait?.querySelector(".portrait-under");
+    if (photo) {
+        const W = 880, H = 1099, STEP = 4, w = W / STEP, h = Math.ceil(H / STEP), R = .165 * w;
+        const canvas = Object.assign(document.createElement("canvas"), { width: W, height: H, className: "portrait-scratch" });
+        const mask = Object.assign(document.createElement("canvas"), { width: w, height: h });
+        const view = canvas.getContext("2d"), rub = mask.getContext("2d");
+        const pixels = rub.createImageData(w, h);
+        // How much of the photo shows, from the middle of the brush to its edge.
+        const soft = [[0, 1], [.58, 1], [.7, .8], [.86, .3], [1, 0]];
+        const shows = (d) => {
+            for (let i = 1; i < soft.length; i++) {
+                const [d0, a0] = soft[i - 1], [d1, a1] = soft[i];
+                if (d <= d1) return a0 + (a1 - a0) * (d - d0) / (d1 - d0);
+            }
+            return 0;
+        };
+        let last = null, frame = 0;
+        const paint = () => {
             frame = 0;
-            if (touchOnly && !held) {
-                goal.r = .155;
-                goal.x = calm ? .5 : .5 + .2 * Math.sin(time / 1700);
-                goal.y = calm ? .34 : .37 + .13 * Math.sin(time / 1100);
-            }
-            let rest = 0;
-            for (const key in now) {
-                const gap = goal[key] - now[key];
-                now[key] += gap * (calm ? 1 : .16);
-                rest = Math.max(rest, Math.abs(gap));
-            }
-            under.style.setProperty("--x", `${now.x * 100}%`);
-            under.style.setProperty("--y", `${now.y * 100}%`);
-            under.style.setProperty("--r", `${now.r * portrait.clientWidth}px`);
-            if (visible && (rest > .0005 || (touchOnly && !held && !calm))) wake();
+            if (!photo.complete || !photo.naturalWidth) return;
+            rub.putImageData(pixels, 0, 0);
+            view.globalCompositeOperation = "copy";
+            view.imageSmoothingQuality = "high";
+            view.drawImage(mask, 0, 0, W, h * STEP);
+            view.globalCompositeOperation = "source-in";
+            view.drawImage(photo, 0, 0, W, H);
         };
-        const wake = () => { if (!frame) frame = requestAnimationFrame(draw); };
-        const follow = (event) => {
+        // One straight rub. Every spot keeps the most it ever got, so the edge stays equally soft.
+        const scratch = (from, to) => {
+            const dx = to.x - from.x, dy = to.y - from.y, long = dx * dx + dy * dy;
+            const x0 = Math.max(0, Math.floor(Math.min(from.x, to.x) - R)), x1 = Math.min(w - 1, Math.ceil(Math.max(from.x, to.x) + R));
+            const y0 = Math.max(0, Math.floor(Math.min(from.y, to.y) - R)), y1 = Math.min(h - 1, Math.ceil(Math.max(from.y, to.y) + R));
+            for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+                const t = long ? Math.min(1, Math.max(0, ((x - from.x) * dx + (y - from.y) * dy) / long)) : 0;
+                const alpha = 255 * shows(Math.hypot(x - from.x - t * dx, y - from.y - t * dy) / R), i = (y * w + x) * 4 + 3;
+                if (alpha > pixels.data[i]) pixels.data[i] = alpha;
+            }
+            frame ||= requestAnimationFrame(paint);
+        };
+        const rubTo = (event) => {
             const box = portrait.getBoundingClientRect();
-            goal.x = (event.clientX - box.left) / box.width;
-            goal.y = (event.clientY - box.top) / box.height;
-            if (now.r < .01) { now.x = goal.x; now.y = goal.y; }
-            goal.r = .165;
-            held = true;
-            wake();
+            for (const point of event.getCoalescedEvents?.().length ? event.getCoalescedEvents() : [event]) {
+                const next = { x: (point.clientX - box.left) / box.width * w, y: (point.clientY - box.top) / box.height * h };
+                scratch(last || next, next);
+                last = next;
+            }
         };
-        const leave = () => { held = false; goal.r = 0; wake(); };
-        portrait.addEventListener("pointerdown", follow);
-        portrait.addEventListener("pointermove", follow);
-        portrait.addEventListener("pointerleave", leave);
-        portrait.addEventListener("pointercancel", leave);
-        new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) wake(); }).observe(portrait);
+        const lift = () => { last = null; };
+        photo.after(canvas);
+
+        photo.addEventListener("load", paint);
+        portrait.addEventListener("pointerdown", (event) => { lift(); rubTo(event); });
+        portrait.addEventListener("pointermove", rubTo);
+        ["pointerleave", "pointercancel"].forEach((name) => portrait.addEventListener(name, lift));
+
+        if (matchMedia("(hover: none)").matches) {
+            const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const spot = (t) => ({ x: w * (.34 + .34 * t), y: h * (.36 + .03 * Math.sin(t * 6)) });
+            const hint = new IntersectionObserver(([entry]) => {
+                if (!entry.isIntersecting || document.body.classList.contains("reviewer-locked")) return;
+                hint.disconnect();
+                clearInterval(again);
+                if (calm) return scratch(spot(0), spot(1));
+                const start = performance.now();
+                let t = 0;
+                const move = (now) => {
+                    const next = Math.min(1, Math.max(0, now - start) / 1100);
+                    scratch(spot(t), spot(next));
+                    t = next;
+                    if (t < 1) requestAnimationFrame(move);
+                };
+                requestAnimationFrame(move);
+            }, { threshold: .6 });
+            // The entry screen may still be open: look again until it is closed.
+            const again = setInterval(() => { hint.unobserve(portrait); hint.observe(portrait); }, 600);
+            hint.observe(portrait);
+        }
     }
 }
 
