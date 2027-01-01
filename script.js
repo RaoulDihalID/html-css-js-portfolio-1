@@ -213,3 +213,23 @@ if (reviewerGate) {
         new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) wake(); }).observe(portrait);
     }
 }
+
+// Homepage: the window light on the cork board moves along with the scroll.
+{
+    const board = document.querySelector(".table");
+    if (board && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        let sun = null, frame = 0;
+        const shine = () => {
+            const box = board.getBoundingClientRect();
+            const way = (innerHeight - box.top) / (innerHeight + box.height);
+            const goal = Math.min(1, Math.max(0, way)) * 2 - 1;
+            sun = sun === null ? goal : sun + (goal - sun) * .12;
+            board.style.setProperty("--sun", sun.toFixed(4));
+            frame = Math.abs(goal - sun) > .0008 ? requestAnimationFrame(shine) : 0;
+        };
+        const wake = () => { frame ||= requestAnimationFrame(shine); };
+        addEventListener("scroll", wake, { passive: true });
+        addEventListener("resize", wake);
+        wake();
+    }
+}
