@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="style.css?v=20261225-1">
     <link rel="stylesheet" href="mediaqueries.css">
     <link rel="stylesheet" href="glass-carousel.css?v=20261230-3">
+    <link rel="stylesheet" href="avelon-show.css?v=20270101-1">
 </head>
 <body>
 
@@ -158,6 +159,16 @@
                 </div>
             </div>
         </div>
+        <section class="show" data-show aria-label="Avelon photos" hidden>
+            <div class="show-view">
+                <div class="show-bar">
+                    <button type="button" data-by="-1" aria-label="Previous photo">←</button>
+                    <button type="button" class="show-caption"></button>
+                    <button type="button" data-by="1" aria-label="Next photo">→</button>
+                </div>
+            </div>
+            <dialog class="show-big" aria-label="Photo"><img alt=""><p></p><button type="button">Close</button></dialog>
+        </section>
         <div class="glass" data-glass style="--glass-bg: #dccfc4">
             <ul class="glass-list">
                 <li><img src="assets/avelon-runway.jpg" alt="Model on the runway in a white outfit with fringed sleeves" width="534" height="800" data-title="On the runway" loading="lazy"></li>
@@ -185,6 +196,7 @@
     </main>
 
 <script src="script.js?v=20261231-4"></script>
+<script src="avelon-show.js?v=20270101-1"></script>
 <script src="glass-carousel.js?v=20261230-3"></script>
 </body>
 </html>
