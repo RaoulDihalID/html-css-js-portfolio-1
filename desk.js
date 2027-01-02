@@ -20,11 +20,11 @@
             const d = dx1 * dy2 - dx2 * dy1, g = (dx3 * dy2 - dx2 * dy3) / d, k = (dx1 * dy3 - dx3 * dy1) / d;
             element.style.transform = `matrix3d(${[(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + k * x3) / h, (y3 - y0 + k * y3) / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1]})`;
         };
-        lay(top, [[.49186, .21329], [.60024, .22246], [.59776, .32912], [.49069, .31911]]);
-        lay(low, [[.49177, .3249], [.59586, .33468], [.59327, .36855], [.48773, .35833]]);
+        lay(top, [[0.46661, 0.22898], [0.56811, 0.2367], [0.56621, 0.33692], [0.4659, 0.32846]]);
+        lay(low, [[0.46691, 0.33384], [0.56443, 0.34211], [0.56193, 0.3735], [0.46303, 0.36485]]);
 
         // The same four points for the mat: front left, front right, back right, back left.
-        const MAT = [[.627105, .514396], [.694034, .521673], [.695564, .471572], [.631171, .464839]];
+        const MAT = [[0.593555, 0.508958], [0.656222, 0.51513], [0.657959, 0.469163], [0.597687, 0.463456]];
         const onMat = (a, b) => [0, 1].map((i) => mix(mix(MAT[0][i], MAT[1][i], a), mix(MAT[3][i], MAT[2][i], a), b));
         const middle = onMat(.5, .5);
 
@@ -41,18 +41,18 @@
             near = way * way * (3 - 2 * way);
             const s0 = Math.max(vw / W, vh / H);
             let s1, x1, y1;
-            if (upright) { s1 = Math.max(s0, vw / (.128 * W)); x1 = .5445 * W; y1 = .305 * H; }
-            else { s1 = Math.max(s0, Math.min(vw / (.26 * W), vh / (.338 * H))); x1 = .59 * W; y1 = .372 * H; }
+            if (upright) { s1 = Math.max(s0, vw / (0.1202 * W)); x1 = 0.516 * W; y1 = 0.3143 * H; }
+            else { s1 = Math.max(s0, Math.min(vw / (0.2442 * W), vh / (0.3143 * H))); x1 = 0.5588 * W; y1 = 0.3766 * H; }
             const s = s0 * (s1 / s0) ** near, f = s1 - s0 < .001 ? near : (1 / s0 - 1 / s) / (1 / s0 - 1 / s1);
-            const x0 = upright ? .5445 * W : W / 2, cy = upright ? .34 : .5;
+            const x0 = upright ? 0.516 * W : W / 2, cy = upright ? .34 : .5;
             const tx = clamp(vw / 2 - mix(x0, x1, f) * s, vw - W * s, 0);
             const ty = clamp(mix(.5, cy, f) * vh - mix(H / 2, y1, f) * s, vh - H * s, 0);
             world.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
             stage.style.setProperty("--title", calm ? 1 : clamp(1 - near * 3.2, 0, 1));
             stage.style.setProperty("--pad", clamp((near - .8) / .2, 0, 1));
             if (upright) {
-                const ps = Math.max(vw / (.088 * W), pad.clientHeight / (.098 * H));
-                padWorld.style.transform = `translate(${vw / 2 - .6625 * W * ps}px, ${pad.clientHeight / 2 - .493 * H * ps}px) scale(${ps})`;
+                const ps = Math.max(vw / (0.0826 * W), pad.clientHeight / (0.0911 * H));
+                padWorld.style.transform = `translate(${vw / 2 - 0.6269 * W * ps}px, ${pad.clientHeight / 2 - 0.4891 * H * ps}px) scale(${ps})`;
             }
             const now = near > .9;
             if (now !== live) { live = now; desk.classList.toggle("desk-live", live); if (!live) hover(null); }

@@ -7,8 +7,8 @@
 .desk-world { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; }
 .desk-world > img { position: absolute; display: block; user-select: none; -webkit-user-select: none; pointer-events: none; }
 .desk-far { inset: 0; width: 100%; height: 100%; }
-.desk-near { left: 40%; top: 15%; width: 40%; height: 47%; -webkit-mask: linear-gradient(90deg, #0000, #000 4% 96%, #0000), linear-gradient(#0000, #000 4% 96%, #0000); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, #0000, #000 4% 96%, #0000), linear-gradient(#0000, #000 4% 96%, #0000); mask-composite: intersect; }
-.desk-world > .desk-mouse { left: 62.972%; top: 43.8309%; width: 6.1611%; height: 9.2149%; transform: translate(var(--mx, 0px), var(--my, 0px)) scale(var(--ms, 1)); }
+.desk-near { left: 38.0340%; top: 17.0130%; width: 37.5660%; height: 43.7030%; -webkit-mask: linear-gradient(90deg, #0000, #000 4% 96%, #0000), linear-gradient(#0000, #000 4% 96%, #0000); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, #0000, #000 4% 96%, #0000), linear-gradient(#0000, #000 4% 96%, #0000); mask-composite: intersect; }
+.desk-world > .desk-mouse { left: 59.5494%; top: 43.7205%; width: 6.5158%; height: 8.8167%; transform: translate(var(--mx, 0px), var(--my, 0px)) scale(var(--ms, 1)); }
 .desk-mouse.pressed { filter: brightness(.94); }
 .desk-title { position: absolute; z-index: 3; left: 0; right: 0; top: 0; padding: 5vh 1rem 0; text-align: center; pointer-events: none; opacity: var(--title, 1); }
 .desk-title .title { margin: 0; }
@@ -55,9 +55,9 @@
 
 /* On an upright phone the mat gets a place of its own under the laptop, so the mouse is big enough for a finger */
 .desk-pad { display: none; }
-.desk-grab { position: absolute; z-index: 2; left: 62.5%; top: 44.5%; width: 7%; height: 8%; transform: translate(var(--mx, 0px), var(--my, 0px)); touch-action: none; }
-.desk-pad .desk-grab { left: 64.1%; top: 46.2%; width: 4.1%; height: 5.4%; }
-.desk-world > .desk-mat { left: 61.2%; top: 42.5%; width: 10.1%; height: 13.5%; }
+.desk-grab { position: absolute; z-index: 2; left: 59.1600%; top: 44.4400%; width: 6.5740%; height: 7.4388%; transform: translate(var(--mx, 0px), var(--my, 0px)); touch-action: none; }
+.desk-pad .desk-grab { left: 60.6700%; top: 46.0200%; width: 3.8505%; height: 5.0212%; }
+.desk-world > .desk-mat { left: 57.9440%; top: 42.5840%; width: 9.4850%; height: 12.5530%; }
 @media (hover: none) {
     .hint-mouse { display: none; }
     .hint-touch { display: inline; }
