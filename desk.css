@@ -22,7 +22,7 @@
 
 /* The two screens, drawn flat and then laid over the laptop in perspective */
 .desk-top, .desk-low { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
-.desk-top { width: 960px; height: 540px; background: #4a86ea url(assets/bureau/wallpaper.webp) center / cover; }
+.desk-top { width: 960px; height: 540px; background: #4a86ea url(assets/bureau/wallpaper.webp?v=2) center / cover; }
 .desk-low { display: flex; align-items: center; justify-content: center; width: 1000px; height: 280px; background: linear-gradient(100deg, #12363c, #1c565c 55%, #17464d); }
 .desk-top::after, .desk-low::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, #fff2, #fff0 34%); pointer-events: none; }
 .desk-app { box-sizing: border-box; width: 137px; padding: 0; border: 0; background: none; color: #fff; font: 600 17px/1.2 Poppins, sans-serif; text-align: center; cursor: inherit; }
